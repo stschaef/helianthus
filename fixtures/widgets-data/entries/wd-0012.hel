@@ -1,0 +1,12 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Regular expression search algorithm],
+  entry-type: "article",
+  author: ("Ken Thompson",),
+  year: 1968,
+  container: "Communications of the ACM",
+  reading: "to-read",
+  tags: ("regex", "algorithms"),
+  url: "https://dl.acm.org/doi/10.1145/363347.363387",
+)

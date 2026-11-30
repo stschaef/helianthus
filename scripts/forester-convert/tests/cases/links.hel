@@ -1,0 +1,8 @@
+#helia.meta(title: [Links])
+
+See #helia.link("frontmatter")[the definition], #helia.link("markup"), and #link("https://example.org/a_b")[an external site]\.
+Email #link("mailto:someone@example.org")[me]\.
+
+A reference: @markup. A citation: @jacobs-1999.
+
+An asset: #link(helia.asset("slides.pdf").url)[slides]\.

@@ -1,0 +1,3 @@
+#let bl = helia.backlinks()
+#assert.eq(type(bl), array)
+#for b in bl [#helia.link(b)]

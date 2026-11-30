@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "encryption.rekey",
+  "description": "Re-encrypt every encrypted entry to the current [encryption] recipients. Changes nothing (HELIA_ERROR, E-DECRYPT) if any entry cannot be decrypted.",
+  "mutating": true,
+  "params": { "type": ["object", "array", "null"], "properties": {} },
+  "result": { "type": "array", "items": { "type": "object", "required": ["id", "from", "to"], "additionalProperties": false, "properties": { "id": { "type": "string" }, "from": { "type": "string" }, "to": { "type": "string" } } } }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "encryption.encrypt",
+  "description": "Encrypt <id>.hel to <id>.hel.age for each ID (and, with marked, every plaintext entry marked encrypt: true) to [encryption] recipients; the round trip is verified with the identity before the plaintext is deleted. Already encrypted entries are skipped. Errors (HELIA_ERROR, code E-ENCRYPT) without an identity.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array"],
+    "properties": {
+      "ids": { "type": "array", "items": { "type": "string" } },
+      "marked": { "type": "boolean" }
+    }
+  },
+  "result": { "type": "array", "items": { "type": "object", "required": ["id", "from", "to"], "additionalProperties": false, "properties": { "id": { "type": "string" }, "from": { "type": "string" }, "to": { "type": "string" } } } }
+}

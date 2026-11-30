@@ -1,0 +1,13 @@
+> {"jsonrpc":"2.0","id":1,"method":"entry.create","params":{"kind":"note","title":"Golden session"}}
+< {"jsonrpc":"2.0","result":{"id":"min-000A","path":"$ROOT/entries/min-000A.hel","cursor":70},"id":1}
+> {"jsonrpc":"2.0","id":2,"method":"entry.set","params":{"id":"min-000A","field":"tags","value":"golden, session"}}
+< {"jsonrpc":"2.0","result":{"path":"$ROOT/entries/min-000A.hel","changed":true},"id":2}
+> {"jsonrpc":"2.0","id":3,"method":"query.run","params":{"program":"?X, ?T -: tag ?X \"golden\", title ?X ?T"}}
+< {"jsonrpc":"2.0","result":[{"X":{"id":"min-000A","title":"Golden session"},"T":"Golden session"}],"id":3}
+> {"jsonrpc":"2.0","id":4,"method":"entry.get","params":{"id":"min-000A"}}
+< {"jsonrpc":"2.0","result":{"id":"min-000A","kind":"note","path":"entries/min-000A.hel","visibility":"public","meta":{"author":[""],"date":"2026-09-24","tags":["golden","session"],"title":"Golden session","visibility":"public"},"source":"#helia.meta(title: [Golden session], author: \"\", date: \"2026-09-24\", tags: (\"golden\", \"session\"))\n\n\n","overlay":false},"id":4}
+> {"jsonrpc":"2.0","id":5,"method":"watch.subscribe","params":{}}
+< {"jsonrpc":"2.0","result":{"subscribed":true,"ready":true},"id":5}
+< {"jsonrpc":"2.0","method":"rebuilt","params":{"profile":"private","ids":["min-000A"],"changed":["entries/min-000A.hel"],"pages":11,"written":5,"errors":0,"warnings":0,"ms":0,"cause":"watch"}}
+> {"jsonrpc":"2.0","id":6,"method":"entry.diagnostics","params":{"id":"min-000A"}}
+< {"jsonrpc":"2.0","result":[],"id":6}

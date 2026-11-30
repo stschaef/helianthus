@@ -1,0 +1,12 @@
+[package]
+name = "helia-texmath"
+description = "LaTeX math to typst math translation and typst escaping helpers for helia."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+typst-syntax.workspace = true
+tempfile.workspace = true

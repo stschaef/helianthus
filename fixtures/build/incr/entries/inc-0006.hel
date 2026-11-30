@@ -1,0 +1,8 @@
+#import "inc-macros": greet
+#helia.meta(title: [Note 6])
+
+#greet("reader 6")
+
+Some prose for note 6.
+
+#helia.transclude("inc-0005")

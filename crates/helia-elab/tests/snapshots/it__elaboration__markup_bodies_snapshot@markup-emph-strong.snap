@@ -1,0 +1,49 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "Some ",
+                ),
+                Emph(
+                    [
+                        Text(
+                            "emphasis",
+                        ),
+                    ],
+                ),
+                Text(
+                    ", some ",
+                ),
+                Strong(
+                    [
+                        Text(
+                            "strong",
+                        ),
+                    ],
+                ),
+                Text(
+                    ", and ",
+                ),
+                Strong(
+                    [
+                        Emph(
+                            [
+                                Text(
+                                    "both",
+                                ),
+                            ],
+                        ),
+                    ],
+                ),
+                Text(
+                    ".",
+                ),
+            ],
+        ),
+    ],
+)

@@ -1,0 +1,16 @@
+[project]
+entries = ["entries"]
+assets = ["assets"]
+store = ".store"
+id-prefix = "lit"
+default-visibility = "public"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+allow-html = false
+
+[literate]
+out = "tangle"
+# Line directives everywhere except Agda (the default); `helia tangle
+# --line-directives` turns them on for Agda too, for `helia detangle`.

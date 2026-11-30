@@ -1,0 +1,3 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(title: [Propositions as Types], entry-type: "article", author: ("Philip Wadler",), year: 2015, eprint: "1501.00001")

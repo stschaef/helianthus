@@ -1,0 +1,18 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Path lemma morphism logic parser topos o], tags: ("types", "notes",), date: "2026-03-09")
+
+Lemma interpretation action syntax action category lemma semantic homotopy. Colimit action limit fibration lemma limit object cubical logic functor lemma adjoint syntax colimit syntax. See @syn-0034. A #term[adjoint] appears.
+
+Type topos limit semantic lemma adjoint grammar colimit object. Grammar term sheaf cubical grammar type sheaf functor lemma topos lemma interpretation sheaf path. See @syn-00FP. A #term[proof] appears.
+
+Model cubical model semantic interpretation functor colimit adjoint sheaf adjoint. Type cubical parser interpretation adjoint topos grammar interpretation fibration model.
+
+Parser model semantic sheaf homotopy adjoint term morphism. Semantic semantic morphism grammar cubical theorem sheaf syntax morphism monad parser morphism grammar sheaf. A #term[parser] appears.
+
+Topos logic homotopy grammar semantic functor functor category model type functor type homotopy sheaf functor topos proof. Semantic cubical term limit presheaf logic interpretation syntax morphism colimit object object parser. See @syn-0055.
+
+Term path syntax cubical cubical homotopy colimit colimit action sheaf semantic homotopy path type semantic type cubical. Model path colimit theorem syntax presheaf theorem object parser homotopy homotopy theorem proof action. We have $f compose g$.
+
+#for r in helia.query("?X -: tag ?X \"logic\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

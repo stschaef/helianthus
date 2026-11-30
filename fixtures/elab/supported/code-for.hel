@@ -1,0 +1,9 @@
+#let total = 0
+#for x in (1, 2, 3) { total += x }
+#assert.eq(total, 6)
+#let keys = ()
+#for (k, v) in (a: 1, b: 2) { keys.push(k) }
+#assert.eq(keys, ("a", "b"))
+#for c in "ab" [#c;]
+#for i in range(3) [- item #i
+]

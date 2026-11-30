@@ -1,0 +1,31 @@
+// @base/counter: the persistent-data demo.
+//
+//   #import "@base/counter": counter
+//   #counter()
+//
+// A static site has no server, so a "global" counter is impossible: the
+// widget counts per device (the widget API's `api.local`, IndexedDB) and
+// can *commit* its value to the project: it proposes setting the entry's
+// `count` field, applied at once under `helia serve --allow-edit` or queued in
+// the edit outbox for `helia apply`. The committed value is the next build's
+// starting point.
+// `widget` + `source` emit widget-source(NAME, hash) whatever the kind; the
+// widget kind is not applied, so the base-library typst test can evaluate
+// this entry (its stub kinds are dictionaries).
+#helia.meta(
+  title: [Counter],
+  tags: ("base",),
+  widget: "base-counter",
+  source: helia.asset("@base/counter.js"),
+)
+
+/// Mount a counter starting from the calling entry's `field` (default
+/// `count`, 0 when absent).
+#let counter(field: "count", label: "count", start: auto) = {
+  let s = if start == auto { helia.self.meta.at(field, default: 0) } else { start }
+  helia.widget(
+    "base-counter",
+    (start: s, entry: helia.self.id, field: field, label: label),
+    [#label: #s],
+  )
+}

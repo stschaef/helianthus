@@ -1,0 +1,360 @@
+// @base/slides: slide decks.
+//
+//   #import "@base/slides": *
+//   #show: slides.with(theme: "helia", transition: "slide", aspect: 16/9)
+//   #helia.meta(title: [Talk], author: "me", date: "2026-09-24")
+//
+//   = First slide
+//   - point #pause
+//   - revealed on the next key press
+//   #notes[Speaker notes.]
+//
+//   == A vertical sub-slide
+//   #fragment(effect: "fade-up")[Appears.]
+//
+// Level-1 headings (or `#slide[..]`) start slides; level-2 headings (or
+// `#subslides(..)`) start vertical sub-slides; `#pause` splits a slide into
+// incremental fragments; `#fragment(effect: ..)[..]` reveals one block;
+// `#notes[..]` are speaker notes; `#columns[..][..]` lays blocks side by
+// side. The title slide comes from the metadata (`title`, `subtitle`,
+// `author`, `date`).
+//
+// HTML: reveal.js markup (`.reveal > .slides > section`, `.fragment`,
+// `aside.notes`) inside the `helia-slides` widget, whose runtime
+// (base/assets/scene/slides.ts, no dependencies) handles navigation,
+// fragments, overview, speaker view, URL hashes, fullscreen and printing;
+// `engine: "reveal"` loads reveal.js from cdnjs instead; vim keys (h / l
+// step, j / k slide, gg / G first / last) are on unless `vim: false`. Without JavaScript
+// the slides read as one page. Transcluded, a deck is an inline player.
+// PDF (`helia pdf`, `helia build --pdf`): one page per slide (final state), or one
+// page per `#pause` step with `pdf-fragments: true`; the page size follows
+// `aspect` (16:9, 16:10 or 4:3).
+#import "@base/note": fmt-date, fmt-authors, title-of
+#import "@base/widget": widget
+#show: widget
+#helia.meta(
+  title: [Slides],
+  tags: ("base", "slides"),
+  widget: "helia-slides",
+  source: helia.asset("@base/scene/slides.ts"),
+)
+
+// ------------------------------------------------------------------ markers
+
+/// Split the slide here: what follows appears on the next step.
+#let pause = helia.group("pause", [])
+
+/// Reveal `body` as one step. Effects (reveal.js names): fade-in, fade-out,
+/// fade-up, fade-down, fade-left, fade-right, grow, shrink, highlight-red,
+/// highlight-blue, highlight-green, strike, semi-fade-out.
+#let fragment(effect: "fade-in", inline: false, body) = if inline {
+  helia.span("fragment", body, class: "fragment " + effect)
+} else {
+  helia.group("fragment", body, class: "fragment " + effect)
+}
+
+/// Speaker notes (shown in the speaker view, `s`; left out of PDF).
+#let notes(body) = helia.group("notes", body, class: "notes")
+
+/// An explicit slide, with an optional title.
+#let slide(title: none, body) = helia.group("slide-src", {
+  if title != none { heading(level: 1, title) }
+  body
+})
+
+/// Vertical sub-slides: `#subslides(slide[..], slide[..])`.
+#let subslides(..slides) = helia.group("subslides-src", slides.pos().join())
+
+/// Blocks side by side: `#columns[left][right]`.
+#let columns(..cols) = helia.group(
+  "columns",
+  cols.pos().map(c => helia.group("column", c)).join(),
+  count: str(cols.pos().len()),
+)
+
+// ------------------------------------------------------------------ splitting
+
+#let _kids(c) = if c == none { () } else if repr(c.func()) == "sequence" { c.children } else { (c,) }
+#let _role(b) = b.at("role", default: none)
+#let _level(b) = if b.has("depth") { b.level } else { none }
+
+/// The slides of a body: an array of `(title, blocks, subs)` where `subs`
+/// are `(title, blocks)`.
+#let split-slides(body) = {
+  let slides = ()
+  let cur = none
+  let subs = ()
+  let sub = none
+  for b in _kids(body) {
+    let lv = _level(b)
+    let role = _role(b)
+    if lv == 1 or role == "slide-src" or role == "subslides-src" {
+      if cur != none {
+        if sub != none { subs.push(sub) }
+        cur.insert("subs", subs)
+        slides.push(cur)
+      }
+      cur = none
+      subs = ()
+      sub = none
+      if lv == 1 {
+        cur = (title: b.body, blocks: (), subs: ())
+      } else if role == "slide-src" {
+        slides += split-slides(b.body)
+      } else {
+        // Sub-slides: the first becomes the main slide of a stack.
+        let inner = split-slides(b.body)
+        if inner.len() > 0 {
+          let main = inner.first()
+          let rest = main.subs + inner.slice(1).map(s => (title: s.title, blocks: s.blocks))
+          main.insert("subs", rest)
+          slides.push(main)
+        }
+      }
+    } else if lv == 2 {
+      if cur == none { cur = (title: none, blocks: (), subs: ()) }
+      if sub != none { subs.push(sub) }
+      sub = (title: b.body, blocks: ())
+    } else {
+      if cur == none { cur = (title: none, blocks: (), subs: ()) }
+      if sub != none { sub.blocks.push(b) } else { cur.blocks.push(b) }
+    }
+  }
+  if cur != none {
+    if sub != none { subs.push(sub) }
+    cur.insert("subs", subs)
+    slides.push(cur)
+  }
+  slides
+}
+
+/// Does a list item (content) end with `#pause`?
+#let _item-pauses(item) = _kids(item).any(b => _role(b) == "pause")
+#let _strip-pause(item) = _kids(item).filter(b => _role(b) != "pause").join()
+
+/// A slide's blocks split at `#pause` (also after list items: `- a #pause`),
+/// and its notes.
+#let _chunks(blocks) = {
+  let chunks = ((),)
+  let notes = ()
+  for b in blocks {
+    let role = _role(b)
+    let f = repr(b.func())
+    if role == "pause" {
+      chunks.push(())
+    } else if role == "notes" {
+      notes.push(b.body)
+    } else if (f == "list" or f == "enum") and b.children.any(_item-pauses) {
+      // Split the list after each item that pauses.
+      let run = ()
+      let start = b.at("start", default: 1)
+      let n = 0
+      for it in b.children {
+        run.push(_strip-pause(it))
+        n += 1
+        if _item-pauses(it) {
+          chunks.last().push(if f == "list" { list(..run) } else { enum(start: start, ..run) })
+          chunks.push(())
+          start = start + run.len()
+          run = ()
+        }
+      }
+      if run.len() > 0 { chunks.last().push(if f == "list" { list(..run) } else { enum(start: start, ..run) }) }
+    } else {
+      chunks.last().push(b)
+    }
+  }
+  (chunks: chunks, notes: notes)
+}
+
+/// One slide as HTML content (reveal.js markup).
+#let _slide-html(title, blocks, class: none) = {
+  let c = _chunks(blocks)
+  helia.group("slide", {
+    if title != none { heading(level: 1, title) }
+    c.chunks.first().join()
+    for ch in c.chunks.slice(1) {
+      helia.group("fragment", ch.join(), class: "fragment fade-in")
+    }
+    if c.notes.len() > 0 { helia.group("notes", c.notes.join(), class: "notes") }
+  }, class: class)
+}
+
+/// The title slide from the entry's metadata.
+#let _title-slide(entry) = {
+  let m = entry.meta
+  helia.group("slide", {
+    heading(level: 1, title-of(entry))
+    let st = m.at("subtitle", default: none)
+    if st != none { helia.group("subtitle", st) }
+    let a = m.at("author", default: none)
+    if a != none and a != () { helia.group("authors", fmt-authors(a)) }
+    let d = m.at("date", default: none)
+    if d != none { helia.group("date", [#fmt-date(d)]) }
+  }, class: "title-slide")
+}
+
+#let _deck(entry, body) = {
+  let m = entry.meta
+  let slides = split-slides(body)
+  helia.group("reveal", helia.group("slides", {
+    if m.at("title-slide", default: true) and entry.title != none { _title-slide(entry) }
+    for s in slides {
+      if s.subs.len() == 0 {
+        _slide-html(s.title, s.blocks)
+      } else {
+        helia.group("slide", {
+          _slide-html(s.title, s.blocks)
+          for u in s.subs { _slide-html(u.title, u.blocks) }
+        }, class: "stack")
+      }
+    }
+  }, class: "slides"), class: "reveal", sections: "false")
+}
+
+#let _props(entry, mode) = {
+  let m = entry.meta
+  (
+    mode: mode,
+    engine: m.at("engine", default: "helia"),
+    theme: m.at("theme", default: "helia"),
+    transition: m.at("transition", default: "slide"),
+    aspect: m.at("aspect", default: 16 / 9),
+    controls: m.at("controls", default: true),
+    progress: m.at("progress", default: true),
+    slide-number: m.at("slide-number", default: true),
+    vim: m.at("vim", default: true),
+  )
+}
+
+// ------------------------------------------------------------------ PDF
+
+#let _typst = helia.extern(
+  name: "typst",
+  args: (src: "string"),
+  returns: "svg",
+  run: "typst",
+  trusted: true,
+  version: "typst-1",
+)
+
+/// One PDF page per slide (final state), or one per `#pause` step.
+#let _deck-pdf(entry, body) = {
+  let m = entry.meta
+  let steps = m.at("pdf-fragments", default: false)
+  let pages = ()
+  if m.at("title-slide", default: true) and entry.title != none {
+    let t = _title-slide(entry)
+    pages.push(t)
+  }
+  let add(title, blocks) = {
+    let c = _chunks(blocks)
+    let n = if steps { c.chunks.len() } else { 1 }
+    let out = ()
+    for k in range(n) {
+      let upto = if steps { k + 1 } else { c.chunks.len() }
+      out.push({
+        if title != none { heading(level: 1, title) }
+        c.chunks.slice(0, upto).map(ch => ch.join()).join()
+      })
+    }
+    out
+  }
+  for s in split-slides(body) {
+    pages += add(s.title, s.blocks)
+    for u in s.subs { pages += add(u.title, u.blocks) }
+  }
+  pages.join(_typst("#pagebreak(weak: true)"))
+}
+
+// ------------------------------------------------------------------ the kind
+
+#let deck-layout(entry, body) = if helia.target == "pdf" {
+  _deck-pdf(entry, body)
+} else {
+  helia.widget("helia-slides", _props(entry, "page"), _deck(entry, body))
+}
+
+/// Transcluded: an inline mini-player.
+#let deck-transcluded(entry, body) = helia.group(
+  "entry",
+  if helia.target == "pdf" { _deck-pdf(entry, body) } else { helia.widget("helia-slides", _props(entry, "inline"), _deck(entry, body)) },
+  entry: entry.id,
+  kind: entry.kind,
+)
+
+#let _preamble(w, h) = (
+  "#set page(width: " + w + ", height: " + h + ", margin: (x: 1.6cm, y: 1.2cm), numbering: none)\n"
+    + "#set text(font: (\"Libertinus Serif\", \"New Computer Modern\"), size: 20pt)\n"
+    + "#set par(justify: false)\n"
+    + "#set heading(numbering: none)\n"
+    + "#show heading.where(level: 1): set text(size: 28pt)\n"
+    + "#show heading: set block(below: 0.7em)\n"
+    + "#show math.equation: set text(font: \"New Computer Modern Math\")\n"
+    + "#show raw: set text(font: \"DejaVu Sans Mono\", size: 0.8em)\n"
+)
+
+#let _fields = (
+  subtitle: (type: "content", optional: true),
+  theme: (type: "string", default: "helia"),
+  transition: (enum: ("slide", "fade", "convex", "concave", "zoom", "none"), default: "slide"),
+  aspect: (type: "number", optional: true),
+  engine: (enum: ("helia", "reveal"), default: "helia"),
+  controls: (type: "boolean", default: true),
+  progress: (type: "boolean", default: true),
+  slide-number: (type: "boolean", default: true),
+  vim: (type: "boolean", default: true),
+  title-slide: (type: "boolean", default: true),
+  pdf-fragments: (type: "boolean", default: false),
+)
+
+#let _skeleton = ```
+  #import "@base/slides": *
+  #show: slides.with(transition: "slide")
+  #helia.meta(title: [$TITLE], author: "$AUTHOR", date: "$DATE")
+
+  = $CURSOR
+  ```
+
+/// The kind (16:9 pages in PDF).
+#let slides-kind = helia.kind(
+  name: "slides",
+  extends: "note",
+  fields: _fields,
+  layout: deck-layout,
+  transcluded: deck-transcluded,
+  skeletons: (default: _skeleton),
+  pdf: (preamble: _preamble("25.4cm", "14.2875cm"), export: true),
+)
+
+/// 4:3 and 16:10 variants (only the PDF page size differs).
+#let slides-4x3 = helia.kind(
+  name: "slides-4x3",
+  extends: "note",
+  fields: _fields,
+  layout: deck-layout,
+  transcluded: deck-transcluded,
+  skeletons: (default: _skeleton),
+  pdf: (preamble: _preamble("25.4cm", "19.05cm"), export: true),
+)
+#let slides-16x10 = helia.kind(
+  name: "slides-16x10",
+  extends: "note",
+  fields: _fields,
+  layout: deck-layout,
+  transcluded: deck-transcluded,
+  skeletons: (default: _skeleton),
+  pdf: (preamble: _preamble("25.4cm", "15.875cm"), export: true),
+)
+
+/// Apply the slides kind: `#show: slides.with(theme: "helia", transition:
+/// "slide", aspect: 16/9, engine: "helia")`, or plain `#show: slides`.
+#let slides(theme: auto, transition: auto, aspect: 16 / 9, engine: auto, body) = {
+  let fields = (aspect: aspect)
+  if theme != auto { fields.insert("theme", theme) }
+  if transition != auto { fields.insert("transition", transition) }
+  if engine != auto { fields.insert("engine", engine) }
+  helia.meta(..fields)
+  let k = if calc.abs(aspect - 4 / 3) < 0.02 { slides-4x3 } else if calc.abs(aspect - 1.6) < 0.02 { slides-16x10 } else { slides-kind }
+  k(body)
+}

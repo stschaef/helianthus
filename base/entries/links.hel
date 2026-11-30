@@ -1,0 +1,112 @@
+// @base/links: typed links (`doi:`, `arxiv:`, `isbn:`, `file:`, `agda:`,
+// `github:`, `nlab:`, `wiki:`, `mailto:`).
+//
+//   #link("doi:10.1016/0890-5401(91)90052-4")      // → the reference entry, if imported
+//   #link("arxiv:2101.00001")[the preprint]
+//   #helia.link("wiki:Adjoint functors")
+//   #import "@base/links": github
+//   #github.link("typst/typst#1")                   // any link type, registered or not
+//
+// Every link type this entry exports applies project-wide because
+// `@base/links` is listed in `[links] types` of helia.toml (the default).
+// Declare your own in any entry and list it there:
+//
+//   // entries/my-links.hel
+//   #let lean = helia.link-type(name: "lean", badge: "Lean",
+//     url: "https://leanprover-community.github.io/mathlib4_docs/find/?pattern={}")
+//
+//   # helia.toml
+//   [links]
+//   types = ["my-links", "@base/links"]
+//
+// `helia.link-type(name:, url:, badge:, title:, style:, resolve:)`:
+// - `url`: a template (`{}` = the target) or a function of the target
+//   returning a URL, `(url:, entry:, body:)`, or content.
+// - `title`: default link text (template or function; default the target).
+// - `badge`: a short label shown before the link (HTML).
+// - `style`: `(accent: "#hex", class: "..")`.
+// - `resolve`: `"doi"`, `"eprint"` or `"isbn"`: link to the entry whose
+//   field has that value (with a `link` fact) instead of the URL.
+// Every typed link emits `link-ext(entry, scheme, target, url)`.
+// Manual: docs/manual/links.md.
+#helia.meta(title: [Link types], tags: ("base", "links"))
+
+#let link-type = helia.link-type
+
+/// `doi:10.xxxx/yyy`: the reference entry with that DOI, else doi.org.
+#let doi = helia.link-type(
+  name: "doi",
+  url: "https://doi.org/{}",
+  badge: "DOI",
+  resolve: "doi",
+  style: (accent: "#b5651d"),
+)
+
+/// `arxiv:2101.00001`: the reference entry with that eprint, else arXiv.
+#let arxiv = helia.link-type(
+  name: "arxiv",
+  url: "https://arxiv.org/abs/{}",
+  badge: "arXiv",
+  title: "arXiv:{}",
+  resolve: "eprint",
+  style: (accent: "#b31b1b"),
+)
+
+/// `isbn:978-...`: Open Library (or the entry with that ISBN).
+#let isbn = helia.link-type(
+  name: "isbn",
+  url: t => "https://openlibrary.org/isbn/" + t.replace("-", "").replace(" ", ""),
+  badge: "ISBN",
+  title: "ISBN {}",
+  resolve: "isbn",
+)
+
+/// `file:notes/draft.pdf`: an asset of the project.
+#let file = helia.link-type(
+  name: "file",
+  url: t => helia.asset(t).url,
+  badge: "file",
+)
+
+/// `agda:Data.Nat.Base`: a module of the Agda standard library's HTML.
+#let agda = helia.link-type(
+  name: "agda",
+  url: t => {
+    let (m, frag) = if t.contains("#") { let p = t.split("#"); (p.at(0), "#" + p.at(1)) } else { (t, "") }
+    "https://agda.github.io/agda-stdlib/master/" + m + ".html" + frag
+  },
+  badge: "Agda",
+  title: t => raw(t),
+  style: (accent: "#1f6feb"),
+)
+
+/// `github:owner/repo`, `github:owner/repo#12` (issue or pull request).
+#let github = helia.link-type(
+  name: "github",
+  url: t => if t.contains("#") {
+    let p = t.split("#")
+    "https://github.com/" + p.at(0) + "/issues/" + p.at(1)
+  } else { "https://github.com/" + t },
+  badge: "GitHub",
+  style: (accent: "#57606a"),
+)
+
+/// `nlab:adjoint functor`: an nLab page (see `@base/nlab` for snapshots
+/// and transclusion).
+#let nlab = helia.link-type(
+  name: "nlab",
+  url: t => "https://ncatlab.org/nlab/show/" + t.replace(" ", "+"),
+  badge: "nLab",
+  style: (accent: "#226622"),
+)
+
+/// `wiki:Adjoint functors`: English Wikipedia (see `@base/wikipedia`).
+#let wiki = helia.link-type(
+  name: "wiki",
+  url: t => "https://en.wikipedia.org/wiki/" + t.replace(" ", "_").replace("?", "%3F"),
+  badge: "Wikipedia",
+  style: (accent: "#3366cc"),
+)
+
+/// `mailto:someone@example.org`.
+#let mailto = helia.link-type(name: "mailto", url: "mailto:{}")

@@ -1,0 +1,18 @@
+---
+source: crates/helia-elab/tests/types.rs
+expression: types_of(& src)
+---
+a: auto
+b: bool
+cat: str
+cmp: bool
+d: date
+f: float
+l: label
+mixed: float
+n: int
+nothing: none
+ratio: float
+s: str
+sum: int
+t: type

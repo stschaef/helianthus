@@ -1,0 +1,32 @@
+---
+source: crates/helia-export/tests/markdown.rs
+expression: e.text
+---
+---
+title: "Three levels"
+id: "root"
+---
+
+Root body text.
+
+See [Grandchild B](#entry-lvl-b) (transcluded) and [an outside entry](https://example.net/elsewhere.html) (not transcluded), and [a labelled section](#lvl-a-sec).
+
+# <a id="entry-lvl-a"></a>Child A
+
+Child A body text.
+
+## <a id="lvl-a-sec"></a>Section in A
+
+A footnote in A.[^1]
+
+## <a id="entry-lvl-b"></a>Grandchild B
+
+Grandchild B body text.
+
+### <a id="entry-lvl-c"></a>Great-grandchild C
+
+Great-grandchild C body text.
+
+#### Heading in C
+
+[^1]: Footnote from child A.

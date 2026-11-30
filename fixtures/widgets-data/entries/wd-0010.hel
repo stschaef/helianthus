@@ -1,0 +1,16 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Representation of events in nerve nets and finite automata],
+  entry-type: "chapter",
+  author: ("S. C. Kleene",),
+  year: 1956,
+  container: "Automata Studies",
+  reading: "read",
+  rating: 5,
+  tags: ("automata", "classic"),
+  notes: "Where regular events come from.",
+  pdf: helia.asset("kleene.pdf"),
+  doi: "10.1515/9781400882618-002",
+  bibtex: "@incollection{kleene56, author = {Kleene, S. C.}, title = {Representation of events in nerve nets and finite automata}, booktitle = {Automata Studies}, year = {1956}}",
+)

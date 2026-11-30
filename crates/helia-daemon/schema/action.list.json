@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "action.list",
+  "description": "Actions declared with helia.action in the project and the base library (facts action(entry, name)), sorted by name; a project action shadows a base action of the same name.",
+  "mutating": false,
+  "params": { "type": ["object", "array", "null"] },
+  "result": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["name", "entry", "description", "permission", "params"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "entry": { "type": "string" },
+        "description": { "type": ["string", "null"] },
+        "permission": { "enum": ["create", "edit", "network"] },
+        "params": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "optional", "default"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "enum": ["string", "int", "number", "bool", "date", "list", "entry"] },
+              "optional": { "type": "boolean" },
+              "default": {},
+              "description": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

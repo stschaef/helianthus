@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "encryption.save",
+  "description": "Encrypt text into an encrypted entry file (path: *.hel.age inside an entry root, absolute or relative to the project root), verify, write atomically and rebuild. Refuses when the plaintext <id>.hel exists. Used by editors saving decrypted buffers.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["path", "text"],
+    "properties": { "path": { "type": "string" }, "text": { "type": "string" } }
+  },
+  "result": {
+    "type": "object",
+    "required": ["path"],
+    "additionalProperties": false,
+    "properties": { "path": { "type": "string" }, "id": { "type": ["string", "null"] } }
+  }
+}

@@ -1,0 +1,156 @@
+#import "@base/slides": *
+#import "@base/scene": scene, tree, node, math, text, create, write, fade-in, transform, highlight, indicate, color, par, seq, node-of, rule-of, rule-label-of
+#import "stlc-widget": stlc
+#show: slides.with(transition: "slide")
+#helia.meta(
+  title: [The simply typed λ-calculus],
+  subtitle: [syntax, typing and evaluation, animated],
+  author: "helia demos",
+  tags: ("demo", "slides", "types"),
+)
+
+// ------------------------------------------------------------ the derivation
+//
+// ⊢ (λf:Nat→Nat. f 0) succ : Nat, checked goal by goal. Node names let the
+// animation address goals, bars and rule names.
+
+#let deriv = tree(
+  node($tack.r (lambda f : "Nat" -> "Nat". f space 0) space "succ" : "Nat"$, name: "app", rule: [T-App],
+    node($tack.r lambda f : "Nat" -> "Nat". f space 0 : ("Nat" -> "Nat") -> "Nat"$, name: "abs", rule: [T-Abs],
+      node($f : "Nat" -> "Nat" tack.r f space 0 : "Nat"$, name: "app2", rule: [T-App],
+        node($f : "Nat" -> "Nat" tack.r f : "Nat" -> "Nat"$, name: "var", rule: [T-Var]),
+        node($f : "Nat" -> "Nat" tack.r 0 : "Nat"$, name: "zero", rule: [T-Nat]),
+      ),
+    ),
+    node($tack.r "succ" : "Nat" -> "Nat"$, name: "succ", rule: [T-Succ]),
+  ),
+  style: "rule",
+  at: (0.8, -1.2),
+  node-size: 0.3,
+  sibling-gap: 0.6,
+)
+
+/// Focus a goal, draw its rule, and grow its premises as new goals.
+#let step(goal, premises, note) = seq(
+  par(highlight(node-of(deriv, goal), color: "yellow"), transform(note.at(0), note.at(1))),
+  par(
+    create(rule-of(deriv, goal)),
+    write(rule-label-of(deriv, goal)),
+    ..premises.map(p => fade-in(node-of(deriv, p), shift: (0, -0.3))),
+  ),
+  highlight(node-of(deriv, goal), on: false, duration: 0.3),
+)
+
+#let say(s) = text(s, at: (0, 3.1), size: 0.32, fill: "muted", id: "say-" + s)
+
+#let derivation = scene(width: 14, height: 7, title: "Type checking (λf:Nat→Nat. f 0) succ", _ => {
+  let s0 = say("The goal: what is the type of the program?")
+  let s1 = say("An application: T-App gives two goals")
+  let s2 = say("A λ: T-Abs puts f : Nat → Nat into the context")
+  let s3 = say("Another application, inside the body")
+  let s4 = say("f is in the context: T-Var closes the goal")
+  let s5 = say("0 : Nat by T-Nat, and succ : Nat → Nat by T-Succ")
+  let s6 = say("Every goal is closed: the program has type Nat")
+  (
+    deriv,
+    par(create(node-of(deriv, "app")), fade-in(s0)),
+    step("app", ("abs", "succ"), (s0, s1)),
+    step("abs", ("app2",), (s1, s2)),
+    step("app2", ("var", "zero"), (s2, s3)),
+    step("var", (), (s3, s4)),
+    par(
+      transform(s4, s5),
+      create(rule-of(deriv, "zero")), write(rule-label-of(deriv, "zero")),
+      create(rule-of(deriv, "succ")), write(rule-label-of(deriv, "succ")),
+    ),
+    par(transform(s5, s6), highlight(node-of(deriv, "app"), color: "green"), color(node-of(deriv, "app"), fill: "green")),
+  )
+})
+
+// ------------------------------------------------------------ reduction
+//
+// Each β-step morphs the term glyph by glyph: identical glyphs glide to
+// their new places, the rest fade.
+
+#let term(m, id) = math(m, id: id, at: (0, 0.3), size: 0.62)
+#let rule(s, id) = text(s, id: id, at: (0, -1.5), size: 0.34, fill: "muted")
+
+#let reduction = scene(width: 12, height: 4.5, title: "Call-by-value reduction", _ => {
+  let t0 = term($(lambda x : "Nat". lambda f : "Nat" -> "Nat". f space x) space 3 space "succ"$, "t0")
+  let t1 = term($(lambda f : "Nat" -> "Nat". f space 3) space "succ"$, "t1")
+  let t2 = term($"succ" space 3$, "t2")
+  let t3 = term($4$, "t3")
+  let r0 = rule("the redex: (λx. …) applied to the value 3", "r0")
+  let r1 = rule("E-AppAbs: substitute [x ↦ 3]", "r1")
+  let r2 = rule("E-AppAbs: substitute [f ↦ succ]", "r2")
+  let r3 = rule("E-Succ: succ 3 ⟶ 4, a value", "r3")
+  (
+    t0,
+    fade-in(r0),
+    par(transform(t0, t1), transform(r0, r1)),
+    par(transform(t1, t2), transform(r1, r2)),
+    par(transform(t2, t3), transform(r2, r3)),
+    indicate(t3),
+  )
+})
+
+#let capture = scene(width: 12, height: 4.5, title: "Capture-avoiding substitution", _ => {
+  let q = math($[x |-> y] (lambda y : "Nat". x)$, id: "q", at: (0, 1.3), size: 0.6)
+  let wrong = math($lambda y : "Nat". y$, id: "wrong", at: (-3, -0.6), size: 0.6)
+  let right = math($lambda y' : "Nat". y$, id: "right", at: (3, -0.6), size: 0.6)
+  let w = text("naive: the free y is captured", id: "w", at: (-3, -1.7), size: 0.3, fill: "red")
+  let r = text("rename the binder first", id: "r", at: (3, -1.7), size: 0.3, fill: "green")
+  (
+    q,
+    par(fade-in(wrong, shift: (0, -0.3)), fade-in(w)),
+    par(color(wrong, fill: "red"), indicate(wrong, color: "red")),
+    par(fade-in(right, shift: (0, -0.3)), fade-in(r)),
+    color(right, fill: "green"),
+  )
+})
+
+= Terms and types
+
+$ T ::= "Nat" | "Bool" | T -> T $
+
+#pause
+
+$ t ::= x | lambda x : T. t | t space t | n | "succ" | "pred" | "iszero" | "if" t "then" t "else" t $
+
+#notes[Application associates to the left; λ extends as far right as it can.]
+
+= Typing rules
+
+#columns[
+  $ (x : T in Gamma)/(Gamma tack x : T) "T-Var" $
+  $ (Gamma, x : T_1 tack t : T_2)/(Gamma tack lambda x : T_1. t : T_1 -> T_2) "T-Abs" $
+][
+  $ (Gamma tack t_1 : T_1 -> T_2 quad Gamma tack t_2 : T_1)/(Gamma tack t_1 space t_2 : T_2) "T-App" $
+  $ (Gamma tack t_1 : "Bool" quad Gamma tack t_2 : T quad Gamma tack t_3 : T)/(Gamma tack "if" t_1 "then" t_2 "else" t_3 : T) "T-If" $
+]
+
+#notes[One rule per form of term: the checker is syntax directed.]
+
+= A derivation, goal by goal
+
+#derivation(fragments: true)
+
+#notes[Each key press focuses one goal, picks the rule by the shape of the term, and adds its premises.]
+
+= Evaluation
+
+#reduction(fragments: true)
+
+#notes[Call-by-value: the argument 3 is already a value, so β fires at once.]
+
+= Capture
+
+#capture(fragments: true)
+
+#notes[Only open terms can be captured; normal order meets them because it reduces under λ.]
+
+= Your turn
+
+#stlc(term: "(\\x:Nat. \\f:Nat->Nat. f x) 3 succ", tab: "eval")
+
+#notes[The full explanation is on the page @stlc.]

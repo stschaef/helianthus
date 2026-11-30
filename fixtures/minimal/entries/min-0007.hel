@@ -1,0 +1,22 @@
+// Math, a transcluded theorem, and a transcluded recipe (rendered through the
+// recipe kind's `transcluded` layout as a card).
+#helia.meta(title: [The mathematics of pancakes], tags: ("math", "food"), visibility: "public")
+
+= Flipping
+
+A stack of $n$ pancakes is a permutation $sigma in S_n$; a spatula inserted
+below the $k$-th pancake applies the prefix reversal
+$ r_k = (1 space k)(2 space k - 1) dots.c, quad 2 <= k <= n. $
+Sorting the stack means writing $sigma^(-1)$ as a word in the $r_k$. The
+simple strategy, bringing the largest unsorted pancake to the top and then
+flipping it into place, uses at most $2n - 3$ flips.
+
+#helia.transclude("min-0009")
+
+= Cooking
+
+A pancake of radius $r$ and thickness $h$ has volume $V = pi r^2 h$, so the
+#helia.link("min-0002")[recipe below] (about 60 ml of batter each, $h approx 0.6 "cm"$) makes pancakes of radius
+$ r = sqrt(V / (pi h)) approx sqrt(60 / (0.6 pi)) approx 5.6 "cm". $
+
+#helia.transclude("min-0002")

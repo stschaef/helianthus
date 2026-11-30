@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tangle.run",
+  "description": "Extension (what helia tangle does): write the files assembled from literate chunks (@base/literate) under `out` (default: [literate] out, else <root>/tangle), only when their contents changed.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array", "null"],
+    "properties": {
+      "out": { "type": ["string", "null"], "description": "Output directory (relative to the project root, or absolute)." },
+      "files": { "type": ["array", "string", "null"], "items": { "type": "string" }, "description": "Only these tangled paths (default: all)." },
+      "line_directives": { "type": ["boolean", "null"], "description": "Force helia:begin/helia:end line directives on or off." },
+      "dry_run": { "type": ["boolean", "null"] }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["out", "files", "written", "unchanged", "errors", "diagnostics"],
+    "additionalProperties": false,
+    "properties": {
+      "out": { "type": "string" },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["path", "lang", "lines", "status", "pieces"],
+          "additionalProperties": false,
+          "properties": {
+            "path": { "type": "string" },
+            "lang": { "type": "string" },
+            "lines": { "type": "integer", "minimum": 0 },
+            "status": { "enum": ["written", "unchanged", "dry-run", "error"] },
+            "pieces": { "type": "array", "items": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 } }
+          }
+        }
+      },
+      "written": { "type": "integer", "minimum": 0 },
+      "unchanged": { "type": "integer", "minimum": 0 },
+      "errors": { "type": "integer", "minimum": 0 },
+      "diagnostics": { "$ref": "defs.json#/$defs/Diagnostics" }
+    }
+  }
+}

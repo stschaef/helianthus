@@ -1,0 +1,14 @@
+{"meta":{"count":2},"results":[
+ {"id":"https://openalex.org/W1","doi":"https://doi.org/10.1016/0304-3975(87)90045-4","display_name":"Linear logic","title":"Linear logic",
+  "publication_year":1987,"cited_by_count":5200,
+  "authorships":[{"author":{"display_name":"Jean-Yves Girard"}}],
+  "primary_location":{"source":{"display_name":"Theoretical Computer Science"},"landing_page_url":"https://doi.org/10.1016/0304-3975(87)90045-4"},
+  "open_access":{"is_oa":true,"oa_url":"https://www.sciencedirect.com/science/article/pii/0304397587900454/pdf"},
+  "best_oa_location":{"pdf_url":"https://www.sciencedirect.com/science/article/pii/0304397587900454/pdf","landing_page_url":"https://doi.org/10.1016/0304-3975(87)90045-4"},
+  "abstract_inverted_index":{"The":[0],"linear":[1],"logic":[2],"paper.":[3]}},
+ {"id":"https://openalex.org/W2","doi":null,"display_name":"Session Types as Linear Logic Propositions","title":"Session Types as Linear Logic Propositions",
+  "publication_year":2010,"cited_by_count":300,
+  "authorships":[{"author":{"display_name":"Luís Caires"}},{"author":{"display_name":"Frank Pfenning"}}],
+  "primary_location":{"source":{"display_name":"CONCUR 2010"},"landing_page_url":"https://example.org/caires-pfenning"},
+  "open_access":{"is_oa":false,"oa_url":null},"best_oa_location":null,"abstract_inverted_index":null}
+]}

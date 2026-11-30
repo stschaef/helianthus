@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# agda-check: type-check the Agda module on stdin.
+#
+# Used by the @base/agda-check extern. Input format: the first line is a
+# colon-separated include path (may be empty); the rest is the module. The
+# module is written to <Name>.agda, where <Name> comes from its
+# `module <Name> where` line (default: Scratch, with that line added).
+# Success prints agda's output; a type error exits 1 with agda's output on
+# stderr.
+#
+# Environment:
+#   FX_FAKE_TOOLS=1   do not run Agda; print `fake-agda: <Name> OK <hash>`, or
+#                     fail when the module contains the text FAKE-TYPE-ERROR.
+#   FX_AGDA           agda command (default: agda)
+set -euo pipefail
+
+IFS= read -r include_path || true
+code=$(cat)
+
+name=$(printf '%s\n' "$code" | sed -nE 's/^[[:space:]]*module[[:space:]]+([^[:space:]]+)[[:space:]]+where.*/\1/p' | head -n1)
+if [[ -z "$name" ]]; then
+  name=Scratch
+  code=$(printf 'module Scratch where\n\n%s' "$code")
+fi
+
+if [[ "${FX_FAKE_TOOLS:-}" == 1 || ",${FX_FAKE_TOOLS:-}," == *",agda,"* ]]; then
+  if [[ "$code" == *FAKE-TYPE-ERROR* ]]; then
+    echo "agda-check (fake): $name.agda: type error" >&2
+    exit 1
+  fi
+  printf 'fake-agda: %s OK %s\n' "$name" "$(printf '%s' "$code" | sha256sum | cut -c1-16)"
+  exit 0
+fi
+
+agda_cmd=${FX_AGDA:-agda}
+if ! command -v "$agda_cmd" >/dev/null 2>&1; then
+  echo "agda-check: '$agda_cmd' not found on PATH" >&2
+  exit 127
+fi
+
+# Resolved (macOS /tmp -> /private/tmp): Agda reports real paths, and the
+# scratch prefix is stripped from its messages textually.
+work=$(cd "$(mktemp -d)" && pwd -P)
+trap 'rm -rf "$work"' EXIT
+file="$work/${name//.//}.agda"
+mkdir -p "$(dirname "$file")"
+printf '%s\n' "$code" > "$file"
+args=(-i "$work")
+IFS=: read -r -a dirs <<< "$include_path"
+for d in "${dirs[@]}"; do if [[ -n "$d" ]]; then args+=(-i "$d"); fi; done
+# Strip the scratch directory from messages so output is stable.
+if out=$(cd "$work" && "$agda_cmd" "${args[@]}" "$file" 2>&1); then
+  out=${out//"$work/"/}
+  printf '%s\n' "$out"
+else
+  out=${out//"$work/"/}
+  printf '%s\n' "$out" >&2
+  exit 1
+fi

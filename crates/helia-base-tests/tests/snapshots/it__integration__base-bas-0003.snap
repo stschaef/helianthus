@@ -1,0 +1,58 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="theorem">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0003" data-kind="theorem">
+<h2 class="helia-heading"><span class="helia-taxon">Theorem.</span> Kleene</h2>
+<div class="helia-meta"><span class="helia-date">2026-09-21</span> · <span class="helia-tags"><span class="helia-tag" data-tag="math">math</span></span></div>
+</header>
+<div class="helia-body">
+<p>A language is regular iff some finite automaton accepts it. The proof uses <a class="helia-entry-link" data-entry="bas-0004" href="/bas-0004.html">Thompson’s construction</a>.</p>
+<section class="helia-transclusion" data-depth="1" data-entry="bas-0004">
+<details open>
+<summary class="helia-transclusion-summary"><h2 class="helia-transclusion-title"><span class="helia-number">1</span> <span class="helia-title">Thompson’s construction</span> <a class="helia-slug" href="/bas-0004.html">bas-0004</a></h2></summary>
+<div class="helia-transclusion-body">
+<div class="helia-env" data-entry="bas-0004" data-kind="lemma" data-label="Lemma" data-numbered="true">
+<p>Every regular expression has an equivalent NFA with <span class="helia-math helia-math-inline helia-pending"><code>epsilon</code></span>-transitions.</p>
+</div>
+</div>
+</details>
+</section>
+<section class="helia-transclusion" data-depth="1" data-entry="bas-0007">
+<details open>
+<summary class="helia-transclusion-summary"><h2 class="helia-transclusion-title"><span class="helia-number">2</span> <span class="helia-title">Proof of Kleene’s theorem</span> <a class="helia-slug" href="/bas-0007.html">bas-0007</a></h2></summary>
+<div class="helia-transclusion-body">
+<div class="helia-env" data-entry="bas-0007" data-kind="proof" data-label="Proof" data-numbered="false">
+<p>Thompson’s construction (<a class="helia-entry-link" data-entry="bas-0004" href="/bas-0004.html">Thompson’s construction</a>) gives one direction; state elimination gives the other.<span class="helia-qed">∎</span></p>
+</div>
+</div>
+</details>
+</section>
+</div>
+<footer class="helia-footer">
+<div class="helia-backlinks">
+<h3 class="helia-heading">Backlinks</h3>
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0014" href="/bas-0014.html">Write the minimality proof</a></li>
+</ul>
+</div>
+<div class="helia-related">
+<h3 class="helia-heading">Related</h3>
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0001" href="/bas-0001.html">Regular languages as types</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0002" href="/bas-0002.html">Regular expression</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0004" href="/bas-0004.html">Thompson’s construction</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0005" href="/bas-0005.html">Closure under complement</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0006" href="/bas-0006.html">Closure under intersection</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0008" href="/bas-0008.html">Even number of a’s</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0014" href="/bas-0014.html">Write the minimality proof</a></li>
+</ul>
+</div>
+</footer>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0003</span> <span class="helia-kind">theorem</span></div>
+</div>
+</div>

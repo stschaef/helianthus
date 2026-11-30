@@ -1,0 +1,27 @@
+#helia.meta(title: [Markup])
+
+Plain text with _emphasis_, *strong text*, and `inline_code()`.
+A second line in the same paragraph.
+
+Characters typst treats specially: \* \_ \# \$ \@ \< > \[brackets\] \` \~ \\\\ and \// not a comment, a \-- b, and 1. not a list.
+
+- First item
+- Second item with _emphasis_
+  - Nested item
+
++ One
++ Two
+
+```
+fn main() {
+    println!("hi");
+}
+```
+
+Verbatim forms: `a {b} c` and ``` x ` y ``` and ` raw \p{x}`.
+
+#quote(block: true)[
+  A quoted remark.
+]
+
+emph#emph[inside]word and *bold*.

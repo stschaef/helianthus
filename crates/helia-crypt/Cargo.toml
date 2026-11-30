@@ -1,0 +1,16 @@
+[package]
+name = "helia-crypt"
+description = "Encryption at rest for helia entries (`<id>.hel.age`): age recipients and identities, helia.toml `[encryption]`, git hygiene helpers."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+camino.workspace = true
+serde.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+age = { version = "0.11", default-features = false }
+
+[dev-dependencies]
+tempfile.workspace = true

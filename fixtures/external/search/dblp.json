@@ -1,0 +1,8 @@
+{"result":{"query":"linear logic","status":{"@code":"200","text":"OK"},"hits":{"@total":"2","@sent":"2","hit":[
+ {"@score":"10","@id":"1","info":{"authors":{"author":{"@pid":"g/JYGirard","text":"Jean-Yves Girard"}},
+   "title":"Linear Logic.","venue":"Theor. Comput. Sci.","volume":"50","pages":"1-102","year":"1987","type":"Journal Articles",
+   "doi":"10.1016/0304-3975(87)90045-4","ee":"https://doi.org/10.1016/0304-3975(87)90045-4","url":"https://dblp.org/rec/journals/tcs/Girard87"}},
+ {"@score":"9","@id":"2","info":{"authors":{"author":[{"text":"Jean-Yves Girard"}]},
+   "title":"Proof Nets Revisited.","venue":"CoRR","volume":"abs/2405.12345","year":"2024","type":"Informal Publications",
+   "ee":"https://arxiv.org/abs/2405.12345","url":"https://dblp.org/rec/journals/corr/abs-2405-12345"}}
+]}}}

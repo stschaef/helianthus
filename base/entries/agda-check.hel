@@ -1,0 +1,41 @@
+// @base/agda-check: type-check an Agda module at build time.
+//
+//   #import "@base/agda-check": agda-check
+//   #let m = helia.capture("~/my-agda-project", "src/Parser.agda")
+//   #agda-check(m)                    // "OK" or a failure diagnostic
+//   #agda-check(```agda
+//   module Scratch where
+//   data ⊤ : Set where tt : ⊤
+//   ```)
+//
+// The helper writes the code to `<Module>.agda` (the name is read from its
+// `module ... where` line; `Scratch` when there is none) in the scratch
+// directory and runs `agda` on it. Success returns Agda's output (usually
+// "Checking ... OK"-style lines); a type error fails the extern, which is a
+// diagnostic on the calling entry and an error placeholder on its page.
+// `include-path` lists library directories passed to agda as `-i`. The
+// extern sandbox only lets it read paths the declaration lists under
+// `read-paths`, which is empty here: copy this entry into your project and
+// list your library directories there.
+#helia.meta(title: [The Agda type-checking extern], tags: ("base", "extern"))
+
+#let agda-extern = helia.extern(
+  name: "agda-check",
+  args: (code: "string", include-path: "string"),
+  returns: "text",
+  run: (
+    command: ("agda-check",),
+    // First line: colon-separated include path; the rest is the module.
+    stdin: (code, include-path) => include-path + "\n" + code,
+    stdout: "text",
+    timeout: 300,
+    network: false,
+    read-paths: (),
+  ),
+  version: "agda-check-1",
+)
+
+#let agda-check(code, include-path: "") = agda-extern(
+  code: if type(code) == str { code } else { code.text },
+  include-path: include-path,
+)

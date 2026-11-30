@@ -1,0 +1,12 @@
+---
+source: crates/helia-elab/tests/types.rs
+expression: types_of(& src)
+---
+both: ((a: 't0, b: 't1, ..'r2)) -> array<dynamic>
+empty: ()
+get-name: ((name: 't0, ..'r1)) -> 't0
+merged: (x: int, y: float, z: int)
+name: str
+person: (age: int, name: str)
+point: (x: int, y: float)
+px: int

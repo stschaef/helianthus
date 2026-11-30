@@ -1,0 +1,211 @@
+#import "@base/slides": *
+#import "@base/scene": scene, slider, handle, polygon, math, text, create, write, fade-in, fade-out, animate, transform, indicate, stagger, par, grow
+#show: slides.with(transition: "slide", aspect: 16/9)
+#helia.meta(
+  title: [The Pythagorean theorem],
+  subtitle: [a proof by rearrangement, animated],
+  author: "helia",
+  date: "2026-09-24",
+  tags: ("demo", "slides", "scene"),
+)
+
+// ------------------------------------------------------------------ the proof scene
+//
+// The (a+b)-square has side 5 scene units whatever a and b are; a
+// length t of the triangle is t * 5 / (a + b) units. Points are written as
+// coefficients of (α, β, S) where α = a·L, β = b·L and S = 5, so one helper
+// builds every reactive polygon.
+
+#let x0 = -6
+#let y0 = -2.5
+#let lin(c, al, be) = c.at(0) * al + c.at(1) * be + c.at(2) * 5
+// The expression language has no `map`, so unroll it for three and four points.
+#let tri(c1, c2, c3) = p => {
+  let L = 5 / (p.a + p.b)
+  let al = p.a * L
+  let be = p.b * L
+  (
+    (x0 + lin(c1.at(0), al, be), y0 + lin(c1.at(1), al, be)),
+    (x0 + lin(c2.at(0), al, be), y0 + lin(c2.at(1), al, be)),
+    (x0 + lin(c3.at(0), al, be), y0 + lin(c3.at(1), al, be)),
+  )
+}
+#let quad(c1, c2, c3, c4) = p => {
+  let L = 5 / (p.a + p.b)
+  let al = p.a * L
+  let be = p.b * L
+  (
+    (x0 + lin(c1.at(0), al, be), y0 + lin(c1.at(1), al, be)),
+    (x0 + lin(c2.at(0), al, be), y0 + lin(c2.at(1), al, be)),
+    (x0 + lin(c3.at(0), al, be), y0 + lin(c3.at(1), al, be)),
+    (x0 + lin(c4.at(0), al, be), y0 + lin(c4.at(1), al, be)),
+  )
+}
+#let at(c) = p => {
+  let L = 5 / (p.a + p.b)
+  (x0 + lin(c.at(0), p.a * L, p.b * L), y0 + lin(c.at(1), p.a * L, p.b * L))
+}
+
+// Coefficients: O = (0,0,0); A = α; B = β; S = the side.
+#let O = (0, 0, 0)
+#let A = (1, 0, 0)
+#let B = (0, 1, 0)
+#let S = (0, 0, 1)
+#let H = (0.5, 0.5, 0)   // (α + β) / 2 = S / 2
+#let HA = (0.5, 0, 0)    // α / 2
+#let AS = (0.5, 0, 0.5)  // (α + S) / 2
+
+#let proof = scene(
+  width: 12,
+  height: 6.5,
+  title: "Rearranging four right triangles inside the (a+b)-square",
+  params: (a: slider(1, 4, 3, step: 0.5, label: "a"), b: slider(1, 4, 4, step: 0.5, label: "b")),
+  _ => {
+    let tri-style = (fill: "blue", fill-opacity: 0.35, stroke: "blue", stroke-width: 0.04)
+    // Arrangement 1: a triangle in each corner, the c-square tilted inside.
+    let t1 = polygon(id: "t1", points: tri((O, O), (A, O), (O, B)), ..tri-style)
+    let t2 = polygon(id: "t2", points: tri((S, O), (S, A), (A, O)), ..tri-style)
+    let t3 = polygon(id: "t3", points: tri((S, S), (B, S), (S, A)), ..tri-style)
+    let t4 = polygon(id: "t4", points: tri((O, S), (O, B), (B, S)), ..tri-style)
+    let frame = polygon(id: "frame", points: quad((O, O), (S, O), (S, S), (O, S)), stroke-width: 0.06)
+    let csq = polygon(id: "csq", points: quad((A, O), (S, A), (B, S), (O, B)), fill: "yellow", fill-opacity: 0.45, stroke: "orange")
+    let clab = math($c^2$, at: at((H, H)), size: 0.7)
+    let asq = polygon(id: "asq", points: quad((O, O), (A, O), (A, A), (O, A)), fill: "red", fill-opacity: 0.4, stroke: "red")
+    let bsq = polygon(id: "bsq", points: quad((A, A), (S, A), (S, S), (A, S)), fill: "green", fill-opacity: 0.4, stroke: "green")
+    let alab = math($a^2$, at: at((HA, HA)), size: 0.6)
+    let blab = math($b^2$, at: at((AS, AS)), size: 0.6)
+    let e1 = math($(a + b)^2 = c^2 + 4 dot 1/2 a b$, id: "e1", at: (3.2, 1.6), size: 0.55)
+    let e2 = math($(a + b)^2 = a^2 + b^2 + 4 dot 1/2 a b$, id: "e2", at: (3.2, 1.6), size: 0.55)
+    let e3 = math($a^2 + b^2 = c^2$, id: "e3", at: (3.2, 1.6), size: 0.8)
+    let nums = math(
+      p => str(p.a) + "^2 + " + str(p.b) + "^2 = " + str(p.a * p.a) + " + " + str(p.b * p.b) + " = " + str(p.a * p.a + p.b * p.b),
+      id: "nums", at: (3.2, 0.3), size: 0.5, fill: "muted",
+    )
+    let cval = math(
+      p => "c = sqrt(" + str(p.a * p.a + p.b * p.b) + ") approx " + str(calc.round(calc.sqrt(p.a * p.a + p.b * p.b), digits: 2)),
+      id: "cval", at: (3.2, -0.7), size: 0.5, fill: "muted",
+    )
+    (
+      frame,
+      // 1. Four copies of the triangle, one in each corner.
+      stagger(lag: 0.25, create(t1), create(t2), create(t3), create(t4)),
+      // 2. What is left over is a square of side c.
+      par(fade-in(csq), write(clab), write(e1)),
+      // 3. Slide the triangles into the other arrangement.
+      par(
+        fade-out(csq, duration: 0.5),
+        fade-out(clab, duration: 0.5),
+        animate(t1, points: tri((O, A), (A, A), (O, S)), duration: 1.6),
+        animate(t3, points: tri((A, A), (A, O), (S, A)), duration: 1.6),
+        animate(t4, points: tri((A, S), (O, S), (A, A)), duration: 1.6),
+      ),
+      // 4. Now the leftover area is a square of side a and one of side b.
+      par(fade-in(asq), fade-in(bsq), write(alab), write(blab), transform(e1, e2)),
+      // 5. Cancel the four triangles.
+      transform(e2, e3),
+      // 6. With numbers.
+      par(write(nums), write(cval), indicate(e3)),
+    )
+  },
+)
+
+// ------------------------------------------------------------------ drag the vertices
+//
+// Euclid's figure: squares on the legs and on the hypotenuse. Two handles
+// move the ends of the legs (each confined to its axis); everything else is
+// a reactive expression of their positions.
+
+#let cx = -4
+#let cy = -1
+#let u = 0.5
+#let la(p) = (p.A.at(0) - cx) / u
+#let lb(p) = (p.B.at(1) - cy) / u
+
+#let euclid = scene(
+  width: 13,
+  height: 9,
+  unit: 34,
+  title: "Squares on the sides of a right triangle",
+  params: (
+    A: handle(cx + 3 * u, cy, snap: 0.5, bounds: ((cx + u, cy), (cx + 6 * u, cy)), label: "leg a"),
+    B: handle(cx, cy + 4 * u, snap: 0.5, bounds: ((cx, cy + u), (cx, cy + 6 * u)), label: "leg b"),
+  ),
+  _ => {
+    let tri = polygon(points: p => ((cx, cy), p.A, p.B), fill: "blue", fill-opacity: 0.3, stroke: "blue")
+    let sa = polygon(points: p => ((cx, cy), p.A, (p.A.at(0), cy - la(p) * u), (cx, cy - la(p) * u)), fill: "red", fill-opacity: 0.3, stroke: "red")
+    let sb = polygon(points: p => ((cx, cy), p.B, (cx - lb(p) * u, p.B.at(1)), (cx - lb(p) * u, cy)), fill: "green", fill-opacity: 0.3, stroke: "green")
+    let sc = polygon(
+      points: p => (p.A, p.B, (p.B.at(0) + lb(p) * u, p.B.at(1) + la(p) * u), (p.A.at(0) + lb(p) * u, p.A.at(1) + la(p) * u)),
+      fill: "yellow", fill-opacity: 0.35, stroke: "orange",
+    )
+    let ta = math(p => str(la(p) * la(p)), at: p => ((cx + p.A.at(0)) / 2, cy - la(p) * u / 2), size: 0.5)
+    let tb = math(p => str(lb(p) * lb(p)), at: p => (cx - lb(p) * u / 2, (cy + p.B.at(1)) / 2), size: 0.5)
+    let tc = math(
+      p => str(la(p) * la(p) + lb(p) * lb(p)),
+      at: p => ((p.A.at(0) + p.B.at(0) + lb(p) * u) / 2, (p.A.at(1) + p.B.at(1) + la(p) * u) / 2),
+      size: 0.5,
+    )
+    let eqn = math(
+      p => str(la(p)) + "^2 + " + str(lb(p)) + "^2 = " + str(la(p) * la(p) + lb(p) * lb(p)) + " = c^2",
+      at: (3.6, 2.5), size: 0.55,
+    )
+    let hint = text("drag the two dots", at: (3.6, -2.8), size: 0.35, fill: "muted")
+    (
+      tri,
+      hint,
+      par(grow(sa), grow(sb)),
+      grow(sc),
+      par(write(ta), write(tb), write(tc)),
+      write(eqn),
+    )
+  },
+)
+
+= The claim
+
+For a right triangle with legs $a$, $b$ and hypotenuse $c$:
+
+$ a^2 + b^2 = c^2 $
+
+#pause
+
+We prove it by moving four copies of the triangle around. No algebra
+beyond areas.
+
+#notes[Ask the audience who remembers a proof. Most remember none.]
+
+= Rearrangement
+
+#proof(fragments: true)
+
+#notes[
+  Each key press plays one step of the scene: the scene's steps are bound
+  to the slide's fragments. Step 3 moves three triangles; the fourth stays.
+]
+
+== Try other triangles
+
+#proof(controls: true)
+
+The sliders change $a$ and $b$; every shape and the equation follow. The
+numbers are typeset by typst at build time for every slider position.
+
+= Euclid's figure
+
+#euclid()
+
+#notes[Drag the dots. Areas of the three squares update live.]
+
+= Why it works
+
+#columns[
+  The big square has area $(a + b)^2$ in both pictures.
+
+  #fragment(effect: "fade-up")[Both contain the same four triangles.]
+][
+  #fragment(effect: "fade-up")[So the leftovers have equal area:]
+
+  #fragment(effect: "highlight-blue")[$c^2 = a^2 + b^2$.]
+]
+
+#notes[That's the whole proof.]

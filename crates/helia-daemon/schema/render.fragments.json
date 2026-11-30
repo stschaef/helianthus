@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "render.fragments",
+  "description": "Extension (editor previews, like org-latex-preview): the previewable fragments of an entry or buffer -- inline math $..$, display math $ .. $, typst islands and command-extern islands -- with byte ranges into the text and editor-ready SVGs. Equations come from the typst-syntax tree of a per-buffer session (incrementally reparsed on edits); islands from the entry's elaborated content (memoized; recomputed on full requests), located at their call expressions. Command externs are only read from the store unless `run`. Every fragment has a content hash; rendered SVGs are cached by it (bounded LRU, plus the extern store across sessions). With `edits` the answer is a splice against the list the client last applied (`list`); with `stream` fragments outside `priority` arrive later as render.fragments.progress notifications.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "properties": {
+      "id": {
+        "description": "Entry ID, or {text} for text without an entry.",
+        "anyOf": [
+          { "$ref": "defs.json#/$defs/EntryId" },
+          { "type": "object", "required": ["text"], "properties": { "text": { "type": "string" } } },
+          { "type": "null" }
+        ]
+      },
+      "buffer": { "type": ["string", "null"], "description": "Session key (default: id)." },
+      "text": { "type": ["string", "null"], "description": "The full buffer text (else the entry's current source)." },
+      "edits": {
+        "type": "array",
+        "description": "Byte-range edits applied in order to the session text at version `base`.",
+        "items": {
+          "type": "object",
+          "required": ["start", "end"],
+          "properties": {
+            "start": { "type": "integer", "minimum": 0 },
+            "end": { "type": "integer", "minimum": 0 },
+            "text": { "type": "string" }
+          }
+        }
+      },
+      "base": { "type": ["integer", "null"] },
+      "version": { "type": ["integer", "null"] },
+      "list": { "type": ["integer", "null"], "description": "Version of the fragment list the client shows." },
+      "kinds": {
+        "type": ["array", "string", "null"],
+        "items": { "enum": ["math", "display", "typst", "extern", "equations", "islands", "all"] }
+      },
+      "color": { "$ref": "defs.json#/$defs/Color" },
+      "background": { "$ref": "defs.json#/$defs/Color" },
+      "scale": { "type": ["number", "null"], "minimum": 0 },
+      "size": { "type": ["number", "null"], "minimum": 1, "description": "Pixels per em (default 16)." },
+      "run": { "type": ["boolean", "null"] },
+      "have": { "type": "array", "items": { "type": "string" } },
+      "range": { "$ref": "defs.json#/$defs/ByteRange" },
+      "priority": { "$ref": "defs.json#/$defs/ByteRange" },
+      "stream": { "type": ["boolean", "null"] },
+      "sync": { "type": ["boolean", "null"] }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["buffer", "version", "fragments"],
+    "additionalProperties": false,
+    "properties": {
+      "buffer": { "type": "string" },
+      "version": { "type": ["integer", "null"] },
+      "resync": { "type": "boolean", "description": "The edits did not apply: send the full text." },
+      "total": { "type": "integer", "minimum": 0, "description": "Fragments in the whole buffer." },
+      "length": { "type": "integer", "minimum": 0, "description": "Byte length of the session text." },
+      "splice": { "$ref": "defs.json#/$defs/ByteRange", "description": "[index, delete_count]: replace that many fragments of the previous list at index with `fragments`." },
+      "range": { "type": "array" },
+      "fragments": { "type": "array", "items": { "$ref": "#/$defs/FragmentItem" } },
+      "stats": {
+        "type": "object",
+        "required": ["hits", "cached", "rendered", "deferred", "render_ms", "ms"],
+        "additionalProperties": false,
+        "properties": {
+          "hits": { "type": "integer", "minimum": 0 },
+          "cached": { "type": "integer", "minimum": 0 },
+          "rendered": { "type": "integer", "minimum": 0 },
+          "deferred": { "type": "integer", "minimum": 0 },
+          "parse_ms": { "type": "number", "description": "Text update, incremental reparse and scan." },
+          "islands_ms": { "type": "number", "description": "Island elaboration and location." },
+          "render_ms": { "type": "number" },
+          "ms": { "type": "number" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "FragmentItem": {
+      "type": "object",
+      "required": ["start", "end", "kind", "hash"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "integer", "minimum": 0, "description": "Byte offset (UTF-8) of the fragment: the opening $, or the # of an island call." },
+        "end": { "type": "integer", "minimum": 0 },
+        "kind": { "$ref": "defs.json#/$defs/FragmentKind" },
+        "hash": { "type": "string" },
+        "name": { "type": "string", "description": "The extern's name (islands)." },
+        "svg": { "type": "string" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "baseline": { "type": "number" },
+        "error": { "type": "string" },
+        "pending": { "type": "boolean", "description": "A command extern with no cached result (pass run: true)." },
+        "cached": { "type": "boolean", "description": "Listed in `have`: no SVG sent." },
+        "deferred": { "type": "boolean", "description": "Arrives in a render.fragments.progress notification." }
+      }
+    }
+  }
+}

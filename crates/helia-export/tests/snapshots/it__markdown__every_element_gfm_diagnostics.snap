@@ -1,0 +1,8 @@
+---
+source: crates/helia-export/tests/markdown.rs
+expression: diag_lines(&e)
+---
+W-EXPORT-FALLBACK: extern slow has no result yet; exported a placeholder
+W-EXPORT-FALLBACK: helia.html <aside> exported as its content
+W-EXPORT-FALLBACK: typst fragment has no rendered result; exported its source
+W-EXPORT-FALLBACK: widget "tetris" has no fallback slot; exported a placeholder

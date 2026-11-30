@@ -1,0 +1,11 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Interval Parsing Grammars],
+  author: ("jialunzhang", "yunrongluo"),
+  year: 2023,
+  month: 6,
+  entry-type: "inproceedings",
+  url: "https://example.org/ipg",
+  bibtex: "@InProceedings{zhang-2023,\n   title = {Interval Parsing Grammars},\n}",
+)

@@ -1,0 +1,8 @@
+---
+source: crates/helia-pdf/tests/printer.rs
+expression: "warnings.join(\"\\n\")"
+---
+W-PDF-FALLBACK: extern htmlgen returned HTML; printed its text content in PDF
+W-PDF-FALLBACK: extern slow has no result yet; printed a placeholder
+W-PDF-FALLBACK: helia.html <aside> printed as its text content in PDF
+W-PDF-FALLBACK: widget "tetris" has no fallback slot; printed a placeholder in PDF

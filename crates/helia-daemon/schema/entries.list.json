@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entries.list",
+  "description": "Project entries (base-library entries only with filter.include_base) with title, kind, visibility, path, tags, date and mtime (and the metadata fields asked for). Default order: by ID.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array", "null"],
+    "properties": {
+      "filter": {
+        "type": ["object", "null"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "type": ["string", "null"] },
+          "tag": { "type": ["string", "null"] },
+          "visibility": { "type": ["string", "null"] },
+          "text": { "type": ["string", "null"], "description": "Case-insensitive substring of the ID or title." },
+          "include_base": { "type": "boolean" }
+        }
+      },
+      "sort": { "enum": ["id", "title", "date", "mtime", null], "description": "date and mtime sort newest first." },
+      "fields": {
+        "type": ["array", "null"],
+        "items": { "type": "string" },
+        "description": "Metadata fields to give each entry in `fields`: a todo's status and due as its todo fact has them, any other as entry.get's meta."
+      }
+    }
+  },
+  "result": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["id", "title", "kind", "visibility", "path", "tags", "date", "mtime"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "kind": { "type": "string" },
+        "visibility": { "type": "string" },
+        "path": { "type": ["string", "null"], "description": "Relative to the project root." },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "date": { "type": ["string", "null"] },
+        "mtime": { "type": ["integer", "null"], "description": "Seconds since the Unix epoch." },
+        "fields": { "type": "object", "description": "The fields asked for that the entry has (absent when none were asked for)." }
+      }
+    }
+  }
+}

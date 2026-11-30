@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# latex-to-svg: a complete LaTeX document on stdin -> SVG on stdout.
+#
+# Used by the @base/latex extern. Runs `latex` then `dvisvgm --no-fonts`
+# (glyphs become paths, so the SVG needs no fonts and themes cannot restyle
+# the text; wrap the call in a figure if you need a background).
+#
+# Environment:
+#   FX_FAKE_TOOLS=1   (or a comma list containing `latex`) do not run LaTeX; print a deterministic SVG derived from
+#                     the input's SHA-256 (fails like LaTeX would when the input
+#                     has no \begin{document}). Used by CI smoke tests.
+#   FX_LATEX          latex command (default: latex)
+#   FX_DVISVGM        dvisvgm command (default: dvisvgm)
+set -euo pipefail
+
+input=$(cat)
+
+hash() { printf '%s' "$1" | sha256sum | cut -c1-16; }
+
+if [[ "${FX_FAKE_TOOLS:-}" == 1 || ",${FX_FAKE_TOOLS:-}," == *",latex,"* ]]; then
+  if [[ "$input" != *'\begin{document}'* ]]; then
+    echo "latex-to-svg (fake): ! LaTeX Error: Missing \\begin{document}." >&2
+    exit 1
+  fi
+  h=$(hash "$input")
+  printf '<svg xmlns="http://www.w3.org/2000/svg" width="40pt" height="10pt" viewBox="0 0 40 10" data-fake="latex" data-hash="%s"><path d="M0 0h40v10H0z" fill="currentColor"/></svg>\n' "$h"
+  exit 0
+fi
+
+latex_cmd=${FX_LATEX:-latex}
+dvisvgm_cmd=${FX_DVISVGM:-dvisvgm}
+for tool in "$latex_cmd" "$dvisvgm_cmd"; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "latex-to-svg: '$tool' not found on PATH" >&2
+    exit 127
+  fi
+done
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+printf '%s\n' "$input" > "$work/fx.tex"
+if ! (cd "$work" && "$latex_cmd" -interaction=nonstopmode -halt-on-error fx.tex >/dev/null 2>&1); then
+  echo "latex-to-svg: latex failed:" >&2
+  # The first error and a little context from the log.
+  grep -A6 '^!' "$work/fx.log" >&2 || tail -n 30 "$work/fx.log" >&2 || true
+  exit 1
+fi
+if ! (cd "$work" && "$dvisvgm_cmd" --no-fonts --exact-bbox --stdout fx.dvi 2>"$work/dvisvgm.err"); then
+  echo "latex-to-svg: dvisvgm failed:" >&2
+  cat "$work/dvisvgm.err" >&2
+  exit 1
+fi

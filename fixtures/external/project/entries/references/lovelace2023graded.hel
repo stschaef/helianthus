@@ -1,0 +1,30 @@
+// Imported by `helia ref add arXiv:2301.00001` on 2026-09-24 (via arxiv).
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Graded Monads and Effect Systems for Everyone],
+  entry-type: "article",
+  author: ("Ada Lovelace", "Émile Borel"),
+  year: 2023,
+  month: 1,
+  container: "Proc. ACM Program. Lang. 7 (2023)",
+  doi: "10.1145/9999999",
+  url: "https://arxiv.org/abs/2301.00001",
+  eprint: "2301.00001",
+  pdf: helia.asset("pdfs/lovelace2023graded.pdf"),
+  abstract: [We study graded monads. They are everywhere.],
+  bibtex: ```bibtex
+@article{lovelace2023graded,
+  title = {{Graded Monads and Effect Systems for Everyone}},
+  author = {Ada Lovelace and Émile Borel},
+  year = {2023},
+  month = {1},
+  journal = {Proc. ACM Program. Lang. 7 (2023)},
+  doi = {10.1145/9999999},
+  url = {https://arxiv.org/abs/2301.00001},
+  eprint = {2301.00001},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.PL}
+}
+```.text,
+)

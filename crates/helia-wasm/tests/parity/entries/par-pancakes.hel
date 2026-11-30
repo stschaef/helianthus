@@ -1,0 +1,6 @@
+#import "par-macros": recipe
+#show: recipe
+#helia.meta(title: [Pancakes], servings: 4, tags: ("food",))
+
++ Whisk.
++ Fry.

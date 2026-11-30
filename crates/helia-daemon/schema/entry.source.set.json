@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.source.set",
+  "description": "Extension (for the LSP's didChange): replace the entry's in-memory source with an unsaved buffer and re-elaborate; nothing is written. Returns the entry's diagnostics and publishes a diagnostics notification when they changed. The overlay lasts until entry.source.clear, entry.set, or a change of the file on disk; builds in the meantime use it.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id", "text"],
+    "properties": { "id": { "$ref": "defs.json#/$defs/EntryId" }, "text": { "type": "string" } }
+  },
+  "result": { "$ref": "#/$defs/SourceResult" },
+  "$defs": {
+    "SourceResult": {
+      "type": "object",
+      "required": ["id", "overlay", "diagnostics"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "overlay": { "type": "boolean" },
+        "diagnostics": { "$ref": "defs.json#/$defs/Diagnostics" }
+      }
+    }
+  }
+}

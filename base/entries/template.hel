@@ -1,0 +1,153 @@
+// @base/template: kinds from declarative parts.
+//
+//   #import "@base/template": template, by, get, long-date
+//   #let talk = helia.kind(
+//     name: "talk",
+//     fields: (venue: (type: "content", optional: true), slides: (type: "any", optional: true)),
+//     ..template(
+//       byline: e => by(get(e, "venue"), long-date(get(e, "date"))),
+//       links: (slides: [Slides]),
+//     ),
+//   )
+//
+// `template(..)` gives the kind its `byline`, `layout` and `transcluded`:
+//
+// - `byline: entry => content`: the line under the title, in the page header
+//   and wherever the entry is listed or transcluded;
+// - `links`: which fields are links, as `field: label`, or
+//   `field: (label: .., prefix: .., unless: ..)`. A field's value (a URL, an
+//   asset, or an identifier appended to `prefix`) becomes a labelled link,
+//   last in the page header's line and in a row under a transcluded entry; `unless:
+//   "doi"` drops it when the `doi` field makes a link (a publisher URL the DOI
+//   already reaches); a withheld PDF asset makes none, so `pdf-url: (..,
+//   unless: "pdf")` stands in for it where the profile withholds it. A PDF
+//   asset's link is followed by a "Download" link (`pdf-download`, @base/note)
+//   that saves it under its file name. A label may be a function of the field's value, to show
+//   the value itself (`label: v => [#v]`). An entry can relabel a link with
+//   its `labels` field, e.g. `labels: (eprint: [arXiv (extended version)])`;
+// - `summary: entry => content`: shown before the body, on the page and when
+//   transcluded (an abstract);
+// - `figure: entry => content`: after the summary, on the page only (a
+//   portrait);
+// - `after: entry => content`: after the body, on the page only (an embed,
+//   bibliographic details);
+// - `related-min`: how many tags another entry must share to be listed as
+//   related (default 1), on top of Related's specificity score (@base/note
+//   related-section: shared tags weigh more the fewer entries carry them);
+// - `backlinks: false`: leave the backlinks out of the footer (a kind that
+//   shows them in `after`, with @base/note's backlinks-section).
+//
+// Parts for `summary` and `after`: `abstract-of` (the `abstract` field) and
+// `pdf-viewer` (a PDF asset field in a folding viewer).
+#import "@base/note": page-layout, pdf-download
+#helia.meta(title: [Kind templates], tags: ("base",))
+
+/// A metadata field of `entry`, `none` when it is absent.
+#let get(entry, key) = entry.meta.at(key, default: none)
+
+/// A web address as it is read aloud: no scheme, no `www.`, no trailing slash.
+#let bare-url(u) = {
+  u.replace("https://", "").replace("http://", "").replace("www.", "").trim("/", at: end)
+}
+
+/// The parts that are there, joined with " · "; `none` when none are.
+#let by(..parts) = {
+  let ps = parts.pos().filter(p => p != none and p != "" and p != [])
+  if ps.len() > 0 { ps.map(p => [#p]).join([ · ]) }
+}
+
+/// A date as "June 19, 2025"; anything else is returned as is.
+#let long-date(d) = if type(d) == datetime {
+  d.display("[month repr:long] [day padding:none], [year]")
+} else { d }
+
+/// The address a link field points at, or `none`.
+#let link-url(value, prefix) = {
+  if type(value) == dictionary {
+    // an asset: its URL, unless the profile withholds it
+    if value.at("url", default: "") == "" or helia.withheld(value) { none } else { value.url }
+  } else if type(value) == str and value != "" {
+    if prefix == none { value } else { prefix + value }
+  }
+}
+
+/// The entry's link fields as labelled links joined with " · ", or `none`.
+#let link-items(entry, links) = {
+  let items = ()
+  let relabel = get(entry, "labels")
+  for (field, spec) in links {
+    let spec = if type(spec) == dictionary { spec } else { (label: spec) }
+    // `unless`: left out when that other field makes a link (a withheld PDF
+    // asset makes none, so an external `pdf-url` can stand in for it)
+    let other = spec.at("unless", default: none)
+    if other != none and link-url(get(entry, other), none) != none { continue }
+    let value = get(entry, field)
+    let label = if relabel != none and field in relabel { relabel.at(field) } else { spec.label }
+    // a label can be computed from the value: the address itself, a handle
+    let label = if type(label) == function and value != none { label(value) } else { label }
+    let url = link-url(value, spec.at("prefix", default: none))
+    if url != none { items.push(helia.span("entry-link", link(url, label), field: field)) }
+    // a PDF asset also gets a link that saves it under a readable name
+    let dl = if url != none { pdf-download(value, entry.id) }
+    if dl != none { items.push(helia.span("entry-link", dl, field: field + "-download")) }
+  }
+  if items.len() > 0 { items.join([ · ]) }
+}
+
+/// The link fields as a row of their own (under a transcluded entry), or `none`.
+#let links-row(entry, links) = {
+  let items = link-items(entry, links)
+  if items != none { helia.group("entry-links", items) }
+}
+
+/// A PDF asset field (`pdf` unless `field:` says otherwise) in an embedded
+/// viewer that folds (HTML only; not when the profile withholds the PDF).
+#let pdf-viewer(entry, field: "pdf", summary: "PDF") = {
+  let pdf = get(entry, field)
+  let shown = (
+    type(pdf) == dictionary and pdf.at("url", default: "") != "" and not helia.withheld(pdf)
+  )
+  if helia.target == "html" and shown {
+    let viewer = helia.embed-pdf(pdf)
+    helia.group("pdf-viewer", viewer, collapsible: "true", open: "true", summary: summary)
+  }
+}
+
+/// The abstract, when there is one.
+#let abstract-of(entry) = {
+  let a = get(entry, "abstract")
+  if a != none { helia.group("abstract", a) }
+}
+
+#let template(
+  byline: none,
+  links: (:),
+  summary: none,
+  figure: none,
+  after: none,
+  related-min: 1,
+  backlinks: true,
+  role: "entry",
+) = {
+  let part(f, entry) = if f != none { f(entry) }
+  (
+    byline: byline,
+    layout: (entry, body) => page-layout(
+      entry,
+      {
+        part(summary, entry)
+        part(figure, entry)
+        body
+      },
+      links: link-items(entry, links),
+      after: part(after, entry),
+      related-min: related-min,
+      backlinks: backlinks,
+    ),
+    transcluded: (entry, body) => helia.group(role, {
+      part(summary, entry)
+      body
+      links-row(entry, links)
+    }, entry: entry.id, kind: entry.kind),
+  )
+}

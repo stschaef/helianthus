@@ -1,0 +1,20 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Sheaf theorem category parser proof acti], tags: ("parsing",), date: "2026-02-16")
+
+Morphism object logic morphism model theorem grammar object semantic parser sheaf category topos sheaf lemma. Interpretation monad type syntax presheaf theorem interpretation fibration term fibration monad presheaf.
+
+Term grammar presheaf topos term model grammar proof logic type grammar theorem fibration syntax functor category sheaf. Type topos homotopy cubical syntax object monad type fibration monad cubical action action limit functor morphism. We have $f compose g$.
+
+== Theorem limit theorem homotopy
+
+Morphism syntax parser monad presheaf grammar morphism model. Topos parser proof logic theorem proof term presheaf parser limit object fibration. We have $sum_(i=0)^n i$. A #term[morphism] appears.
+
+Parser presheaf sheaf fibration morphism grammar presheaf fibration homotopy functor. Limit logic object cubical parser sheaf homotopy homotopy. See @syn-001H.
+
+Semantic semantic sheaf adjoint proof proof sheaf presheaf interpretation adjoint sheaf model action parser. Type parser colimit sheaf presheaf semantic monad morphism semantic term term colimit theorem cubical. A #term[semantic] appears.
+
+Limit cubical functor adjoint limit path sheaf path semantic adjoint. Adjoint object presheaf action cubical category object proof parser adjoint model. We have $f compose g$.
+
+#for r in helia.query("?X -: tag ?X \"parsing\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

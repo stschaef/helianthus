@@ -1,0 +1,119 @@
+// @base/runner: run programs in the reader's browser.
+//
+// A runner has two halves:
+//
+// - an optional build step: a function from program text to content,
+//   usually an extern whose `returns` is `asset` (cached in the store by
+//   the program's hash), e.g. compiling to a `.wasm` or `.js` module;
+// - a runtime: the name of a widget that loads the artifact (or the program
+//   text, when there is no build step) and runs it in a Web Worker with a
+//   console (stdout/stderr, a stdin box, run/stop/clear, a time limit).
+//
+//   #import "@base/runner": runner, run-widget, js
+//   #run-widget(js, "console.log(6 * 7)")
+//
+// A runner is a dictionary made by `runner(..)`, so a project declares its
+// own (a new language is a new build extern plus an existing runtime):
+//
+//   #let lua = runner(name: "lua", lang: "lua", engine: "wasi",
+//     build: code => my-lua-bundler(code: code))
+//
+// The base runtime widget, `helia-runner` (base/widgets/helia-runner.js, shipped
+// with helia so no bundler is needed), understands three engines:
+//
+// - `js`: the program text is JavaScript, run as the body of an async
+//   function (top-level `await` works). `console.log`/`error`,
+//   `process.stdout.write`, `readline()` (next stdin line) and `input`
+//   (all of stdin) are provided.
+// - `script`: like `js`, but the code is the artifact of the build step
+//   (for example Agda compiled by `agda --js`).
+// - `wasi`: the artifact is a WebAssembly module targeting WASI preview 1
+//   (`_start`); a small WASI shim provides stdout/stderr, stdin, args,
+//   clocks, random and `proc_exit`. No filesystem.
+//
+// Workers have no DOM access; the stop button and the time limit
+// (`timeout`, seconds) terminate them. Stdin is whatever is in the stdin box
+// when Run is pressed (programs cannot prompt interactively).
+#helia.meta(title: [Runners: programs in the browser], tags: ("base", "literate"))
+
+/// Declare a runner. `build` maps program text to content holding the
+/// artifact (an asset island), or is `none` when the runtime runs the
+/// text itself. `runtime` names the widget; `engine` is passed to it.
+#let runner(name: none, lang: none, build: none, runtime: "helia-runner", engine: "js", timeout: 10) = (
+  name: name,
+  lang: lang,
+  build: build,
+  runtime: runtime,
+  engine: engine,
+  timeout: timeout,
+)
+
+// Agda -> JavaScript with Agda's JS backend (`agda --js --js-es6`), bundled
+// into one script by base/bin/agda-to-js. The program is a module with
+// `main : IO ⊤`; output goes through postulates compiled to JS, e.g.
+//   postulate putStrLn : String → IO ⊤
+//   {-# COMPILE JS putStrLn = s => cb => { process.stdout.write(s + "\n"); cb(0); } #-}
+#let agda-js-extern = helia.extern(
+  name: "agda-js",
+  args: (code: "string", flags: "string"),
+  returns: "asset",
+  run: (
+    command: ("agda-to-js",),
+    // First line: extra agda flags; the rest is the module.
+    stdin: (code, flags) => flags + "\n" + code,
+    stdout: "asset:js",
+    timeout: 600,
+    network: false,
+  ),
+  version: "agda-js-1",
+)
+
+// C -> WebAssembly (WASI) with `zig cc -target wasm32-wasi` (base/bin/c-to-wasm;
+// `HELIA_ZIG` overrides the zig command). Without zig the build fails with a
+// diagnostic and the chunk still renders.
+#let c-wasm-extern = helia.extern(
+  name: "c-wasm",
+  args: (code: "string", flags: "string"),
+  returns: "asset",
+  run: (
+    command: ("c-to-wasm",),
+    stdin: (code, flags) => flags + "\n" + code,
+    stdout: "asset:wasm",
+    timeout: 600,
+    network: false,
+  ),
+  version: "c-wasm-1",
+)
+
+/// JavaScript: no build step.
+#let js = runner(name: "js", lang: "js", engine: "js")
+
+/// Agda compiled to JavaScript.
+#let agda-js = runner(name: "agda-js", lang: "agda", build: code => agda-js-extern(code: code, flags: ""), engine: "script", timeout: 20)
+
+/// C compiled to WebAssembly/WASI.
+#let c-wasm = runner(name: "c-wasm", lang: "c", build: code => c-wasm-extern(code: code, flags: "-Os"), engine: "wasi")
+
+/// The default runner of each language (used by `chunk(run: true)`).
+#let runners = (js: js, javascript: js, agda: agda-js, c: c-wasm)
+
+/// Mount runner `r` on `program`. `autorun: true` runs it when the page loads;
+/// `stdin` prefills the stdin box.
+#let run-widget(r, program, autorun: false, stdin: "", label: none) = {
+  let b = r.build
+  let artifact = if b != none and program != "" { b(program) } else { [] }
+  helia.widget(
+    r.runtime,
+    (
+      engine: r.engine,
+      runner: r.name,
+      lang: r.lang,
+      code: if b == none { program } else { none },
+      autorun: autorun,
+      stdin: stdin,
+      timeout: r.timeout,
+      label: label,
+    ),
+    helia.group("runner-artifact", artifact),
+  )
+}

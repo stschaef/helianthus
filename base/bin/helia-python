@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# helia-python: run the Python program on stdin; its stdout is the extern's
+# result (text for @base/python, JSON for python-json).
+#
+# Environment:
+#   HELIA_FAKE_TOOLS=1   do not run Python; print `{"fake":"python","hash":"..."}`,
+#                     which is valid both as text and as JSON.
+#   HELIA_PYTHON         interpreter (default: python3)
+set -euo pipefail
+
+code=$(cat)
+
+if [[ "${HELIA_FAKE_TOOLS:-}" == 1 || ",${HELIA_FAKE_TOOLS:-}," == *",python,"* ]]; then
+  printf '{"fake":"python","hash":"%s"}\n' "$(printf '%s' "$code" | sha256sum | cut -c1-16)"
+  exit 0
+fi
+
+py=${HELIA_PYTHON:-python3}
+if ! command -v "$py" >/dev/null 2>&1; then
+  echo "helia-python: '$py' not found on PATH" >&2
+  exit 127
+fi
+printf '%s\n' "$code" | "$py" -

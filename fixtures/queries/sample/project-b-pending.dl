@@ -1,0 +1,4 @@
+% A tag filter joined with a todo status.
+?X -:
+  tag ?X "project-b",
+  todo ?X "pending" _

@@ -1,0 +1,6 @@
+#import "@base/remark": remark
+#show: remark
+#helia.meta(title: [On notation], taxon: "notation")
+
+We write $L(e)$ for the language of $e$. (The `taxon` field replaces the
+kind label: this page's header reads "Notation.")

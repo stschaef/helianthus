@@ -1,0 +1,6 @@
+#let x = 1
+#let y = x + 2
+#let (a, b) = (3, 4)
+#assert.eq(y, 3)
+#assert.eq(a + b, 7)
+Value: #y

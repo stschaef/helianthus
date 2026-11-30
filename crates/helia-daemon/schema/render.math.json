@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "render.math",
+  "description": "Extension: one typst formula ($src$, or $ src $ with block) as an editor SVG, through the fragment cache.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["src"],
+    "properties": {
+      "src": { "type": "string" },
+      "block": { "type": ["boolean", "null"] },
+      "color": { "$ref": "defs.json#/$defs/Color" },
+      "background": { "$ref": "defs.json#/$defs/Color" },
+      "scale": { "type": ["number", "null"] },
+      "size": { "type": ["number", "null"] }
+    }
+  },
+  "result": {
+    "$ref": "defs.json#/$defs/RenderedFragment"
+  }
+}

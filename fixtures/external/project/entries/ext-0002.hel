@@ -1,0 +1,5 @@
+#helia.meta(title: [Monads, briefly], tags: ("demo",))
+
+A *monad* on a category $cal(C)$ is a monoid in the category of endofunctors
+of $cal(C)$. Another Helianthus project can transclude this entry through its
+published `ext-0002.content.json`.

@@ -1,0 +1,15 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "“Double” and ‘single’ quotes; dashes – and —; ellipsis… and a\u{a0}non-breaking space.",
+                ),
+            ],
+        ),
+    ],
+)

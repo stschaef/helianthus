@@ -1,0 +1,58 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Terms {
+            tight: true,
+            items: [
+                TermItem {
+                    term: [
+                        Text(
+                            "Term",
+                        ),
+                    ],
+                    description: Inline(
+                        [
+                            Text(
+                                "A description.",
+                            ),
+                        ],
+                    ),
+                },
+                TermItem {
+                    term: [
+                        Text(
+                            "Other ",
+                        ),
+                        Emph(
+                            [
+                                Text(
+                                    "term",
+                                ),
+                            ],
+                        ),
+                    ],
+                    description: Inline(
+                        [
+                            Text(
+                                "Another ",
+                            ),
+                            Strong(
+                                [
+                                    Text(
+                                        "description",
+                                    ),
+                                ],
+                            ),
+                            Text(
+                                ".",
+                            ),
+                        ],
+                    ),
+                },
+            ],
+        },
+    ],
+)

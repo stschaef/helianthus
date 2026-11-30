@@ -1,0 +1,6 @@
+// An exported rule set.
+#helia.meta(title: [Rules])
+
+#let hot = ```
+hot ?X <- tag ?X "alpha"
+```

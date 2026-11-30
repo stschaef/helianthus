@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "external.refresh",
+  "description": "Fetch the external-source pages builds asked for (older than their source's refresh policy, or all with force) into the store; rebuilds when a snapshot changed.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array", "null"],
+    "properties": {
+      "source": { "type": ["string", "null"] },
+      "page": { "type": ["string", "null"] },
+      "force": { "type": ["boolean", "null"] },
+      "missing": { "type": ["boolean", "null"] }
+    }
+  },
+  "result": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["source", "page", "url", "status", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "page": { "type": "string" },
+        "url": { "type": "string" },
+        "status": { "enum": ["fetched", "updated", "unchanged", "not-modified", "fresh", "failed"] },
+        "message": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

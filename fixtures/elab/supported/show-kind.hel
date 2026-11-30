@@ -1,0 +1,5 @@
+#let mykind = helia.kind(name: "mykind", extends: "note", fields: (mood: (enum: ("happy", "sad"), default: "happy")))
+#show: mykind
+#helia.meta(title: [Kind applied])
+#assert.eq(helia.self.kind, "mykind")
+Body.

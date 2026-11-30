@@ -1,0 +1,11 @@
+\title{Interval Parsing Grammars}
+\date{2023-06}
+\taxon{Reference}
+\author{jialunzhang}
+\author{yunrongluo}
+\meta{external}{https://example.org/ipg}
+\meta{bibtex}\verb<<<|
+@InProceedings{zhang-2023,
+   title = {Interval Parsing Grammars},
+}
+<<<

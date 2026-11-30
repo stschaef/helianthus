@@ -1,0 +1,36 @@
+// Declares `specimen`, a kind with one field of every field type.
+#helia.meta(title: [Every field type], tags: ("kinds",))
+
+#let specimen = helia.kind(
+  name: "specimen",
+  fields: (
+    label: (type: "string"),
+    summary: (type: "content"),
+    found: (type: "date"),
+    logged: (type: "datetime", optional: true),
+    weight: (type: "number", default: 0),
+    verified: (type: "boolean", default: false),
+    grade: (enum: ("a", "b", "c")),
+    related-to: (type: "entry-ref", optional: true),
+    picture: (type: "asset-ref", optional: true),
+    aliases: (type: "list", of: "string", optional: true),
+    sightings: (type: "list", of: "date", optional: true),
+  ),
+  relations: (
+    specimen: ("label", "grade", "found"),
+    weighs: ("weight",),
+  ),
+  layout: (entry, body) => {
+    helia.group("specimen", [#entry.meta.label (grade #entry.meta.grade)])
+    body
+  },
+  skeletons: (
+    default: ```
+      #import "kin-0005": specimen
+      #show: specimen
+      #helia.meta(title: [$TITLE], label: "$ID", summary: [], found: "$DATE", grade: "a")
+
+      $CURSOR
+      ```,
+  ),
+)

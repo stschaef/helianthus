@@ -1,0 +1,49 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "Let ",
+                ),
+                Math {
+                    src: "f(n)",
+                },
+                Text(
+                    " be the least number of prefix reversals that sorts every stack of ",
+                ),
+                Math {
+                    src: "n",
+                },
+                Text(
+                    " pancakes of distinct sizes. For all ",
+                ),
+                Math {
+                    src: "n",
+                },
+                Text(
+                    ",",
+                ),
+            ],
+        ),
+        Math {
+            src: "(15 n) / 14 <= f(n) <= (18 n) / 11.",
+        },
+        Paragraph(
+            [
+                Text(
+                    "The lower bound is due to Heydari and Sudborough; the upper bound to Chitturi et al., improving the ",
+                ),
+                Math {
+                    src: "(5n + 5) / 3",
+                },
+                Text(
+                    " of Gates and Papadimitriou.",
+                ),
+            ],
+        ),
+    ],
+)

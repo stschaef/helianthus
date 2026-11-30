@@ -1,0 +1,25 @@
+// @base/theorem: the theorem kind, a numbered environment.
+//
+// On its own page the header reads "Theorem. <title>". Transcluded, the body
+// is wrapped in an `env` group whose `label` attribute ("Theorem") the
+// backend puts before the transclusion title, with the transclusion
+// number when the transclusion is numbered ("Theorem 3.2.").
+#import "@base/note": page-layout, env-transcluded
+#helia.meta(title: [The theorem kind], tags: ("base",))
+
+#let theorem = helia.kind(
+  name: "theorem",
+  extends: "note",
+  fields: (:),
+  layout: page-layout,
+  transcluded: env-transcluded,
+  skeletons: (
+    default: ```
+      #import "@base/theorem": theorem
+      #show: theorem
+      #helia.meta(title: [$TITLE], author: "$AUTHOR", date: "$DATE")
+
+      $CURSOR
+      ```,
+  ),
+)

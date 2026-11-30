@@ -1,0 +1,59 @@
+---
+source: crates/helia-external/tests/render.rs
+assertion_line: 62
+expression: html
+---
+<div class="helia-ext helia-ext-nlab helia-collapsible" data-source="nlab">
+<details open>
+<summary class="helia-group-summary"><span class="helia-group-title">nLab · adjoint functor</span></summary>
+<div class="helia-group-body">
+<style data-helia-ext="nlab">.helia-ext-nlab { --helia-ext-accent: #226622; --helia-ext-badge: "nLab"; }
+.helia-ext-nlab .num_defn { border-left: 2px solid var(--helia-ext-accent) }
+</style>
+<div class="helia-ext-body">
+<section class="helia-heading-section" data-level="2">
+<details open>
+<summary class="helia-heading-summary"><h3 class="helia-heading">Definition</h3>
+</summary>
+<div class="helia-heading-body">
+<div class="helia-ext-div num_defn">
+<section class="helia-heading-section" data-level="6">
+<details open>
+<summary class="helia-heading-summary"><h6 class="helia-heading" aria-level="7">Definition</h6>
+</summary>
+<div class="helia-heading-body">
+<p>An <strong>adjunction</strong> is a natural isomorphism</p>
+<div class="helia-ext-div maruku-equation">
+<div class="helia-ext-html" data-display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="maruku-mathml"><semantics><mrow><mi>𝒞</mi><mo stretchy="false">(</mo><mi>L</mi><mi>d</mi><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo><mo>≃</mo><mi>𝒟</mi><mo stretchy="false">(</mo><mi>d</mi><mo>,</mo><mi>R</mi><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{C}(L d, c) \simeq \mathcal{D}(d, R c)</annotation></semantics></math></div>
+</div>
+</div>
+</details>
+</section>
+</div>
+<section class="helia-heading-section" data-level="3">
+<details open>
+<summary class="helia-heading-summary"><h4 class="helia-heading">Examples</h4>
+</summary>
+<div class="helia-heading-body">
+<ul>
+<li>free <span class="helia-ext-link helia-ext-nlab" data-source="nlab" data-page="monoid"><a class="helia-link helia-external" href="https://ncatlab.org/nlab/show/monoid">monoid</a></span> ⊣ forgetful</li>
+<li>diagonal ⊣ <span class="helia-ext-link helia-ext-nlab" data-source="nlab" data-page="product"><a class="helia-link helia-external" href="https://ncatlab.org/nlab/show/product">product</a></span></li>
+</ul>
+<div class="helia-table"><table>
+<thead><tr><th scope="col">left</th><th scope="col">right</th></tr></thead>
+<tbody>
+<tr><td>free</td><td>forgetful</td></tr>
+</tbody></table></div>
+<p><a class="helia-link helia-external" href="https://ncatlab.org/nlab/files/adjunction.png">[image: unit and counit]</a></p>
+<details class="helia-code" open><summary class="helia-code-summary"><span class="helia-code-lang">haskell</span> · <span class="helia-code-lines">2 lines</span></summary><pre class="helia-raw"><code class="language-haskell"><span class="hl hl-haskell">class Adjunction f u where
+  unit :: a -&gt; u (f a)</span></code></pre></details>
+</div>
+</details>
+</section>
+</div>
+</details>
+</section>
+</div>
+</div>
+</details>
+</div>

@@ -1,0 +1,4 @@
+% Two tag filters.
+?X -:
+  tag ?X "paper",
+  tag ?X "flagged"

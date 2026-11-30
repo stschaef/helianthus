@@ -1,0 +1,17 @@
+{
+  "name": "helia-sync-web",
+  "private": true,
+  "description": "The helia sync web app: edit a synced project from a phone or tablet. Built into dist/ by build.sh; dist/ is committed and embedded in the helia binary.",
+  "type": "module",
+  "dependencies": {
+    "@codemirror/commands": "6.11.1",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.15",
+    "@noble/hashes": "2.4.0",
+    "loro-crdt": "1.17.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

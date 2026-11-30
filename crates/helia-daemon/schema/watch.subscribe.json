@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "watch.subscribe",
+  "description": "Socket only: this connection receives the notifications of notifications.json (ready, rebuilt, diagnostics, error). Over HTTP use GET /api/events. ready: the initial build already finished. After subscribing, call entry.diagnostics() for the current state; diagnostics notifications report changes.",
+  "mutating": false,
+  "params": { "$ref": "defs.json#/$defs/Empty" },
+  "result": { "$ref": "#/$defs/Subscribed" },
+  "$defs": {
+    "Subscribed": {
+      "type": "object",
+      "required": ["subscribed", "ready"],
+      "additionalProperties": false,
+      "properties": { "subscribed": { "type": "boolean" }, "ready": { "type": "boolean" } }
+    }
+  }
+}

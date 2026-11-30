@@ -1,0 +1,5 @@
+\title{A task with a status field}
+\meta{status}{done}
+\tag{private}
+
+\p{No taxon, but a status makes it a todo.}

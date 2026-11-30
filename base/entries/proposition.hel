@@ -1,0 +1,25 @@
+// @base/proposition: the proposition kind, a numbered environment.
+//
+// On its own page the header reads "Proposition. <title>". Transcluded, the body
+// is wrapped in an `env` group whose `label` attribute ("Proposition") the
+// backend puts before the transclusion title, with the transclusion
+// number when the transclusion is numbered ("Proposition 3.2.").
+#import "@base/note": page-layout, env-transcluded
+#helia.meta(title: [The proposition kind], tags: ("base",))
+
+#let proposition = helia.kind(
+  name: "proposition",
+  extends: "note",
+  fields: (:),
+  layout: page-layout,
+  transcluded: env-transcluded,
+  skeletons: (
+    default: ```
+      #import "@base/proposition": proposition
+      #show: proposition
+      #helia.meta(title: [$TITLE], author: "$AUTHOR", date: "$DATE")
+
+      $CURSOR
+      ```,
+  ),
+)

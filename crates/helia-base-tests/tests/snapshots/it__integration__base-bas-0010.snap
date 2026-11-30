@@ -1,0 +1,39 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="reference">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0010" data-kind="reference">
+<h2 class="helia-heading"><span class="helia-taxon">Reference.</span> Representation of events in nerve nets and finite automata</h2>
+<div class="helia-meta"><span class="helia-author">S. C. Kleene</span></div>
+</header>
+<div class="helia-bib" data-entry-type="chapter">
+<ul>
+<li><span class="helia-bib-key">Authors</span> S. C. Kleene</li>
+<li><span class="helia-bib-key">In</span> Automata Studies</li>
+<li><span class="helia-bib-key">Publisher</span> Princeton University Press</li>
+<li><span class="helia-bib-key">Year</span> 1956</li>
+<li><span class="helia-bib-key">Pages</span> 3--41</li>
+<li><span class="helia-bib-key">DOI</span> <a class="helia-link helia-external" href="https://doi.org/10.1515/9781400882618-002">10.1515/9781400882618-002</a></li>
+</ul>
+<div class="helia-bibtex">
+<pre class="helia-raw"><code class="language-bibtex"><span class="hl hl-bibtex">@incollection{kleene56, author = {Kleene, S. C.}, year = {1956}}</span></code></pre>
+</div>
+</div>
+<div class="helia-body">
+<p>The paper introducing regular events.</p>
+</div>
+<footer class="helia-footer">
+<div class="helia-backlinks">
+<h3 class="helia-heading">Backlinks</h3>
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0001" href="/bas-0001.html">Regular languages as types</a></li>
+</ul>
+</div>
+</footer>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0010</span> <span class="helia-kind">reference</span></div>
+</div>
+</div>

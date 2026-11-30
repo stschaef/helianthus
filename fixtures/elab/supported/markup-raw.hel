@@ -1,0 +1,6 @@
+Inline `raw` and ```rust fn inline()``` with a language.
+
+```python
+def block():
+    return 1
+```

@@ -1,0 +1,5 @@
+#import "@base/journal": journal
+#show: journal
+#helia.meta(title: [Starting the fixture project], date: "2026-09-20")
+
+The first journal entry; the next one is linked below the body.

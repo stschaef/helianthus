@@ -1,0 +1,11 @@
+% Rules, date arithmetic and negation: open todos past their due date that
+% are not flagged.
+open ?X <- todo ?X "pending" _
+open ?X <- todo ?X "in-progress" _
+
+?X, ?Due -:
+  open ?X,
+  todo ?X _ ?Due,
+  days-between ?Due today > 0,
+  not tag ?X "flagged"
+order by ?Due, ?X

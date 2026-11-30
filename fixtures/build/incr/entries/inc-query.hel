@@ -1,0 +1,6 @@
+#helia.meta(title: [Tagged alpha], tags: ("alpha",))
+
+#let rows = helia.query("?X -: tag ?X \"alpha\" order by ?X")
+#for r in rows [
+  - #helia.link(r.X)
+]

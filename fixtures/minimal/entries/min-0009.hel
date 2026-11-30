@@ -1,0 +1,12 @@
+// A theorem-kind entry from the base library, transcluded into min-0007.
+#import "@base/theorem": theorem
+#show: theorem
+#helia.meta(title: [Bounds on pancake flipping], tags: ("math",), visibility: "public")
+
+Let $f(n)$ be the least number of prefix reversals that sorts every stack of
+$n$ pancakes of distinct sizes. For all $n$,
+
+$ (15 n) / 14 <= f(n) <= (18 n) / 11. $
+
+The lower bound is due to Heydari and Sudborough; the upper bound to Chitturi
+et al., improving the $(5n + 5) / 3$ of Gates and Papadimitriou.

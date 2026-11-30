@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/default.xsl"?>
+<fr:tree xmlns:fr="http://www.forester-notes.org" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:xml="http://www.w3.org/XML/1998/namespace" root="false" base-url="/">
+  <fr:frontmatter>
+    <fr:authors>
+      <fr:author><fr:link href="/alice/" title="Alice Example" uri="https://forest.example/alice/" display-uri="alice" type="local">Alice Example</fr:link></fr:author>
+    </fr:authors>
+    <fr:date><fr:year>2025</fr:year><fr:month>3</fr:month><fr:day>9</fr:day></fr:date>
+    <fr:uri>https://forest.example/jms-0001/</fr:uri>
+    <fr:display-uri>jms-0001</fr:display-uri>
+    <fr:route>/jms-0001/</fr:route>
+    <fr:title text="Kleisli categories">Kleisli categories</fr:title>
+    <fr:taxon>Definition</fr:taxon>
+  </fr:frontmatter>
+  <fr:mainmatter>
+    <html:p>Let <fr:tex display="inline"><![CDATA[T]]></fr:tex> be a <fr:link href="/jms-0002/" title="Monads" uri="https://forest.example/jms-0002/" display-uri="jms-0002" type="local">monad</fr:link> on <fr:tex display="inline"><![CDATA[\mathcal{C}]]></fr:tex>. The <html:em>Kleisli category</html:em> has the objects of <fr:tex display="inline"><![CDATA[\mathcal{C}]]></fr:tex> and morphisms
+  <fr:tex display="block"><![CDATA[\mathcal{C}_T(a, b) = \mathcal{C}(a, T b)]]></fr:tex></html:p>
+    <html:ul>
+      <html:li>See <fr:link href="https://ncatlab.org/nlab/show/Kleisli+category" type="external">the nLab</fr:link>.</html:li>
+      <html:li>Composition uses <html:code>bind</html:code>.</html:li>
+    </html:ul>
+    <fr:tree show-metadata="false" expanded="true" toc="true" numbered="true">
+      <fr:frontmatter>
+        <fr:authors />
+        <fr:uri>https://forest.example/jms-0003/</fr:uri>
+        <fr:display-uri>jms-0003</fr:display-uri>
+        <fr:route>/jms-0003/</fr:route>
+        <fr:title text="Free algebras">Free algebras</fr:title>
+        <fr:taxon>Lemma</fr:taxon>
+      </fr:frontmatter>
+      <fr:mainmatter>
+        <html:p>The Kleisli category is equivalent to the category of free <fr:tex display="inline"><![CDATA[T]]></fr:tex>-algebras.</html:p>
+      </fr:mainmatter>
+    </fr:tree>
+  </fr:mainmatter>
+  <fr:backmatter>
+    <fr:tree show-metadata="false" hidden-when-empty="true"><fr:frontmatter><fr:authors /><fr:title text="Backlinks">Backlinks</fr:title></fr:frontmatter><fr:mainmatter /></fr:tree>
+  </fr:backmatter>
+</fr:tree>

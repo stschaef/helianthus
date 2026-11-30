@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.get",
+  "description": "Source text and parsed metadata of an entry.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id"],
+    "properties": { "id": { "$ref": "defs.json#/$defs/EntryId" } }
+  },
+  "result": {
+    "type": "object",
+    "required": ["id", "kind", "path", "visibility", "meta", "source", "overlay"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string" },
+      "kind": { "type": "string" },
+      "path": { "type": ["string", "null"] },
+      "visibility": { "type": "string" },
+      "meta": { "type": "object", "description": "Every metadata field; content as plain text." },
+      "source": { "type": ["string", "null"], "description": "The in-memory source (the overlay when one is set)." },
+      "overlay": { "type": "boolean" }
+    }
+  }
+}

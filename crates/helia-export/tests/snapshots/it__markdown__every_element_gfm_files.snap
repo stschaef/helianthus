@@ -1,0 +1,7 @@
+---
+source: crates/helia-export/tests/markdown.rs
+expression: files_list(&e)
+---
+assets/diagram.svg (100 bytes)
+assets/fakesvg-9656bd8962e2.svg (111 bytes)
+assets/tiny.pdf (5848 bytes)

@@ -1,0 +1,149 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Heading {
+            level: 1,
+            body: [
+                Text(
+                    "Flipping",
+                ),
+            ],
+            numbering: None,
+            outlined: true,
+        },
+        Paragraph(
+            [
+                Text(
+                    "A stack of ",
+                ),
+                Math {
+                    src: "n",
+                },
+                Text(
+                    " pancakes is a permutation ",
+                ),
+                Math {
+                    src: "sigma in S_n",
+                },
+                Text(
+                    "; a spatula inserted below the ",
+                ),
+                Math {
+                    src: "k",
+                },
+                Text(
+                    "-th pancake applies the prefix reversal",
+                ),
+            ],
+        ),
+        Math {
+            src: "r_k = (1 space k)(2 space k - 1) dots.c, quad 2 <= k <= n.",
+        },
+        Paragraph(
+            [
+                Text(
+                    "Sorting the stack means writing ",
+                ),
+                Math {
+                    src: "sigma^(-1)",
+                },
+                Text(
+                    " as a word in the ",
+                ),
+                Math {
+                    src: "r_k",
+                },
+                Text(
+                    ". The simple strategy, bringing the largest unsorted pancake to the top and then flipping it into place, uses at most ",
+                ),
+                Math {
+                    src: "2n - 3",
+                },
+                Text(
+                    " flips.",
+                ),
+            ],
+        ),
+        Transclude {
+            id: EntryId("min-0009"),
+            opts: TranscludeOpts {
+                expanded: true,
+                numbered: true,
+                title: Auto,
+                level: None,
+                section: false,
+            },
+        },
+        Heading {
+            level: 1,
+            body: [
+                Text(
+                    "Cooking",
+                ),
+            ],
+            numbering: None,
+            outlined: true,
+        },
+        Paragraph(
+            [
+                Text(
+                    "A pancake of radius ",
+                ),
+                Math {
+                    src: "r",
+                },
+                Text(
+                    " and thickness ",
+                ),
+                Math {
+                    src: "h",
+                },
+                Text(
+                    " has volume ",
+                ),
+                Math {
+                    src: "V = pi r^2 h",
+                },
+                Text(
+                    ", so the ",
+                ),
+                EntryLink {
+                    id: EntryId("min-0002"),
+                    label: None,
+                    body: Some(
+                        [
+                            Text(
+                                "recipe below",
+                            ),
+                        ],
+                    ),
+                },
+                Text(
+                    " (about 60 ml of batter each, ",
+                ),
+                Math {
+                    src: "h approx 0.6 \"cm\"",
+                },
+                Text(
+                    ") makes pancakes of radius",
+                ),
+            ],
+        ),
+        Math {
+            src: "r = sqrt(V / (pi h)) approx sqrt(60 / (0.6 pi)) approx 5.6 \"cm\".",
+        },
+        Transclude {
+            id: EntryId("min-0002"),
+            opts: TranscludeOpts {
+                expanded: true,
+                numbered: true,
+                title: Auto,
+                level: None,
+                section: false,
+            },
+        },
+    ],
+)

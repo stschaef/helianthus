@@ -1,0 +1,4 @@
+% Newest entries of one kind, limited.
+?X -: is-kind ?X "sketch", date ?X ?D
+order by ?D desc
+limit 10

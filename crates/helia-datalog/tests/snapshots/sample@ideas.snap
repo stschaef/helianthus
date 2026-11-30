@@ -1,0 +1,10 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% A single tag filter.\n?X -: tag ?X \"idea\"\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+--------
+@ex-0052
+@ex-0053
+(2 rows)

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "watch.unsubscribe",
+  "description": "Extension: stop notifications on this connection.",
+  "mutating": false,
+  "params": { "$ref": "defs.json#/$defs/Empty" },
+  "result": { "$ref": "#/$defs/Subscribed" },
+  "$defs": {
+    "Subscribed": {
+      "type": "object",
+      "required": ["subscribed", "ready"],
+      "additionalProperties": false,
+      "properties": { "subscribed": { "type": "boolean" }, "ready": { "type": "boolean" } }
+    }
+  }
+}

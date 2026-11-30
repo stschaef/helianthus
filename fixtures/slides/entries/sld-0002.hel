@@ -1,0 +1,158 @@
+#import "@base/slides": *
+#import "@base/scene": scene, tree, node, math, text, create, write, fade-in, fade-out, transform, highlight, indicate, color, par, seq, node-of, rule-of, rule-label-of
+#show: slides.with(transition: "fade")
+#helia.meta(
+  title: [Type checking, one rule at a time],
+  subtitle: [an animated typing derivation for the simply typed λ-calculus],
+  author: "helia",
+  date: "2026-09-24",
+  tags: ("demo", "slides", "scene", "types"),
+)
+
+// ------------------------------------------------------------------ rules
+
+/// The typing rules of the calculus, as typst math (display fractions).
+#let rules = (
+  var: $display(frac(x : A in Gamma, Gamma tack.r x : A)) quad "Var"$,
+  lit: $display(frac(n in NN, Gamma tack.r n : "Int")) quad "Lit"$,
+  add: $display(frac(Gamma tack.r e_1 : "Int" quad Gamma tack.r e_2 : "Int", Gamma tack.r e_1 + e_2 : "Int")) quad "Add"$,
+  abs: $display(frac(Gamma \, x : A tack.r e : B, Gamma tack.r lambda x : A. e : A -> B)) quad "Abs"$,
+  app: $display(frac(Gamma tack.r e_1 : A -> B quad Gamma tack.r e_2 : A, Gamma tack.r e_1 med e_2 : B)) quad "App"$,
+)
+
+// ------------------------------------------------------------------ the derivation
+
+/// The derivation of ⊢ (λx:Int. x + 1) 2 : Int, as a proof tree. Nodes are
+/// named so animations can address them.
+#let derivation-tree = tree(
+  node($tack.r (lambda x : "Int". x + 1) med 2 : "Int"$, name: "app", rule: [App],
+    node($tack.r lambda x : "Int". x + 1 : "Int" -> "Int"$, name: "abs", rule: [Abs],
+      node($x : "Int" tack.r x + 1 : "Int"$, name: "add", rule: [Add],
+        node($x : "Int" tack.r x : "Int"$, name: "var", rule: [Var]),
+        node($x : "Int" tack.r 1 : "Int"$, name: "lit1", rule: [Lit]),
+      ),
+    ),
+    node($tack.r 2 : "Int"$, name: "lit2", rule: [Lit]),
+  ),
+  style: "rule",
+  at: (-2.4, -0.7),
+  node-size: 0.34,
+  sibling-gap: 0.55,
+)
+
+/// One step of the checker: focus a goal, show the rule that applies, and
+/// grow the premises (bar, rule name, premise goals).
+#let apply-rule(t, goal, rule, premises, panel-from, panel-to) = seq(
+  par(highlight(node-of(t, goal), color: "yellow"), transform(panel-from, panel-to)),
+  par(
+    create(rule-of(t, goal)),
+    write(rule-label-of(t, goal)),
+    ..premises.map(p => fade-in(node-of(t, p), shift: (0, -0.3))),
+  ),
+  highlight(node-of(t, goal), on: false, duration: 0.3),
+)
+
+#let panel(key) = math(rules.at(key), id: "rule-" + key, at: (4.6, 2.2), size: 0.38)
+
+#let derivation = scene(
+  width: 14,
+  height: 7,
+  title: "Checking (λx:Int. x + 1) 2 : Int",
+  _ => {
+    let t = derivation-tree
+    let goal = text("rule applied", at: (4.6, 3.2), size: 0.3, fill: "muted")
+    let p0 = panel("app")
+    let caption = text("Type check the goal, one rule at a time", at: (-2.2, 3.2), size: 0.34, fill: "muted")
+    (
+      t,
+      caption,
+      // 1. The goal: the whole expression.
+      par(create(node-of(t, "app")), fade-in(goal)),
+      // 2. An application: App. Its premises are two new goals.
+      seq(
+        write(p0),
+        par(create(rule-of(t, "app")), write(rule-label-of(t, "app")), fade-in(node-of(t, "abs"), shift: (0, -0.3)), fade-in(node-of(t, "lit2"), shift: (0, -0.3))),
+      ),
+      // 3. The function is a λ: Abs extends the context with x : Int.
+      apply-rule(t, "abs", "abs", ("add",), p0, panel("abs")),
+      // 4. The body is a sum: Add, two goals of type Int.
+      apply-rule(t, "add", "add", ("var", "lit1"), panel("abs"), panel("add")),
+      // 5. x is in the context: Var closes the goal.
+      apply-rule(t, "var", "var", (), panel("add"), panel("var")),
+      // 6. 1 is a literal.
+      apply-rule(t, "lit1", "lit", (), panel("var"), panel("lit")),
+      // 7. So is the argument 2.
+      par(highlight(node-of(t, "lit2")), create(rule-of(t, "lit2")), write(rule-label-of(t, "lit2")), indicate(panel("lit"))),
+      // 8. Every goal is closed: the program has type Int.
+      par(
+        highlight(node-of(t, "lit2"), on: false, duration: 0.3),
+        highlight(node-of(t, "app"), color: "green"),
+        color(node-of(t, "app"), fill: "green"),
+        fade-out(panel("lit")),
+      ),
+    )
+  },
+)
+
+/// The expression as a syntax tree (not a derivation).
+#let syntax = scene(width: 8, height: 4.5, title: "Syntax tree of (λx:Int. x + 1) 2", {
+  let t = tree(
+    node([app], node([$lambda x : "Int"$], node([$+$], node([$x$]), node([$1$]))), node([$2$])),
+    level-gap: 0.6,
+  )
+  (t,)
+})
+
+= The question
+
+Does this program have a type?
+
+$ (lambda x : "Int". x + 1) med 2 $
+
+#pause
+
+A type checker answers by building a *derivation*: a tree of typing rules
+whose root is the claim.
+
+#notes[Mention that the derivation is the evidence; the checker is a search for it.]
+
+= The rules
+
+#columns[
+  #rules.var
+  #rules.lit
+  #rules.add
+][
+  #rules.abs
+  #rules.app
+]
+
+#notes[Five rules suffice for this fragment. One rule per syntactic form: the checker is syntax directed.]
+
+= Syntax first
+
+#syntax()
+
+Each node of the syntax tree will get exactly one rule.
+
+= The derivation, step by step
+
+#derivation(fragments: true)
+
+#notes[
+  Press → to advance: each step focuses a goal, picks the rule by the
+  shape of the expression, and adds its premises as new goals.
+]
+
+== Replay with controls
+
+#derivation(controls: true)
+
+= What the checker does
+
+- Look at the goal's expression. #pause
+- Its outermost form picks the rule. #pause
+- The rule's premises are new goals; recurse. #pause
+- A variable is looked up in the context $Gamma$.
+
+#fragment(effect: "fade-up")[Linear in the size of the program.]

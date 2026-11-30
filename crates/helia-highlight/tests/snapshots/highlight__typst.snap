@@ -1,0 +1,17 @@
+---
+source: crates/helia-highlight/tests/highlight.rs
+expression: html.as_ref()
+---
+<span class="hl-source hl-typst"><span class="hl-keyword hl-typst">#</span><span class="hl-keyword hl-typst">import</span> <span class="hl-string hl-quoted hl-double hl-typst">&quot;@preview/example:0.1.0&quot;</span><span class="hl-punctuation hl-typst">:</span> thing
+<span class="hl-keyword hl-typst">#</span><span class="hl-keyword hl-typst">set</span> <span class="hl-entity hl-name hl-function hl-typst">page</span><span class="hl-punctuation hl-typst">(</span>width<span class="hl-punctuation hl-typst">:</span> <span class="hl-constant hl-numeric hl-typst">10cm</span><span class="hl-punctuation hl-typst">)</span>
+
+<span class="hl-markup hl-heading hl-typst">= Heading</span> <span class="hl-entity hl-name hl-label hl-typst">&lt;intro&gt;</span>
+
+Some <span class="hl-markup hl-bold hl-typst">*strong*</span> and <span class="hl-markup hl-italic hl-typst">_emphasis_</span> text with <span class="hl-markup hl-raw hl-typst">`raw`</span> and <span class="hl-punctuation hl-definition hl-math hl-typst">$</span>x<span class="hl-keyword hl-operator hl-math hl-typst">^</span>2 + y<span class="hl-keyword hl-operator hl-math hl-typst">_</span>1<span class="hl-punctuation hl-definition hl-math hl-typst">$</span>.
+
+<span class="hl-keyword hl-typst">#</span><span class="hl-keyword hl-typst">let</span> <span class="hl-entity hl-name hl-function hl-typst">square</span><span class="hl-punctuation hl-typst">(</span>x<span class="hl-punctuation hl-typst">)</span> <span class="hl-keyword hl-operator hl-typst">=</span> x <span class="hl-keyword hl-operator hl-typst">*</span> x
+<span class="hl-punctuation hl-definition hl-list hl-typst">-</span> item <span class="hl-entity hl-name hl-function hl-typst">#</span><span class="hl-entity hl-name hl-function hl-typst">square</span><span class="hl-punctuation hl-typst">(</span><span class="hl-constant hl-numeric hl-typst">4</span><span class="hl-punctuation hl-typst">)</span>
+<span class="hl-punctuation hl-definition hl-list hl-typst">+</span> numbered <span class="hl-comment hl-typst">// comment</span>
+
+See <span class="hl-markup hl-other hl-reference hl-typst">@intro</span> and <span class="hl-markup hl-underline hl-link hl-typst">https://typst.app</span>.
+</span>

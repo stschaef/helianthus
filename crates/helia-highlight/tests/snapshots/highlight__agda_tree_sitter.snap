@@ -1,0 +1,38 @@
+---
+source: crates/helia-highlight/tests/highlight.rs
+expression: html.as_ref()
+---
+<span class="hl-source hl-agda"><span class="hl-meta hl-preprocessor hl-agda">{-# OPTIONS --cubical --safe #-}</span>
+<span class="hl-keyword hl-other hl-agda">module</span> <span class="hl-entity hl-name hl-namespace hl-agda">Sample</span> <span class="hl-keyword hl-other hl-agda">where</span>
+
+<span class="hl-keyword hl-other hl-agda">open</span> <span class="hl-keyword hl-other hl-agda">import</span> <span class="hl-entity hl-name hl-namespace hl-agda">Cubical.Foundations.Prelude</span>
+<span class="hl-keyword hl-other hl-agda">open</span> <span class="hl-keyword hl-other hl-agda">import</span> <span class="hl-entity hl-name hl-namespace hl-agda">Cubical.Data.Nat</span> <span class="hl-keyword hl-other hl-agda">using</span> <span class="hl-punctuation hl-agda">(</span>ℕ<span class="hl-punctuation hl-agda">;</span> zero<span class="hl-punctuation hl-agda">;</span> suc<span class="hl-punctuation hl-agda">)</span>
+
+<span class="hl-comment hl-block hl-agda">{- A block comment {- nested -} -}</span>
+<span class="hl-keyword hl-other hl-agda">data</span> <span class="hl-entity hl-name hl-type hl-agda">Vec</span> <span class="hl-punctuation hl-agda">{</span><span class="hl-variable hl-parameter hl-agda">ℓ</span><span class="hl-punctuation hl-agda">}</span> <span class="hl-punctuation hl-agda">(</span><span class="hl-variable hl-parameter hl-agda">A</span> <span class="hl-keyword hl-operator hl-agda">:</span> <span class="hl-storage hl-type hl-agda">Type</span> ℓ<span class="hl-punctuation hl-agda">)</span> <span class="hl-keyword hl-operator hl-agda">:</span> ℕ <span class="hl-keyword hl-operator hl-agda">→</span> <span class="hl-storage hl-type hl-agda">Type</span> ℓ <span class="hl-keyword hl-other hl-agda">where</span>
+  <span class="hl-entity hl-name hl-function hl-agda">[]</span>  <span class="hl-keyword hl-operator hl-agda">:</span> Vec A zero
+  <span class="hl-entity hl-name hl-function hl-agda">_∷_</span> <span class="hl-keyword hl-operator hl-agda">:</span> <span class="hl-keyword hl-operator hl-agda">∀</span> <span class="hl-punctuation hl-agda">{</span><span class="hl-variable hl-parameter hl-agda">n</span><span class="hl-punctuation hl-agda">}</span> <span class="hl-keyword hl-operator hl-agda">→</span> A <span class="hl-keyword hl-operator hl-agda">→</span> Vec A n <span class="hl-keyword hl-operator hl-agda">→</span> Vec A <span class="hl-punctuation hl-agda">(</span>suc n<span class="hl-punctuation hl-agda">)</span>
+
+<span class="hl-keyword hl-other hl-agda">record</span> <span class="hl-entity hl-name hl-type hl-agda">Pointed</span> <span class="hl-variable hl-parameter hl-agda">ℓ</span> <span class="hl-keyword hl-operator hl-agda">:</span> <span class="hl-storage hl-type hl-agda">Type</span> <span class="hl-punctuation hl-agda">(</span>ℓ-suc ℓ<span class="hl-punctuation hl-agda">)</span> <span class="hl-keyword hl-other hl-agda">where</span>
+  <span class="hl-keyword hl-other hl-agda">constructor</span> _,_
+  <span class="hl-keyword hl-other hl-agda">field</span>
+    <span class="hl-entity hl-name hl-function hl-agda">carrier</span> <span class="hl-keyword hl-operator hl-agda">:</span> <span class="hl-storage hl-type hl-agda">Type</span> ℓ
+    <span class="hl-entity hl-name hl-function hl-agda">pt</span>      <span class="hl-keyword hl-operator hl-agda">:</span> carrier
+
+<span class="hl-comment hl-line hl-agda">-- Line comment with &quot;quotes&quot;</span>
+<span class="hl-entity hl-name hl-function hl-agda">length</span> <span class="hl-keyword hl-operator hl-agda">:</span> <span class="hl-keyword hl-operator hl-agda">∀</span> <span class="hl-punctuation hl-agda">{</span><span class="hl-variable hl-parameter hl-agda">ℓ</span><span class="hl-punctuation hl-agda">}</span> <span class="hl-punctuation hl-agda">{</span><span class="hl-variable hl-parameter hl-agda">A</span> <span class="hl-keyword hl-operator hl-agda">:</span> <span class="hl-storage hl-type hl-agda">Type</span> ℓ<span class="hl-punctuation hl-agda">}</span> <span class="hl-punctuation hl-agda">{</span><span class="hl-variable hl-parameter hl-agda">n</span><span class="hl-punctuation hl-agda">}</span> <span class="hl-keyword hl-operator hl-agda">→</span> Vec A n <span class="hl-keyword hl-operator hl-agda">→</span> ℕ
+length []       <span class="hl-keyword hl-operator hl-agda">=</span> <span class="hl-constant hl-numeric hl-agda">0</span>
+length <span class="hl-punctuation hl-agda">(</span>x ∷ xs<span class="hl-punctuation hl-agda">)</span> <span class="hl-keyword hl-operator hl-agda">=</span> suc <span class="hl-punctuation hl-agda">(</span>length xs<span class="hl-punctuation hl-agda">)</span>
+
+<span class="hl-entity hl-name hl-function hl-agda">greeting</span> <span class="hl-keyword hl-operator hl-agda">:</span> String
+greeting <span class="hl-keyword hl-operator hl-agda">=</span> <span class="hl-string hl-quoted hl-double hl-agda">&quot;hello\n\&quot;world\&quot;&quot;</span>
+
+<span class="hl-entity hl-name hl-function hl-agda">todo</span> <span class="hl-keyword hl-operator hl-agda">:</span> <span class="hl-punctuation hl-agda">(</span><span class="hl-variable hl-parameter hl-agda">n</span> <span class="hl-keyword hl-operator hl-agda">:</span> ℕ<span class="hl-punctuation hl-agda">)</span> <span class="hl-keyword hl-operator hl-agda">→</span> n ≡ n
+todo n <span class="hl-keyword hl-operator hl-agda">=</span> <span class="hl-markup hl-hole hl-agda">{! refl !}</span>
+
+<span class="hl-entity hl-name hl-function hl-agda">other</span> <span class="hl-keyword hl-operator hl-agda">:</span> <span class="hl-storage hl-type hl-agda">Set₁</span>
+other <span class="hl-keyword hl-operator hl-agda">=</span> <span class="hl-markup hl-hole hl-agda">?</span>
+
+<span class="hl-entity hl-name hl-function hl-agda">λ-example</span> <span class="hl-keyword hl-operator hl-agda">:</span> ℕ <span class="hl-keyword hl-operator hl-agda">→</span> ℕ
+λ-example <span class="hl-keyword hl-operator hl-agda">=</span> <span class="hl-keyword hl-operator hl-agda">λ</span> <span class="hl-variable hl-parameter hl-agda">x</span> <span class="hl-keyword hl-operator hl-agda">→</span> x + <span class="hl-constant hl-numeric hl-agda">42</span>
+</span>

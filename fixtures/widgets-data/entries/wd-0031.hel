@@ -1,0 +1,5 @@
+#import "@base/journal": journal
+#show: journal
+#helia.meta(title: [A journal entry], date: "2026-09-22")
+
+Journal entries are not in the calendar query.

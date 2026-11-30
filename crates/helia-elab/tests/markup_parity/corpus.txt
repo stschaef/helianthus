@@ -1,0 +1,1120 @@
+## para
+>>> one
+Hello world.
+>>> two
+First paragraph.
+
+Second paragraph.
+>>> three-blank-lines
+First.
+
+
+
+Second.
+>>> soft-wrap
+One line
+continues here.
+>>> linebreak
+First line \
+second line
+>>> linebreak-fn
+One#linebreak()two
+>>> parbreak-fn
+One #parbreak() Two
+>>> leading-space
+   Indented text.
+>>> comment-line
+Before // a comment
+after.
+>>> comment-block
+Before /* hidden */ after.
+>>> unicode
+Grüße, 世界 — ok.
+>>> space-collapse
+Many     spaces    here.
+>>> trailing-linebreak
+Line \
+>>> text-fn
+#text(lang: "de")[Hallo] welt.
+>>> markup-block
+#[Inside a content block.]
+>>> markup-block-par
+#[First.
+
+Second.]
+
+## shorthand
+>>> en-dash
+Pages 1--2.
+>>> em-dash
+Wait---what.
+>>> ellipsis
+And so on...
+>>> nbsp
+Figure~1 here.
+>>> double-quotes
+She said "hello" loudly.
+>>> single-quotes
+It's 'quoted' text.
+>>> nested-quotes
+"She said 'hi' to me."
+>>> apostrophe
+Don't won't can't.
+>>> minus
+A -1 and a-b.
+>>> soft-hyphen
+super-#sym.hyph.soft;califragilistic
+>>> quote-after-paren
+("quoted")
+>>> smartquote-fn
+#smartquote()x#smartquote()
+
+## escape
+>>> star
+Not \*strong\*.
+>>> underscore
+snake\_case\_name
+>>> hash
+A \#hashtag.
+>>> dollar
+Costs \$5.
+>>> backslash
+A back\\slash.
+>>> at
+Mail me \@ home.
+>>> lt
+Escaped \<label\>.
+>>> unicode-escape
+Snowman: \u{2603}.
+>>> bracket
+Some \[brackets\].
+>>> backtick
+A \`tick\`.
+>>> tilde
+Not\~nbsp.
+>>> dash-escape
+Not \-- a dash.
+
+## emphasis
+>>> emph
+Some _emphasis_ here.
+>>> strong
+Some *strong* here.
+>>> nested-strong-in-emph
+_emph with *strong* inside_
+>>> nested-emph-in-strong
+*strong with _emph_ inside*
+>>> emph-fn
+#emph[function emph]
+>>> strong-fn
+#strong[function strong]
+>>> emph-fn-nested
+#emph(strong[both])
+>>> adjacent
+_a_*b*
+>>> emph-multiword
+_many words in emphasis_ then plain.
+>>> strong-punct
+*Bold*, then comma.
+>>> emph-in-heading
+= A _fancy_ heading
+>>> strong-across-linebreak
+*one \ two*
+
+## raw
+>>> inline
+Use `let x = 1` here.
+>>> inline-lang
+Use ```rust fn main() {}``` inline.
+>>> block
+```
+plain block
+```
+>>> block-lang
+```rust
+fn main() {
+    println!("hi");
+}
+```
+>>> block-indent
+```py
+def f():
+    return 1
+```
+>>> block-blank-lines
+```
+a
+
+b
+```
+>>> inline-backticks
+Code ``` `x` ``` with ticks.
+>>> raw-fn
+#raw("let y = 2")
+>>> raw-fn-block
+#raw("line one\nline two", block: true)
+>>> raw-fn-lang
+#raw("x = 1", lang: "python", block: true)
+>>> block-in-list
+- item
+  ```
+  code
+  ```
+>>> raw-escapes
+`<tag> & "quote"`
+>>> set-raw-lang
+#set raw(lang: "rust")
+`fn x()`
+
+## heading
+>>> level1
+= Title
+>>> levels
+= One
+== Two
+=== Three
+==== Four
+===== Five
+>>> deep
+====== Six
+>>> with-text
+= Heading
+
+Some text.
+>>> heading-fn
+#heading[From a function]
+>>> heading-fn-level
+#heading(level: 2)[Level two]
+>>> heading-emph
+== With _emph_ and *strong*
+>>> numbering
+#set heading(numbering: "1.")
+= First
+= Second
+== Sub
+>>> numbering-nested
+#set heading(numbering: "1.1")
+= A
+== B
+== C
+= D
+== E
+>>> numbering-alpha
+#set heading(numbering: "a)")
+= A
+= B
+>>> numbering-roman
+#set heading(numbering: "I.")
+= A
+= B
+= C
+>>> numbering-later
+= Unnumbered
+#set heading(numbering: "1.")
+= Numbered
+>>> heading-label
+= Intro <intro>
+Text.
+>>> heading-math
+= The $x$ heading
+>>> heading-code
+= Using `code`
+
+## list
+>>> simple
+- one
+- two
+- three
+>>> nested
+- one
+  - one.a
+  - one.b
+- two
+>>> loose
+- one
+
+- two
+>>> multi-par-item
+- first para
+
+  second para
+- next
+>>> list-fn
+#list[a][b][c]
+>>> list-emph
+- *bold* item
+- _emph_ item
+>>> list-then-par
+- a
+- b
+
+After.
+>>> par-then-list
+Before.
+- a
+- b
+>>> deep-nesting
+- a
+  - b
+    - c
+      - d
+>>> list-marker
+#set list(marker: [--])
+- a
+- b
+>>> list-with-link
+- see https://typst.app
+
+## enum
+>>> auto
++ one
++ two
++ three
+>>> explicit
+1. one
+2. two
+3. three
+>>> explicit-start
+3. three
+4. four
+>>> explicit-jump
+1. one
+5. five
+>>> start
+#enum(start: 4)[four][five]
+>>> nested
++ one
+  + one.a
+  + one.b
++ two
+>>> loose
++ one
+
++ two
+>>> enum-fn-items
+#enum(enum.item(2)[two], enum.item(7)[seven])
+>>> mixed-list-enum
+- bullet
++ number
+>>> enum-in-list
+- a
+  + a1
+  + a2
+- b
+>>> enum-numbering
+#set enum(numbering: "a)")
++ x
++ y
+>>> enum-paren
+#enum(numbering: "(1)")[x][y]
+
+## terms
+>>> simple
+/ Term: Description
+>>> many
+/ A: first
+/ B: second
+>>> loose
+/ A: first
+
+/ B: second
+>>> terms-fn
+#terms(("Key", [Value]), ("K2", [V2]))
+>>> terms-item
+#terms(terms.item[T][D])
+>>> term-markup
+/ *Bold*: _emph_ desc
+
+## link
+>>> bare
+Visit https://typst.app today.
+>>> bare-path
+See https://example.com/a/b?c=d.
+>>> fn-no-body
+#link("https://example.com")
+>>> fn-body
+#link("https://example.com")[a site]
+>>> fn-emph-body
+#link("https://example.com")[_emph_ site]
+>>> mailto
+#link("mailto:a@b.c")[mail]
+>>> bare-in-parens
+(https://example.org)
+>>> label-link
+= Target <tgt>
+#link(<tgt>)[go]
+>>> bare-trailing-dot
+Go to https://typst.app.
+>>> link-in-strong
+*#link("https://a.b")[bold link]*
+
+## label
+>>> par-label
+A paragraph. <p1>
+>>> ref-heading-numbered
+#set heading(numbering: "1.")
+= Intro <intro>
+See @intro.
+>>> ref-heading-unnumbered
+= Intro <intro>
+See @intro.
+>>> ref-supplement
+#set heading(numbering: "1.")
+= Intro <intro>
+See @intro[Section].
+>>> ref-fn
+#set heading(numbering: "1.")
+= Intro <intro>
+See #ref(<intro>).
+>>> ref-figure
+#figure([Body], caption: [Cap]) <fig>
+See @fig.
+>>> label-emph
+_emph_ <lbl>
+>>> label-list
+- item <l>
+>>> label-string
+#label("abc")
+
+## footnote
+>>> one
+Text#footnote[A note.] more.
+>>> two
+A#footnote[One.] and B#footnote[Two.].
+>>> with-markup
+Text#footnote[With _emph_.]
+>>> in-list
+- item#footnote[Note.]
+>>> footnote-ref
+A#footnote[Note] <fn> and again@fn.
+
+## quote
+>>> inline
+#quote[To be or not to be.]
+>>> block
+#quote(block: true)[A block quote.]
+>>> attribution
+#quote(block: true, attribution: [Someone])[Wise words.]
+>>> inline-attribution
+#quote(attribution: [X])[inline]
+>>> block-multi-par
+#quote(block: true)[First.
+
+Second.]
+>>> quotes-false
+#quote(quotes: false)[no marks]
+
+## figure
+>>> plain
+#figure([Body text])
+>>> caption
+#figure([Body text], caption: [A caption.])
+>>> two-figures
+#figure([A], caption: [First.])
+#figure([B], caption: [Second.])
+>>> raw-figure
+#figure(```rust
+fn x() {}
+```, caption: [Code.])
+>>> table-figure
+#figure(table(columns: 2)[a][b], caption: [T.])
+>>> kind
+#figure([x], caption: [c], kind: "diagram", supplement: [Diagram])
+
+## table
+>>> simple
+#table(columns: 2)[a][b][c][d]
+>>> three-columns
+#table(columns: 3, [1], [2], [3], [4], [5], [6])
+>>> header
+#table(columns: 2, table.header[H1][H2], [a], [b])
+>>> columns-array
+#table(columns: (1fr, 2fr), [a], [b])
+>>> markup-cells
+#table(columns: 2, [*bold*], [_emph_])
+>>> ragged
+#table(columns: 2, [a], [b], [c])
+>>> colspan
+#table(columns: 2, table.cell(colspan: 2)[wide], [a], [b])
+
+## inline-fn
+>>> emph
+#emph[e]
+>>> strong
+#strong[s]
+>>> smallcaps
+Some #smallcaps[Small Caps].
+>>> underline
+Some #underline[underlined].
+>>> strike
+Some #strike[struck].
+>>> super
+x#super[2]
+>>> sub
+H#sub[2]O
+>>> overline
+#overline[over]
+>>> highlight
+#highlight[marked]
+>>> nested
+#underline(strike[both])
+>>> text-body
+#text(weight: "bold")[heavy]
+>>> upper
+#upper[shout] #lower[QUIET]
+
+## math
+>>> inline
+Let $x$ be.
+>>> display
+$ x + y $
+>>> two-inline
+$a$ and $b$.
+>>> display-between
+Before
+$ a = b $
+After.
+>>> display-par
+Before.
+
+$ a = b $
+
+After.
+>>> in-list
+- $x^2$
+>>> in-emph
+_the $pi$ constant_
+>>> frac
+$a/b$ inline.
+>>> display-multiline
+$ a \
+  b $
+
+## code
+>>> block
+#{ [Hello] }
+>>> block-join
+#{ [A] + [B] }
+>>> for
+#for x in (1, 2, 3) [#x ]
+>>> for-content
+#for x in ("a", "b") { [item #x; ] }
+>>> if
+#if true [yes] else [no]
+>>> if-false
+#if 1 > 2 [yes] else [no]
+>>> str-concat
+#("a" + "b")
+>>> content-concat
+#([a] + [b])
+>>> join
+#(("a", "b", "c").join(", "))
+>>> join-content
+#(([a], [b]).join([ and ]))
+>>> map
+#((1, 2, 3).map(x => [#x]).join())
+>>> map-str
+#((1, 2, 3).map(str).join("-"))
+>>> let-content
+#let greet = [Hello]
+#greet world.
+>>> let-fn
+#let bold(x) = strong(x)
+#bold[text]
+>>> let-fn-markup
+#let card(title, body) = [*#title*: #body]
+#card("T", [body])
+>>> spread
+#let f(..args) = args.pos().join(", ")
+#f("a", "b", "c")
+>>> named
+#let f(x, sep: "-") = x.join(sep)
+#f(("a", "b"), sep: "+")
+>>> closure
+#let n = 3
+#let add(x) = x + n
+#add(1)
+>>> closure-capture-content
+#let wrap(c) = x => [#c#x#c]
+#let q = wrap("|")
+#q("mid")
+>>> int
+#(1 + 2)
+>>> float
+#(1.5 * 2)
+>>> none
+A#none;B
+>>> repr-str
+#repr("hi")
+>>> repr-content
+#repr([hi])
+>>> type-content
+#type([hi])
+>>> type-int
+#type(1)
+>>> str-fn
+#str(42)
+>>> while
+#let i = 0
+#while i < 3 { i += 1; [#i] }
+>>> array-display
+#(1, 2)
+>>> dict-display
+#(a: 1)
+>>> code-in-markup
+Value is #(2 * 21).
+>>> semicolon
+#let x = 5; x is #x
+>>> field-access
+#let d = (name: "Ann")
+Hi #d.name!
+>>> method
+#"abc".len()
+>>> recursion
+#let fact(n) = if n <= 1 { 1 } else { n * fact(n - 1) }
+#fact(5)
+>>> default-arg
+#let f(x: [dflt]) = x
+#f() #f(x: [given])
+>>> content-block-arg
+#let f(body) = [(#body)]
+#f[inner]
+>>> trailing-content-args
+#let f(a, b) = [#a/#b]
+#f[x][y]
+>>> map-list
+#list(..("a", "b").map(x => [#x]))
+>>> for-heading
+#for i in range(2) [= H#i
+]
+>>> str-in-strong
+*#("dyn" + "amic")*
+
+## show
+>>> heading-fn
+#show heading: it => [#it.body!]
+= Hello
+>>> heading-strong
+#show heading: it => strong(it.body)
+= Hello
+>>> heading-where
+#show heading.where(level: 2): it => emph(it.body)
+= One
+== Two
+>>> raw
+#show raw: it => [<#it.text>]
+`code`
+>>> raw-where
+#show raw.where(lang: "py"): it => [PY]
+```py
+x
+```
+`y`
+>>> link
+#show link: it => [[#it.body]]
+#link("https://a.b")[site]
+>>> emph
+#show emph: it => strong(it.body)
+_word_
+>>> strong
+#show strong: it => emph(it.body)
+*word*
+>>> label
+#show <x>: it => [LABELLED]
+Paragraph. <x>
+>>> everything
+#let tpl(body) = [Start. #body]
+#show: tpl
+Rest.
+>>> everything-block
+#show: body => { [= Title
+]; body }
+Content.
+>>> replace-content
+#show heading: [Replaced]
+= Gone
+>>> show-set
+#show: set heading(numbering: "1.")
+= A
+>>> nested-apply
+#show emph: it => [(#it.body)]
+_a *b* c_
+
+## set
+>>> heading-numbering
+#set heading(numbering: "(1)")
+= A
+>>> enum-numbering
+#set enum(numbering: "i.")
++ a
++ b
+>>> list-marker
+#set list(marker: [+])
+- a
+>>> text-lang
+#set text(lang: "fr")
+Bonjour "le monde".
+>>> document
+#set document(title: [T])
+Body.
+>>> set-if
+#set heading(numbering: "1.") if true
+= A
+>>> set-if-false
+#set heading(numbering: "1.") if false
+= A
+>>> scoped
+#[
+  #set heading(numbering: "1.")
+  = In
+]
+= Out
+
+## rejected
+>>> page
+%% unsupported
+#set page(width: 10cm)
+>>> place
+%% unsupported
+#place(top)[x]
+>>> context
+%% unsupported
+#context [x]
+>>> state
+%% unsupported
+#let s = state("x", 0)
+>>> counter
+%% unsupported
+#counter(heading).display()
+>>> measure
+%% unsupported
+#measure[x]
+>>> box
+%% unsupported
+#box[x]
+>>> align
+%% unsupported
+#align(center)[x]
+>>> length
+%% unsupported
+#let w = 2cm
+>>> color
+%% unsupported
+#let c = red
+>>> text-show
+%% unsupported
+#show "a": "b"
+>>> grid
+%% unsupported
+#grid(columns: 2)[a][b]
+>>> package
+%% unsupported
+#import "@preview/cetz:0.4.2": canvas
+
+## edge
+>>> soft-hyphen-shorthand
+super-?cali
+>>> dash-in-word
+a--b and c---d
+>>> quote-after-strong
+*a*"b"
+>>> quote-around-code
+"#("x")"
+>>> decade-apostrophe
+the 90's
+>>> quote-start-par
+"Start" of line.
+>>> quote-end-emph
+_"emph"_
+>>> url-parens
+See https://en.wikipedia.org/wiki/Foo_(bar) now.
+>>> url-comma
+At https://a.b/c, then.
+>>> url-angle
+<https://a.b>
+>>> ellipsis-mid
+wait...what
+>>> string-escapes
+#"tab\tand\u{41}"
+>>> string-newline
+#"line\nnext"
+>>> str-plus-content
+#("a" + [b])
+>>> content-plus-str
+#([a] + "b")
+>>> code-join-strings
+#{ "a"; "b" }
+>>> code-join-content-twice
+#{ let x = [a]; x; x }
+>>> if-no-else
+A#if false [x]B
+>>> for-strings
+#for x in (1, 2) { str(x) }
+>>> for-dict
+#for (k, v) in (a: 1, b: 2) [#k=#v ]
+>>> destructure
+#let (a, b) = (1, 2)
+#a and #b
+>>> return-early
+#let f(x) = { if x { return [early] }; [late] }
+#f(true) #f(false)
+>>> inline-block-mix
+#[a #list[b] c]
+>>> par-list-par
+Text before
+- item
+Text after
+>>> emph-around-list
+_emph_
+- item
+>>> linebreak-in-list
+- one \ two
+>>> multi-par-enum
++ first
+
+  more
++ second
+>>> enum-start-zero
+#enum(start: 0)[a][b]
+>>> enum-reversed
+#enum(reversed: true)[a][b]
+>>> list-tight-false
+#list(tight: false)[a][b]
+>>> enum-tight-false
+#enum(tight: false)[a][b]
+>>> terms-multiline
+/ Term: first line
+  continues
+>>> heading-depth
+#heading(depth: 2)[Deep]
+>>> heading-numbered-single
+#heading(numbering: "1.")[Only]
+>>> heading-outlined
+#heading(outlined: false)[Hidden]
+>>> heading-trailing-space
+=   Spaced heading   
+>>> heading-then-list
+= H
+- a
+>>> strong-delta
+#strong(delta: 300)[x]
+>>> raw-inline-newline
+`a
+b`
+>>> raw-typ
+```typ
+= Heading
+```
+>>> raw-lang-only-backticks
+```js```
+>>> raw-trim
+```
+   indented first
+```
+>>> math-label
+$ x = y $ <eq>
+>>> math-in-link
+#link("https://a.b")[$x$]
+>>> math-block-in-list
+- item
+  $ x $
+>>> repr-heading
+#repr(heading[x])
+>>> content-text
+#let c = [plain]
+#c.text
+>>> content-func
+#([x].func() == [y].func())
+>>> content-eq
+#(emph[a] == emph[a])
+>>> content-fields-body
+#let e = emph[inner]
+#e.body
+>>> heading-field-level
+#show heading: it => [L#it.level: #it.body]
+= A
+== B
+>>> raw-field-lang
+#show raw: it => [#it.lang]
+```rust
+x
+```
+>>> link-field-dest
+#show link: it => [#it.dest]
+#link("https://a.b")[x]
+>>> show-heading-returns-heading
+#show heading.where(level: 1): it => heading(level: 2, it.body)
+= Promoted
+>>> show-emph-twice
+#show emph: it => [<#it.body>]
+#show emph: it => [{#it.body}]
+_x_
+>>> show-label-heading
+#show <h>: it => [TAGGED]
+= Heading <h>
+>>> show-strong-in-heading
+#show strong: it => [!#it.body!]
+= A *b*
+>>> set-after-content
+= Before
+#set heading(numbering: "1.")
+= After
+== Sub
+>>> numbering-a-dot
+#set heading(numbering: "1.a")
+= A
+== B
+== C
+>>> numbering-skip-level
+#set heading(numbering: "1.1")
+= A
+=== C
+>>> spread-content
+#let f(..xs) = xs.pos().join([ | ])
+#f([a], [b], [c])
+>>> named-spread
+#let opts = (sep: "+")
+#let f(sep: "-") = ("a", "b").join(sep)
+#f(..opts)
+>>> closure-default-capture
+#let base = [B]
+#let f(x: base) = [#x!]
+#f()
+>>> fn-returning-heading
+#let sec(t) = heading(level: 1, t)
+#sec[Made]
+>>> fn-returning-list
+#let items(..xs) = list(..xs.pos())
+#items[a][b]
+>>> array-map-enumerate
+#for (i, x) in ("a", "b").enumerate() [#i:#x ]
+>>> str-split-join
+#("a,b,c".split(",").join(" / "))
+>>> upper-content
+#upper[mixed _Case_]
+>>> none-in-markup
+#none
+>>> auto-in-markup
+#auto
+>>> bool-in-markup
+#true
+>>> label-in-markup
+#<lbl>
+>>> float-display
+#(0.1 + 0.2)
+>>> calc
+#calc.max(3, 7)
+>>> str-repeat
+#("ab" * 3)
+>>> content-repeat
+#([ab] * 2)
+>>> figure-image-free
+#figure([*Bold* body], caption: [With _emph_])
+>>> quote-nested-inline
+#quote[outer #quote[inner]]
+>>> footnote-in-heading
+= Head#footnote[Note]
+>>> footnote-nested-markup
+A#footnote[See https://a.b]
+>>> linebreak-then-par
+a \
+
+b
+>>> table-header-markup
+#table(columns: 2, table.header[*A*][B], [1], [2])
+>>> table-empty-cells
+#table(columns: 2, [], [x])
+>>> table-rowspan
+#table(columns: 2, table.cell(rowspan: 2)[tall], [a], [b])
+>>> sub-super-nested
+x#super[y#sub[z]]
+>>> emph-strong-code
+_*`x`*_
+
+## rejected2
+>>> show-list
+%% unsupported
+#show list: it => [x]
+- a
+>>> show-set-text
+%% unsupported
+#show heading: set text(size: 12pt)
+>>> set-par
+%% unsupported
+#set par(justify: true)
+>>> locate
+%% unsupported
+#locate(loc => [x])
+>>> outline
+%% unsupported
+#outline()
+>>> sym
+%% unsupported
+#sym.arrow
+>>> datetime-today
+%% unsupported
+#datetime.today()
+>>> bibliography
+%% unsupported
+#bibliography("refs.bib")
+>>> read
+%% unsupported
+#read("file.txt")
+>>> eval
+%% unsupported
+#eval("1 + 1")
+>>> metadata
+%% unsupported
+#metadata(1)
+>>> h
+%% unsupported
+a#h(1em)b
+
+## mixed
+>>> heading-no-blank
+Para
+= Heading
+More
+>>> list-in-par-code
+Intro #list[a][b] outro
+>>> raw-block-in-par
+Before ```rust
+x
+``` after
+>>> math-block-no-blank
+Text $ x $ text
+>>> strong-spanning-par
+*bold
+
+still?*
+>>> emph-with-link
+_see https://a.b now_
+>>> list-item-heading-like
+- = not a heading
+>>> list-item-with-code
+- #strong[x] and #emph[y]
+>>> enum-explicit-then-auto
+1. one
++ two
+>>> enum-auto-after-explicit
+5. five
++ six
+>>> list-dedent
+- a
+    - deeper
+- b
+>>> term-then-list
+/ T: d
+- item
+>>> loose-mixed
+- a
+- b
+
+- c
+>>> nested-loose
+- a
+
+  - b
+
+  - c
+>>> terms-nested-list
+/ T: desc
+  - sub
+>>> heading-in-list
+- #heading[H]
+>>> code-block-parbreak
+#{
+  [A]
+  parbreak()
+  [B]
+}
+>>> for-with-parbreaks
+#for x in (1, 2) [
+  Para #x
+
+]
+>>> joined-headings
+#([= A
+] + [= B
+])
+>>> content-with-trailing-space
+#let x = [a ]
+#x;b
+>>> function-block-result
+#let f() = [
+  - one
+  - two
+]
+Before
+#f()
+After
+>>> str-with-quotes
+#"\"quoted\""
+>>> quote-in-emph-and-strong
+*"a"* _'b'_
+>>> apostrophe-after-code
+`x`'s value
+>>> quote-after-math
+$x$'s thing
+>>> double-after-number
+a 5" screen
+>>> mixed-quotes
+"a 'b' c"
+>>> unclosed-quote
+"never closed
+>>> quote-in-link-body
+#link("https://a.b")["q"]
+>>> fr-nested
+#set text(lang: "fr")
+"a 'b' c"
+>>> de-quotes
+#set text(lang: "de")
+"Hallo"
+>>> quote-nested-three
+#quote[a #quote[b #quote[c]]]
+>>> quote-block-quotes-true
+#quote(block: true, quotes: true)[x]
+>>> table-colspan-header
+#table(columns: 3, table.header(table.cell(colspan: 3)[All]), [a], [b], [c])
+>>> table-colspan-middle
+#table(columns: 3, [a], table.cell(colspan: 2)[bc], [d], [e], [f])
+>>> table-cell-plain
+#table(columns: 2, table.cell[x], [y])
+>>> table-rowspan-flow
+#table(columns: 2, table.cell(rowspan: 2)[r], [a], [b], [c], [d])
+>>> ref-figure-table
+#figure(table(columns: 1)[x], caption: [T]) <t>
+See @t.
+>>> ref-figure-raw
+#figure(```py
+x
+```, caption: [C]) <c>
+@c
+>>> ref-before-target
+See @later.
+#set heading(numbering: "1.")
+= Later <later>
+>>> ref-nested-heading
+#set heading(numbering: "1.1")
+= A
+== B <b>
+@b
+>>> ref-supplement-figure
+#figure([x], caption: [c]) <f>
+@f[Fig.]
+>>> figure-no-caption-counts
+#figure([a])
+#figure([b], caption: [second])
+>>> figure-kinds-separate
+#figure([a], caption: [img])
+#figure(table(columns: 1)[t], caption: [tbl])
+#figure([b], caption: [img2])
+>>> raw-inline-lang-newline
+```rust a
+b```
+>>> string-crlf
+#"a\r\nb"
+>>> string-trailing-newline
+#"a\n"
+>>> heading-with-newline-string
+= #"x\ny"

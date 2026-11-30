@@ -1,0 +1,13 @@
+{
+  "source": "wikipedia",
+  "page": "Monad (category theory)",
+  "url": "https://en.wikipedia.org/api/rest_v1/page/html/Monad_(category_theory)",
+  "final_url": "https://ncatlab.org/api/rest_v1/page/html/Monad_(category_theory)",
+  "fetched": "2026-09-25",
+  "status": 200,
+  "content_type": "text/html",
+  "etag": null,
+  "last_modified": null,
+  "raw": "59de89412396fa628975832364b057a472811ca65a7076124608097d3d6ee196",
+  "bytes": 22161
+}

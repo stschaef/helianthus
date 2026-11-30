@@ -1,0 +1,9 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% A tag filter joined with a todo status.\n?X -:\n  tag ?X \"project-b\",\n  todo ?X \"done\" _\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+--------
+@ex-0006
+(1 row)

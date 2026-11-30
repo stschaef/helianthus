@@ -1,0 +1,3 @@
+#import "@base/todo": todo
+#show: todo
+#helia.meta(title: [Existing todo], status: "pending", due: "2026-10-01")

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clock.report",
+  "description": "Clocked minutes of the project's entries within a range of whole local days (intervals across midnight are split), grouped by entry (with titles), tag ((untagged) for none; an entry counts in each of its tags) or day. Rows by minutes descending (by day: chronological). total counts each entry once.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array", "null"],
+    "properties": {
+      "range": { "type": ["string", "null"], "enum": ["today", "yesterday", "week", "last-week", "month", "last-month", "year", "all", null], "description": "Default week when neither from nor to is given; from/to override its ends." },
+      "from": { "type": ["string", "null"], "description": "YYYY-MM-DD, inclusive." },
+      "to": { "type": ["string", "null"], "description": "YYYY-MM-DD, inclusive." },
+      "by": { "type": ["string", "null"], "enum": ["entry", "tag", "day", null] }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["from", "to", "by", "rows", "total"],
+    "additionalProperties": false,
+    "properties": {
+      "from": { "type": ["string", "null"] },
+      "to": { "type": ["string", "null"] },
+      "by": { "enum": ["entry", "tag", "day"] },
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["key", "minutes"],
+          "additionalProperties": false,
+          "properties": { "key": { "type": "string" }, "title": { "type": "string" }, "minutes": { "type": "integer", "minimum": 0 } }
+        }
+      },
+      "total": { "type": "integer", "minimum": 0 }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+// @base/lemma: the lemma kind, a numbered environment.
+//
+// On its own page the header reads "Lemma. <title>". Transcluded, the body
+// is wrapped in an `env` group whose `label` attribute ("Lemma") the
+// backend puts before the transclusion title, with the transclusion
+// number when the transclusion is numbered ("Lemma 3.2.").
+#import "@base/note": page-layout, env-transcluded
+#helia.meta(title: [The lemma kind], tags: ("base",))
+
+#let lemma = helia.kind(
+  name: "lemma",
+  extends: "note",
+  fields: (:),
+  layout: page-layout,
+  transcluded: env-transcluded,
+  skeletons: (
+    default: ```
+      #import "@base/lemma": lemma
+      #show: lemma
+      #helia.meta(title: [$TITLE], author: "$AUTHOR", date: "$DATE")
+
+      $CURSOR
+      ```,
+  ),
+)

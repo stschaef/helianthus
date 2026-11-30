@@ -1,0 +1,9 @@
+#let s = "Hello, World"
+#assert.eq(s.len(), 12)
+#assert.eq(s.split(", "), ("Hello", "World"))
+#assert.eq(s.replace("World", "you"), "Hello, you")
+#assert.eq(s.contains("lo"), true)
+#assert.eq(s.slice(0, 5), "Hello")
+#assert.eq(upper(s.first()), "H")
+#assert.eq(s.matches(regex("o")).len(), 2)
+#assert.eq("  x  ".trim(), "x")

@@ -1,0 +1,23 @@
+// Declares the LL(1) visualizer (source: demos/src/ll1, bundled to assets/ll1.js).
+#import "@base/widget": widget
+#show: widget
+#helia.meta(
+  title: [LL(1) visualizer widget],
+  tags: ("demo", "widget"),
+  widget: "ll1",
+  source: helia.asset("ll1.js"),
+)
+
+/// Mount the visualizer on a preset (0: arithmetic, 1: JSON subset,
+/// 2: left-recursive, 3: dangling else) or on a grammar of your own.
+#let ll1(preset: 0, grammar: none, input: none, tab: "sets") = {
+  let props = (preset: preset, tab: tab)
+  if grammar != none { props.insert("grammar", grammar) }
+  if input != none { props.insert("input", input) }
+  helia.widget("ll1", props, [
+    _The interactive visualizer needs JavaScript._
+  ])
+}
+
+The widget computes nullable, FIRST and FOLLOW sets, builds the LL(1)
+table, and runs the predictive parser step by step. See @ll1.

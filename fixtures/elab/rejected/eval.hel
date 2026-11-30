@@ -1,0 +1,2 @@
+// span: eval
+#eval("1 + 1")

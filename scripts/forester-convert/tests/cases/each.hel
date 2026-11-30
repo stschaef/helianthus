@@ -1,0 +1,30 @@
+// ==== entry each.hel ====
+#helia.meta(title: [Each])
+
+#helia.transclude("each-1")
+
+#helia.transclude("each-2")
+// ==== entry each-1.hel ====
+// Split from an anonymous \subtree of each.
+#helia.meta(title: [alpha], subtree-of: "each")
+
+#for r in helia.query(```
+?X -:
+  tag ?X "alpha",
+  sort-date ?X ?D
+order by ?D desc
+```) {
+  helia.transclude(r.X, expanded: false)
+}
+// ==== entry each-2.hel ====
+// Split from an anonymous \subtree of each.
+#helia.meta(title: [beta], subtree-of: "each")
+
+#for r in helia.query(```
+?X -:
+  tag ?X "beta",
+  sort-date ?X ?D
+order by ?D desc
+```) {
+  helia.transclude(r.X, expanded: false)
+}

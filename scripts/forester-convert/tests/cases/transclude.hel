@@ -1,0 +1,7 @@
+#helia.meta(title: [Transclusions])
+
+#helia.transclude("markup")
+
+#helia.transclude("links", expanded: false)
+
+#helia.transclude("math", expanded: false, numbered: false)

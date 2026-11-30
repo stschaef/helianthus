@@ -1,0 +1,22 @@
+# T12 incrementality fixture (crates/helia-build/tests/incremental.rs).
+[project]
+entries = ["entries"]
+assets = ["assets"]
+store = ".store"
+id-prefix = "inc"
+default-visibility = "public"
+bibliography = ["refs/refs.bib"]
+citation-style = "ieee"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+allow-html = false
+
+[serve]
+port = 1313
+
+# The T12 write sets list pages only; content documents (helia-external) are
+# published incrementally too, but are off here to keep the sets exact.
+[external]
+publish-content = false

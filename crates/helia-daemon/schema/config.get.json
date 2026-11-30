@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "config.get",
+  "description": "The project's configuration an editor needs: its root, entry and asset directories (absolute), ID prefix, author, default visibility, unlisted tags and [references] settings.",
+  "mutating": false,
+  "params": {
+    "type": [
+      "object",
+      "array",
+      "null"
+    ],
+    "properties": {}
+  },
+  "result": {
+    "type": "object",
+    "required": [
+      "root",
+      "entries",
+      "assets",
+      "id_prefix",
+      "author",
+      "default_visibility",
+      "unlisted_tags",
+      "references"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "root": {
+        "type": "string"
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "assets": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "id_prefix": {
+        "type": "string"
+      },
+      "author": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "default_visibility": {
+        "type": "string"
+      },
+      "unlisted_tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "references": {
+        "type": "object",
+        "required": [
+          "dir",
+          "pdf_dir",
+          "unpaywall_email"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "dir": {
+            "type": "string"
+          },
+          "pdf_dir": {
+            "type": "string",
+            "description": "Relative to the first asset directory."
+          },
+          "unpaywall_email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

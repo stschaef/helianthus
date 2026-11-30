@@ -1,0 +1,4 @@
+% A kind filter (through is-kind) joined with a tag.
+?X -:
+  is-kind ?X "reference",
+  tag ?X "conference"

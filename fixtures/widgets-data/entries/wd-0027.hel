@@ -1,0 +1,5 @@
+#import "@base/todo": todo
+#show: todo
+#helia.meta(title: [Private todo that the public calendar must not show], status: "pending", due: "2026-09-26", priority: "high", visibility: "private")
+
+Body of wd-0027.

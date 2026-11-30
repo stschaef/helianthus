@@ -1,0 +1,109 @@
+#import "stlc-widget": stlc
+#helia.meta(
+  title: [The simply typed lambda calculus],
+  author: "helia demos",
+  tags: ("demo", "types", "lambda-calculus"),
+)
+
+The *simply typed lambda calculus* (STLC) is the smallest language in which
+the idea of a type system can be seen whole: a handful of term formers, a
+handful of types, and a few rules saying which terms have which types. Almost
+every typed functional language, and every proof assistant, grows out of it.
+This page explains it in three steps, syntax, typing and evaluation, and then
+lets you play with all three.
+
+= Syntax <syntax>
+
+Types are built from base types by the function arrow:
+
+$ T ::= "Nat" | "Bool" | T -> T $
+
+The arrow associates to the right, so $"Nat" -> "Nat" -> "Bool"$ is
+$"Nat" -> ("Nat" -> "Bool")$: a function that takes a number and returns
+another function. Terms are variables, abstractions (functions) and
+applications, plus a few constants so there is something to compute with:
+
+$ t ::= x | lambda x : T. t | t space t | 0, 1, 2, dots | "true" | "false" | "succ" | "pred" | "iszero" | "if" t "then" t "else" t $
+
+In the visualizer, write $lambda$ as a backslash: `\x:Nat. succ x`.
+Application is written by juxtaposition and associates to the left, so
+`f x y` means `(f x) y`; an abstraction extends as far to the right as it
+can. The *Syntax tree* tab shows how the parser reads a term.
+
+= Typing <typing>
+
+A typing judgement $Gamma tack t : T$ says that the term $t$ has type $T$
+when its free variables have the types listed in the context $Gamma$, a list
+of pairs $x : T$. Judgements are proved with *inference rules*: from the
+premises above the line, conclude the judgement below it.
+
+$ (x : T in Gamma)/(Gamma tack x : T) "T-Var" wide
+  (Gamma, x : T_1 tack t : T_2)/(Gamma tack lambda x : T_1. t : T_1 -> T_2) "T-Abs" wide
+  (Gamma tack t_1 : T_1 -> T_2 quad Gamma tack t_2 : T_1)/(Gamma tack t_1 space t_2 : T_2) "T-App" $
+
+The abstraction rule is the heart of it: to type a function, assume its
+parameter has the declared type and type the body under that assumption. The
+application rule checks that the argument has exactly the type the function
+expects. Constants have fixed types ($"succ" : "Nat" -> "Nat"$,
+$"iszero" : "Nat" -> "Bool"$), and a conditional needs a boolean condition
+and two branches of the same type.
+
+A proof of a judgement is a tree of rule instances, the *derivation*. Because
+exactly one rule applies to each form of term, the derivation is determined by
+the term, and a type checker just builds it bottom-up, from the goal
+$emptyset tack t : ?$ at the root to the variables and constants at the
+leaves. When no rule applies (a number applied like a function, an argument
+of the wrong type, an unbound variable) the term is *ill typed*, and the
+failing node tells you exactly where and why.
+
+= Evaluation <evaluation>
+
+Evaluation is *small-step*: a relation $t --> t'$ that rewrites one
+*redex* at a time. The central rule is $beta$-reduction, which applies a
+function by substituting the argument for the parameter:
+
+$ (lambda x : T. t) space v --> [x |-> v] t $
+
+Which redex to pick is the *evaluation strategy*. Call-by-value reduces the
+argument to a value before substituting it; call-by-name substitutes it as it
+is, so an unused argument is never evaluated; normal order also reduces under
+$lambda$. For well-typed terms they all reach the same answer, in different
+numbers of steps.
+
+Substitution must be *capture-avoiding*: in $[x |-> y](lambda y : "Nat". x)$
+the free $y$ being substituted must not be captured by the binder $lambda y$,
+so the binder is renamed first, giving $lambda y' : "Nat". y$. Under the
+strategies used by programming languages only closed terms are substituted
+and this never happens; normal order, which works under binders, meets it
+(try the example "Variable capture").
+
+The payoff of the type system is *type safety*: a well-typed term never gets
+stuck. It is either a value or it can take a step (*progress*), and a step
+preserves its type (*preservation*). The visualizer checks the second claim
+for you: the final value always has the type the checker predicted.
+
+= Try it <try>
+
+Type a term, or pick one from _Examples_. Then:
+
+- in *Typing derivation*, press _Play_ (or step with the arrows) to watch the
+  checker open goals, with the type still unknown, and close them;
+- in *Evaluation*, the next redex is highlighted in amber and the result of
+  the previous step in green, with the substitution spelled out; switch
+  strategies to compare them;
+- the type-error examples show how a failed premise is reported at the
+  subterm that caused it.
+
+#stlc(term: "(\\x:Nat. \\f:Nat->Nat. f x) 3 succ")
+
+For a lecture, the same material is a slide deck with animated scenes:
+#helia.link("stlc-slides")[the typing derivation, reduction and capture, step by step].
+
+= Exercises <exercises>
+
++ Write the function `twice` and check that `twice (twice succ) 0` evaluates
+  to 4. What is the type of `twice twice`?
++ Find a term whose call-by-value evaluation takes more steps than its
+  call-by-name evaluation, and one where it is the other way around.
++ Why can no term of the form `\x:T. x x` be typed, whatever $T$ is?
+  (Look at the premises of T-App.)

@@ -1,0 +1,18 @@
+[package]
+name = "helia-testing"
+description = "Stub hosts, fixture loading, snapshot helpers and fake tools for helia tests."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+helia-core.workspace = true
+insta.workspace = true
+serde_json.workspace = true
+camino.workspace = true
+tempfile.workspace = true
+blake3.workspace = true
+
+[[bin]]
+name = "fake-extern"
+path = "src/bin/fake-extern.rs"

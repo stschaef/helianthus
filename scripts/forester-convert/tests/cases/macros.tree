@@ -1,0 +1,17 @@
+\title{Macros}
+\import{fixture-macros}
+
+\def\local[x]{\strong{\x}!}
+\alloc\fixture/key
+
+\p{Local macro: \local{hi}. Imported text macro: \deplambek. Citation macro: \citek{jacobs-1999}.}
+
+\scope{
+  \put\fixture/key{scoped value}
+  \p{Got: \get\fixture/key.}
+}
+
+\p{\mark{highlighted}}
+
+\let\twice[x]{\x\x}
+\p{\twice{ab}}

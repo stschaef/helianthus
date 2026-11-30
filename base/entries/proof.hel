@@ -1,0 +1,50 @@
+// @base/proof: the proof kind, an unnumbered environment.
+//
+// `of` optionally names the entry whose statement this proves; the page shows
+// "Proof of <that entry>". Find the proofs of X with `?P -: meta ?P "of" "X"`
+// (entry-ref fields are also `meta` facts). Transcluded, the body is wrapped in an
+// unnumbered `env` group labelled "Proof" and closed with a QED mark.
+#import "@base/note": page-layout, capitalize
+#helia.meta(title: [The proof kind], tags: ("base",))
+
+#let _qed = helia.span("qed", [∎])
+
+#let proof-of(entry) = {
+  let of = entry.meta.at("of", default: none)
+  if of != none { helia.group("proof-of", [Proof of #helia.link(of).]) }
+}
+
+#let proof-layout(entry, body) = page-layout(entry, body + _qed, extra: proof-of(entry))
+
+#let proof-transcluded(entry, body) = helia.group(
+  "env",
+  body + _qed,
+  entry: entry.id,
+  kind: entry.kind,
+  label: capitalize(entry.meta.at("taxon", default: "proof")),
+  numbered: "false",
+)
+
+#let proof = helia.kind(
+  name: "proof",
+  extends: "note",
+  fields: (
+    of: (type: "entry-ref", optional: true),
+  ),
+  layout: proof-layout,
+  transcluded: proof-transcluded,
+  skeletons: (
+    default: ```
+      #import "@base/proof": proof
+      #show: proof
+      #helia.meta(title: [Proof], date: "$DATE")
+
+      $CURSOR
+      ```,
+    of: ```
+      #import "@base/proof": proof
+      #show: proof
+      #helia.meta(title: [Proof of $TITLE], date: "$DATE", of: "$CURSOR")
+      ```,
+  ),
+)

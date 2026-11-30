@@ -1,0 +1,24 @@
+// Applies `specimen` with every field set.
+//
+// Expected facts: kind("kin-0006", "specimen"),
+// specimen("kin-0006", "S-1", "b", 2026-09-01), weighs("kin-0006", 12.5),
+// meta("kin-0006", "verified", true), meta("kin-0006", "related-to", "kin-0003"),
+// asset-ref("kin-0006", <hash of cover.svg>).
+#import "kin-0005": specimen
+#show: specimen
+#helia.meta(
+  title: [Specimen one],
+  label: "S-1",
+  summary: [A *small* specimen.],
+  found: "2026-09-01",
+  logged: "2026-09-01T10:30:00",
+  weight: 12.5,
+  verified: true,
+  grade: "b",
+  related-to: "kin-0003",
+  picture: helia.asset("cover.svg"),
+  aliases: ("first", "one"),
+  sightings: ("2026-08-30", "2026-08-31"),
+)
+
+Described at length elsewhere.

@@ -1,0 +1,40 @@
+// @base/latex: LaTeX (and TikZ) to SVG through `latex` and `dvisvgm`.
+//
+// Not the intended path for ordinary content: prefer typst math and the
+// in-process typst extern. Use it for TikZ, tikz-cd and legacy diagrams.
+//
+//   #import "@base/latex": latex
+//   #import "latex-preamble": preamble        // an @base/extern-preamble entry
+//   #let tikz(body) = latex(src: body.text, preamble: preamble.text)
+//   #tikz(```\begin{tikzcd} A \arrow[r] & B \end{tikzcd}```)
+//
+// The command `latex-to-svg` ships in the base library's bin/ directory.
+// Results are cached by content hash in the store and shared through git, so
+// a machine without LaTeX still builds pages whose diagrams were rendered
+// once.
+#helia.meta(title: [The LaTeX extern], tags: ("base", "extern"))
+
+#let latex = helia.extern(
+  name: "latex",
+  args: (src: "string", preamble: "string"),
+  returns: "svg",
+  run: (
+    command: ("latex-to-svg",),          // a script on PATH or under the project's bin/
+    stdin: (src, preamble) => preamble + "\n\\begin{document}\n" + src + "\n\\end{document}",
+    stdout: "svg",
+    timeout: 60,
+    network: false,
+  ),
+  version: "latex-2026.09",
+)
+
+/// The preamble used when a caller has none: standalone class with TikZ.
+#let default-preamble = ```latex
+\documentclass[preview,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{cd}
+```
+
+/// `latex` with the default preamble.
+#let tex(src) = latex(src: if type(src) == str { src } else { src.text }, preamble: default-preamble.text)

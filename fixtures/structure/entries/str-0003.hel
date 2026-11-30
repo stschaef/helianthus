@@ -1,0 +1,5 @@
+#helia.meta(title: [Macros])
+
+#let thm(body) = [*Theorem.* #body]
+#let pf(body) = [_Proof._ #body]
+#let unused = 1

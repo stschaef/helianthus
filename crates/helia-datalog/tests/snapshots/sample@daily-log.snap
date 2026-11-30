@@ -1,0 +1,10 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% A kind filter; `daily` extends `journal`.\n?X -: is-kind ?X \"daily\"\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+-----------------
+@daily-2026-09-20
+@daily-2026-09-21
+(2 rows)

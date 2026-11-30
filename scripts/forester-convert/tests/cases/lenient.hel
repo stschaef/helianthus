@@ -1,0 +1,5 @@
+#helia.meta(title: [Top-level text])
+
+Forester rejects top-level text, the converter keeps it.
+
+A second paragraph with $x^2$.

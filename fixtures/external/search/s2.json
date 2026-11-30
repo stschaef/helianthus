@@ -1,0 +1,10 @@
+{"total":2,"offset":0,"data":[
+ {"paperId":"abc","title":"Linear Logic for Resource Semantics","year":2023,"venue":"arXiv.org",
+  "authors":[{"name":"Ada Lovelace"},{"name":"Alan Turing"}],
+  "externalIds":{"ArXiv":"2301.00001","DOI":"10.1145/3729281"},"citationCount":15,
+  "openAccessPdf":{"url":"https://arxiv.org/pdf/2301.00001"},"url":"https://www.semanticscholar.org/paper/abc",
+  "abstract":"We study linear logic as a logic of resources."},
+ {"paperId":"def","title":"Session types as linear logic propositions.","year":2010,"venue":"CONCUR",
+  "authors":[{"name":"L. Caires"},{"name":"F. Pfenning"}],
+  "externalIds":{},"citationCount":310,"openAccessPdf":null,"url":"https://www.semanticscholar.org/paper/def","abstract":null}
+]}

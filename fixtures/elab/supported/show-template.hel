@@ -1,0 +1,3 @@
+#let template(body) = [Before. #body After.]
+#show: template
+Middle.

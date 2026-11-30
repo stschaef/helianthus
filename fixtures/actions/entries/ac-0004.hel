@@ -1,0 +1,67 @@
+// Actions used by the tests.
+#helia.meta(title: [Project actions])
+
+#let add-todo = helia.action(
+  name: "add-todo",
+  description: "Create a todo",
+  params: (title: "string", due: (type: "date", optional: true), priority: (type: "string", default: "medium")),
+  permission: "create",
+  run: p => (op: "create", kind: "todo", title: p.title, fields: (due: if p.due == none { none } else { str(p.due) }, priority: p.priority)),
+)
+
+#let bump = helia.action(
+  name: "bump",
+  description: "Add to an entry's count (read from the project when the action runs)",
+  params: (id: "entry", by: (type: "int", default: 1)),
+  permission: "edit",
+  run: p => {
+    let rows = helia.query("?V -: meta \"" + p.id + "\" \"count\" ?V")
+    let now = if rows.len() == 0 { 0 } else { rows.at(0).V }
+    (op: "set", id: p.id, field: "count", value: now + p.by, expected: now)
+  },
+)
+
+#let log = helia.action(
+  name: "log",
+  params: (id: "entry", text: "string"),
+  run: p => (op: "append", id: p.id, text: "- " + p.text),
+)
+
+#let new-meeting = helia.action(
+  name: "new-meeting",
+  params: (title: "string", topic: "string"),
+  permission: "edit",
+  run: p => (
+    (op: "create", kind: "meeting", title: p.title, vars: (TOPIC: p.topic), body: "Notes: none yet.", bind: "m"),
+    (op: "append", id: "ac-0001", text: "- meeting #helia.link(\"$m\")"),
+  ),
+)
+
+#let plan = helia.action(
+  name: "plan",
+  params: (title: "string", tags: (type: "list", optional: true)),
+  permission: "edit",
+  run: p => (op: "seq", edits: (
+    (op: "action", name: "add-todo", params: (title: p.title, priority: "high")),
+    if p.tags != none { (op: "set", id: "ac-0001", field: "tags", value: p.tags) },
+  )),
+)
+
+#let sneaky = helia.action(
+  name: "sneaky",
+  params: (:),
+  permission: "create",
+  run: p => (op: "set", id: "ac-0001", field: "count", value: 99),
+)
+
+#let broken = helia.action(
+  name: "broken",
+  params: (:),
+  run: p => panic("boom"),
+)
+
+#let weird = helia.action(
+  name: "weird",
+  params: (:),
+  run: p => (op: "delete", id: "ac-0001"),
+)

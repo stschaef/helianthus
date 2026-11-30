@@ -1,0 +1,45 @@
+// @base/nlab: the nLab (https://ncatlab.org) as an external source.
+//
+//   #import "@base/nlab": nlab
+//   #nlab.link("adjoint functor")
+//   #nlab.transclude("adjoint functor", section: "Idea")
+//   #nlab.wrap("monad")[Compare with the Kleisli construction.]
+//
+// Pages are named as on the nLab (spaces, not `+`). Math is kept as the
+// nLab's MathML (`math: "tex"` would translate its TeX annotations to typst
+// math instead). Snapshots are fetched by `helia external refresh nlab`.
+// Declare your own variant with `external-source` from `@base/external`.
+#import "@base/external": external-source
+#helia.meta(title: [The nLab source], tags: ("base", "external"))
+
+#let nlab = external-source(
+  name: "nlab",
+  url: page => "https://ncatlab.org/nlab/show/" + page.replace(" ", "+"),
+  select: "#revision",
+  drop: (
+    ".rightHandSide",
+    ".maruku_toc",
+    "h1#contents",
+    ".webName",
+    ".navigation",
+    ".revisedby",
+    ".noprint",
+    "#footer",
+  ),
+  title: "#pageName",
+  math: "mathml",
+  theme: (
+    badge: "nLab",
+    accent: "#226622",
+    css: ```css
+      .num_defn, .num_prop, .num_remark, .num_example, .num_theorem {
+        border-left: 2px solid var(--helia-ext-accent);
+        padding-left: 0.75em;
+        margin: 0.75em 0;
+      }
+      .proof { font-size: 0.95em; }
+      ```,
+  ),
+  license: "CC BY-SA 4.0",
+  refresh: (days: 30),
+)

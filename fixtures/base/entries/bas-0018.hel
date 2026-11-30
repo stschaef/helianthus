@@ -1,0 +1,5 @@
+#import "@base/index": index
+#show: index
+#helia.meta(title: [Mathematics], of-tag: "math", sort: "date")
+
+Everything tagged `math`, newest first.

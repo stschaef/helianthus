@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.facts",
+  "description": "Facts the entry emits (first pass).",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id"],
+    "properties": { "id": { "$ref": "defs.json#/$defs/EntryId" } }
+  },
+  "result": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["relation", "args"],
+      "additionalProperties": false,
+      "properties": {
+        "relation": { "type": "string" },
+        "args": { "type": "array", "items": { "$ref": "defs.json#/$defs/TermJson" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+#let id(x) = x
+#let const(x, y) = x
+#let apply(f, x) = f(x)
+#let compose(f, g) = x => f(g(x))
+#let twice(f) = x => f(f(x))
+#let add(x, y: 1) = x + y
+#let inc(x) = x + 1
+#let fact(n) = if n == 0 { 1 } else { n * fact(n - 1) }
+#let variadic(..args) = args
+#let a = id(1)
+#let b = id("s")
+#let c = apply(x => x + 1, 2)
+#let d = add(1, y: 2)
+#let e = compose(id, id)
+#let adder = add.with(y: 5)

@@ -1,0 +1,14 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Categorical Logic and Type Theory],
+  author: ("bartjacobs",),
+  date: "1999-01-14",
+  year: 1999,
+  entry-type: "book",
+  doi: "10.1016/S0049-237X(98)X8028-6",
+  pdf: helia.asset("pdfs/jacobs-1999.pdf"),
+  bibtex: "@book{jacobs-1999,\n   author = {Jacobs, Bart},\n   title = {Categorical Logic and Type Theory},\n}",
+)
+
+A book.

@@ -1,0 +1,7 @@
+{
+  "name": "tetris",
+  "size": 10,
+  "enabled": true,
+  "tags": ["game", null],
+  "nested": { "ratio": 1.5e3 }
+}

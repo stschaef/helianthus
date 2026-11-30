@@ -1,0 +1,3 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(title: [Definable operations in general algebras], author: ("hansbekic",), year: 1984)

@@ -1,0 +1,382 @@
+// @base/scene: programmable animation scenes (a manim in the project).
+//
+//   #import "@base/scene": *
+//   #let demo = scene(width: 8, height: 4, params: (r: slider(0.5, 2, 1, step: 0.5)), p => {
+//     let c = circle(r: q => q.r, fill: "blue", fill-opacity: 0.3)
+//     let t = math($r = 1$, at: (0, -1.6))
+//     (create(c), write(t), move-to(c, (2, 0)))
+//   })
+//   #demo()
+//
+// A scene is a function of its inputs' default values returning a list of
+// *steps*; each step is an animation (bare objects before it appear at its
+// start; leading bare objects are the setup). Everything is an ordinary helia
+// value built with the functions below, so reusable animation combinators
+// are just `#let` functions. Attributes written as closures `p => ...` are
+// *reactive*: they are compiled at build time to a small safe expression
+// language and re-evaluated by the client on every input change.
+//
+// The scene is compiled and rendered at build time by the in-process
+// `helia-scene` extern (crates/helia-scene): the page carries a complete static
+// SVG frame (and the PDF an image), and the `helia-scene` widget
+// (base/assets/scene/scene.ts) plays it. Full reference:
+// docs/manual/slides-and-scenes.md and base/scene/README.md.
+#import "@base/widget": widget
+#show: widget
+#helia.meta(
+  title: [Scenes: programmable animations],
+  tags: ("base", "scene"),
+  widget: "helia-scene",
+  source: helia.asset("@base/scene/scene.ts"),
+)
+
+// ------------------------------------------------------------------ helpers
+
+#let _mk(kind, args, positional: ()) = {
+  let d = (scene-obj: kind)
+  let pos = args.pos()
+  if pos.len() > positional.len() {
+    panic(kind + ": too many positional arguments (takes " + str(positional.len()) + ")")
+  }
+  for (i, v) in pos.enumerate() { d.insert(positional.at(i), v) }
+  for (k, v) in args.named() { d.insert(k, v) }
+  d
+}
+
+#let _anim(kind, target, args) = {
+  let d = (scene-anim: kind, target: target)
+  for (k, v) in args.named() { d.insert(k, v) }
+  d
+}
+
+/// Is `it` a scene object?
+#let is-object(it) = type(it) == dictionary and "scene-obj" in it
+
+// ------------------------------------------------------------------ objects
+//
+// Common attributes: `id`, `at: (x, y)` (center; translation for line,
+// arrow, polygon, path), `rotate` (degrees), `scale`, `opacity`, `fill`,
+// `stroke`, `stroke-width`, `fill-opacity`, `dash`, `z`. Colors: theme names
+// fg, bg, accent, muted, faint, red, orange, yellow, green, teal, blue,
+// purple, pink, gray, white, black, or "#rrggbb", or none. Any numeric or
+// point attribute may be a closure `p => ...` over the scene's inputs.
+
+/// `circle(r)`.
+#let circle(..args) = _mk("circle", args, positional: ("r",))
+/// `rect(w, h, radius: 0)`.
+#let rect(..args) = _mk("rect", args, positional: ("w", "h"))
+/// `square(side)`.
+#let square(side, ..args) = {
+  let d = _mk("rect", args)
+  d.insert("w", side)
+  d.insert("h", side)
+  d
+}
+/// `line(from, to)`.
+#let line(..args) = _mk("line", args, positional: ("from", "to"))
+/// `arrow(from, to, head: 0.18, bend: 0)`: `bend` curves the shaft that far
+/// off the chord, to the left of the direction of travel; the head follows
+/// the end tangent and `create` draws shaft and head in one stroke.
+#let arrow(..args) = _mk("arrow", args, positional: ("from", "to"))
+/// `polygon(p1, p2, ..)`, or `polygon(points: p => (..))`.
+#let polygon(..args) = {
+  let d = (scene-obj: "polygon", points: args.pos())
+  for (k, v) in args.named() { d.insert(k, v) }
+  d
+}
+/// `path(d)`: SVG path data in scene units, y up.
+#let path(..args) = _mk("path", args, positional: ("d",))
+/// `dot(at, r: 0.08)`.
+#let dot(..args) = _mk("dot", args, positional: ("at",))
+/// `text(body, size: 0.5)`: plain text, typeset by typst.
+#let text(..args) = _mk("text", args, positional: ("body",))
+/// `math(body, size: 0.5)`: typst math (`math($a^2 + b^2$)`), or a closure
+/// returning math source (`math(p => str(p.a) + "^2")`); the partner of
+/// `text`. The compiled kind is still called "tex" (the JSON `k`, and the
+/// script API keeps `api.tex` as an alias of `api.math`).
+#let math(..args) = _mk("tex", args, positional: ("body",))
+/// `group(..children)`: transforms and animations apply to all children.
+#let group(..args) = {
+  let d = (scene-obj: "group", children: args.pos())
+  for (k, v) in args.named() { d.insert(k, v) }
+  d
+}
+/// `code(src, lang: auto, size: 0.3)`: highlighted code; address lines and
+/// tokens with `line-of(c, n)` and `token-of(c, n, i)` (1-based).
+#let code(src, lang: auto, ..args) = {
+  let (s, l) = if type(src) == content and src.func() == raw {
+    (src.text, if lang == auto { src.at("lang", default: none) } else { lang })
+  } else {
+    (src, if lang == auto { none } else { lang })
+  }
+  let d = _mk("code", args)
+  d.insert("src", s)
+  d.insert("lang", l)
+  d
+}
+/// `axes(x: (-4, 4), y: (-3, 3), width: 6, height: 4, ticks: 1)`.
+#let axes(..args) = _mk("axes", args)
+/// `plot(f, axes: ax, domain: auto, samples: 160)`: `f` is `x => ..` (sampled
+/// at build time) or `(x, p) => ..` (re-sampled by the client on input change).
+#let plot(f, ..args) = {
+  let d = _mk("plot", args)
+  d.insert("f", f)
+  d
+}
+/// Map data coordinates of axes `ax` to scene coordinates.
+#let coords(ax, pt) = {
+  let (x0, x1) = ax.at("x", default: (-4, 4))
+  let (y0, y1) = ax.at("y", default: (-3, 3))
+  let w = ax.at("width", default: 6)
+  let h = ax.at("height", default: 4)
+  let (cx, cy) = ax.at("at", default: (0, 0))
+  (cx + (pt.at(0) - x0) / (x1 - x0) * w - w / 2, cy + (pt.at(1) - y0) / (y1 - y0) * h - h / 2)
+}
+/// A tree node: `node(label, ..children, name: none, rule: none)`. The label
+/// is a string, content (math becomes a `math` object) or a scene object; `rule` is the
+/// inference-rule name shown right of the bar (style "rule").
+#let node(label, name: none, rule: none, ..children) = (
+  scene-node: true,
+  label: label,
+  children: children.pos(),
+  name: name,
+  rule: rule,
+)
+/// `tree(root, style: "edges" | "rule", direction: "down" | "up", level-gap:,
+/// sibling-gap:)`. Style "rule" draws a derivation (proof) tree: premises
+/// above a bar, conclusion below. Parts: `node-of(t, name-or-path)`,
+/// `edge-of(t, ..)`, `rule-of(t, ..)`, `rule-label-of(t, ..)`; paths are
+/// `0.1` (second child of the first child of the root) or node names.
+#let tree(root, ..args) = {
+  let d = _mk("tree", args)
+  d.insert("root", root)
+  d
+}
+/// `graph(nodes: (a: [A], ..) or ("a", ..), edges: (("a", "b"), ("b", "c", [label]), ..),
+/// layout: "layered" | "circle" | "grid" | "manual", positions: (a: (x, y)), directed: true)`.
+#let graph(..args) = _mk("graph", args)
+
+// ------------------------------------------------------------------ parts
+
+/// A sub-object of a composite object (tree node, graph edge, code line).
+#let part(of, what, key) = (scene-part: what, of: of, key: key)
+#let node-of(t, key) = if key == "" or key == "r" { part(t, "node", "r") } else { part(t, "node", key) }
+#let edge-of(t, ..key) = {
+  let k = key.pos()
+  if k.len() == 2 { part(t, "edge", k.at(0) + "-" + k.at(1)) } else { part(t, "edge", k.at(0)) }
+}
+#let rule-of(t, key) = part(t, "rule", key)
+#let rule-label-of(t, key) = part(t, "rulelabel", key)
+#let line-of(c, n) = part(c, "line", n)
+#let token-of(c, n, i) = part(c, "token", (n, i))
+
+// ------------------------------------------------------------------ animations
+//
+// Every animation takes `duration:` (seconds) and `ease:` (linear, smooth,
+// in, out, in-out, in/out/in-out-{quad,cubic,sine,expo}, out-back,
+// out-elastic, there-and-back, step). A target may be an object, a part,
+// an id string, or an array of those.
+
+#let add(target, ..args) = _anim("add", target, args)
+#let remove(target, ..args) = _anim("remove", target, args)
+/// Draw the outline, then fill (shapes); write glyph by glyph (text).
+#let create(target, ..args) = _anim("create", target, args)
+#let uncreate(target, ..args) = _anim("uncreate", target, args)
+#let write(target, ..args) = _anim("write", target, args)
+/// Scale up from nothing.
+#let grow(target, ..args) = _anim("grow", target, args)
+/// `fade-in(target, shift: (dx, dy))`.
+#let fade-in(target, ..args) = _anim("fade-in", target, args)
+#let fade-out(target, ..args) = _anim("fade-out", target, args)
+#let move-to(target, to, ..args) = {
+  let d = _anim("move-to", target, args)
+  d.insert("to", to)
+  d
+}
+#let shift(target, by, ..args) = {
+  let d = _anim("shift", target, args)
+  d.insert("by", by)
+  d
+}
+/// Rotate by `by` degrees (counterclockwise) about the object's center.
+#let rotate(target, by, ..args) = {
+  let d = _anim("rotate", target, args)
+  d.insert("by", by)
+  d
+}
+#let scale(target, by, ..args) = {
+  let d = _anim("scale", target, args)
+  d.insert("by", by)
+  d
+}
+/// `color(target, fill: .., stroke: ..)`.
+#let color(target, fill: auto, stroke: auto, ..args) = {
+  let d = _anim("color", target, args)
+  d.insert("fill", fill)
+  d.insert("stroke", stroke)
+  d
+}
+/// Tween attributes: `animate(c, r: 2, at: (1, 0), fill: "red")`.
+#let animate(target, duration: 1.0, ease: "smooth", ..attrs) = (
+  scene-anim: "animate",
+  target: target,
+  duration: duration,
+  ease: ease,
+  attrs: attrs.named(),
+)
+/// Change attributes instantly: `update(t, body: $x$)`.
+#let update(target, ..attrs) = (scene-anim: "set", target: target, duration: 0, attrs: attrs.named())
+/// Morph `a` into `b` (`b` replaces `a`). Math and text morph glyph by glyph,
+/// matching identical glyphs (TransformMatchingTex); shapes morph outlines.
+#let transform(a, b, ..args) = {
+  let d = _anim("transform", a, args)
+  d.insert("to", b)
+  d
+}
+/// `highlight(target, color: "yellow", on: true)`: a translucent box behind.
+#let highlight(target, ..args) = _anim("highlight", target, args)
+/// Pulse: scale up and flash a color, then back.
+#let indicate(target, ..args) = _anim("indicate", target, args)
+#let wait(duration) = (scene-anim: "wait", duration: duration)
+/// In sequence.
+#let seq(..items) = (scene-anim: "seq", items: items.pos())
+/// Together.
+#let par(..items) = (scene-anim: "par", items: items.pos())
+/// Together, each starting `lag` seconds after the previous.
+#let stagger(lag: 0.2, ..items) = (scene-anim: "stagger", items: items.pos(), lag: lag)
+
+// ------------------------------------------------------------------ inputs
+
+/// `slider(min, max, value, step: none)`. Give a `step` to let reactive math
+/// be pre-rendered for every value.
+#let slider(min, max, value, step: none, label: none) = (
+  scene-param: "slider", min: min, max: max, value: value, step: step, label: label,
+)
+#let number(value, min: none, max: none, step: none, label: none) = (
+  scene-param: "number", min: min, max: max, value: value, step: step, label: label,
+)
+#let toggle(value, label: none) = (scene-param: "toggle", value: value, label: label)
+#let select(options, value: auto, label: none) = (
+  scene-param: "select", options: options, value: if value == auto { options.first() } else { value }, label: label,
+)
+#let textbox(value, label: none) = (scene-param: "text", value: value, label: label)
+/// A draggable point: its value is `(x, y)`. `snap` (grid step) and
+/// `bounds: ((x0, y0), (x1, y1))` make its values finite.
+#let handle(x, y, snap: none, bounds: none, label: none) = (
+  scene-param: "handle", value: (x, y), snap: snap, bounds: bounds, label: label,
+)
+
+// ------------------------------------------------------------------ scenes
+
+#let _render = helia.extern(
+  name: "helia-scene",
+  args: (spec: auto, frame: auto, target: "string", data: "bool"),
+  returns: "svg",
+  run: "helia-scene",
+  trusted: true,
+  version: "helia-scene-2",
+)
+
+/// Number of steps of a list of items (bare objects join the next step;
+/// leading ones are the setup).
+#let count-steps(items) = {
+  let n = 0
+  let started = false
+  let pending = false
+  for it in items {
+    if is-object(it) {
+      if started { pending = true }
+    } else {
+      started = true
+      pending = false
+      n += 1
+    }
+  }
+  if pending { n += 1 }
+  n
+}
+
+#let _mount(spec, nsteps, script, opts) = {
+  if helia.target == "pdf" {
+    let frames = if opts.pdf == "keyframes" { range(1, nsteps + 1) } else { ("end",) }
+    for f in frames {
+      helia.group("scene-frame", [#_render(spec, f, "pdf", false)])
+    }
+    if opts.caption != none { helia.group("scene-caption", opts.caption) }
+  } else {
+    let rest = if opts.rest == auto { if opts.fragments { "start" } else { "end" } } else { opts.rest }
+    let props = (
+      steps: nsteps,
+      rest: rest,
+      controls: if opts.controls == auto { nsteps > 0 or spec.params.len() > 0 } else { opts.controls },
+      autoplay: opts.autoplay,
+      loop: opts.loop,
+      speed: opts.speed,
+      fragments: opts.fragments,
+    )
+    if script != none {
+      props.insert("script", if type(script) == str { (widget: script) } else { (url: script.at("url"), name: script.at("name")) })
+    }
+    helia.group("scene", {
+      helia.widget("helia-scene", props, helia.group("scene-frame", [#_render(spec, rest, "html", true)]))
+      if opts.fragments {
+        for k in range(1, nsteps + 1) {
+          helia.group("fragment", [], class: "fragment helia-scene-step", step: str(k))
+        }
+      }
+      // A widget-bundled script must be on the page for the manifest; its
+      // default export is a no-op, the scene runtime calls its `scene`.
+      if type(script) == str { helia.widget(str(script), (helia-scene-script: true)) }
+      if opts.caption != none { helia.group("scene-caption", opts.caption) }
+    }, steps: str(nsteps))
+  }
+}
+
+/// Declare a scene. `body` is a function of the inputs' default values
+/// (a dictionary) returning the steps, or the steps directly. Returns a
+/// function mounting the scene:
+///
+///   `demo(controls: auto, autoplay: false, loop: false, speed: 1,
+///         fragments: false, rest: auto, pdf: "final", caption: none)`
+///
+/// `fragments: true` binds the steps to slide fragments (advancing the
+/// slide plays the next step); `rest` is the frame shown before the
+/// script loads ("start", "end" or a step number); `pdf: "keyframes"`
+/// prints one image per step. `script` is a JS module asset
+/// (`helia.asset("x.js")`) or the name of a widget (TypeScript, bundled)
+/// whose `scene(api)` export drives the scene imperatively.
+#let scene(width: 8.0, height: 4.5, unit: 40.0, params: (:), background: none, title: none, script: none, body) = {
+  let defaults = (:)
+  for (k, p) in params { defaults.insert(k, p.value) }
+  // (A dynamic lookup keeps the type checker from requiring a function.)
+  let key = "body"
+  let b = (body: body).at(key)
+  let items = if type(b) == function { b(defaults) } else { b }
+  let items = if type(items) == array { items } else { (items,) }
+  let spec = (
+    scene: 1,
+    width: width,
+    height: height,
+    unit: unit,
+    params: params,
+    background: background,
+    title: title,
+    items: items,
+  )
+  let nsteps = count-steps(items)
+  (controls: auto, autoplay: false, loop: false, speed: 1.0, fragments: false, rest: auto, pdf: "final", caption: none) => _mount(
+    spec,
+    nsteps,
+    script,
+    (
+      controls: controls,
+      autoplay: autoplay,
+      loop: loop,
+      speed: speed,
+      fragments: fragments,
+      rest: rest,
+      pdf: pdf,
+      caption: caption,
+    ),
+  )
+}

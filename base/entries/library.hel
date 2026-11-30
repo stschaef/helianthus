@@ -1,0 +1,47 @@
+// @base/library: a Zotero-like reference manager over reference entries.
+//
+//   #import "@base/library": library
+//   #library()                                   // every reference
+//   #library(select: "kind ?X \"reference\", tag ?X \"logic\"", title: "Logic")
+//
+// The widget (source `base/assets/library.js`) gets the references as
+// build-time props (`@base/widget`'s `records`; large lists go to a sidecar
+// JSON file) and shows a sortable, filterable table: authors, year,
+// container, tags, reading status, rating, notes, the PDF (a `pdf` asset),
+// "Cite" (copies `@key`) and "BibTeX" (`helia.cite-data`, as on reference
+// pages). Changes to `reading`, `rating`,
+// `tags` and `notes` are proposed through the widget API: applied at once
+// under `helia serve --allow-edit`, otherwise queued in the browser's edit
+// outbox for `helia apply helia-edits.json`.
+#import "@base/widget": records
+// `widget` + `source` emit widget-source(NAME, hash) whatever the kind; the
+// widget kind is not applied, so the base-library typst test can evaluate
+// this entry (its stub kinds are dictionaries).
+#helia.meta(
+  title: [Reference library],
+  tags: ("base",),
+  widget: "base-library",
+  source: helia.asset("@base/library.js"),
+)
+
+/// The static fallback (no JavaScript, PDF): a list of links.
+#let _fallback(rows) = if rows.len() == 0 { [No references.] } else {
+  list(..rows.map(r => helia.link(r.id)))
+}
+
+/// Mount the library over the references a Datalog body selects. A
+/// reference's `pdf` asset (projected by the `reference-pdf` relation) is
+/// passed as `pdf: "assets/<hash>.pdf"` (site-relative).
+#let library(select: "kind ?X \"reference\"", title: none) = {
+  let pdfs = (:)
+  for r in helia.query("?X, ?H -: " + select + ", reference-pdf ?X ?H") {
+    if r.H != "" and not helia.withheld(r.H) { pdfs.insert(r.X, "assets/" + r.H + ".pdf") }
+  }
+  let rows = records(select).map(r => if r.id in pdfs { r + (pdf: pdfs.at(r.id)) } else { r })
+  // "BibTeX" copies the same item the reference page shows.
+  rows = rows.map(r => {
+    let c = helia.cite-data(r.id, r)
+    if c == none { r } else { r + (bibtex: c.bibtex) }
+  })
+  helia.widget("base-library", (rows: rows, title: title), _fallback(rows))
+}

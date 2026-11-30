@@ -1,0 +1,17 @@
+#import "@base/latex": latex
+#import "fixture-macros": *
+#helia.meta(title: [Figures])
+
+#figure(
+  [
+    #latex(
+      src: ```latex
+      \begin{tikzcd} A \arrow[r] & B \end{tikzcd}
+      ```.text,
+      preamble: ```latex
+      \documentclass[crop,dvisvgm]{standalone}
+      \usepackage{tikz-cd}
+      ```.text,
+    )
+  ],
+)

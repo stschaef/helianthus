@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# graphviz-to-svg: Graphviz source on stdin -> SVG on stdout.
+#
+# Used by the @base/graphviz extern. Input format: the first line names the
+# layout engine (dot, neato, fdp, sfdp, circo, twopi); the rest is the graph.
+#
+# Environment:
+#   FX_FAKE_TOOLS=1   do not run Graphviz; print a deterministic SVG derived
+#                     from the input's SHA-256 (fails when the graph has no
+#                     `graph`/`digraph` keyword).
+#   FX_DOT            dot command (default: dot)
+set -euo pipefail
+
+IFS= read -r engine || true
+engine=${engine:-dot}
+src=$(cat)
+
+case "$engine" in
+  dot|neato|fdp|sfdp|circo|twopi|osage|patchwork) ;;
+  *) echo "graphviz-to-svg: unknown layout engine '$engine'" >&2; exit 2 ;;
+esac
+
+if [[ "${FX_FAKE_TOOLS:-}" == 1 || ",${FX_FAKE_TOOLS:-}," == *",graphviz,"* ]]; then
+  if ! grep -Eq '(^|[^a-z])(di)?graph([^a-z]|$)' <<< "$src"; then
+    echo "graphviz-to-svg (fake): syntax error: expected graph or digraph" >&2
+    exit 1
+  fi
+  h=$(printf '%s\n%s' "$engine" "$src" | sha256sum | cut -c1-16)
+  printf '<svg xmlns="http://www.w3.org/2000/svg" width="20pt" height="20pt" viewBox="0 0 20 20" data-fake="graphviz" data-engine="%s" data-hash="%s"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor"/></svg>\n' "$engine" "$h"
+  exit 0
+fi
+
+dot_cmd=${FX_DOT:-dot}
+if ! command -v "$dot_cmd" >/dev/null 2>&1; then
+  echo "graphviz-to-svg: '$dot_cmd' not found on PATH (install graphviz)" >&2
+  exit 127
+fi
+printf '%s\n' "$src" | "$dot_cmd" -K"$engine" -Tsvg

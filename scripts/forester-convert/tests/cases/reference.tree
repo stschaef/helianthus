@@ -1,0 +1,14 @@
+\title{Categorical Logic and Type Theory}
+\date{1999-01-14}
+\taxon{Reference}
+\author{bartjacobs}
+\meta{doi}{10.1016/S0049-237X(98)X8028-6}
+\meta{pdf}{\route-asset{assets/pdfs/jacobs-1999.pdf}}
+\meta{bibtex}\verb<<<|
+@book{jacobs-1999,
+   author = {Jacobs, Bart},
+   title = {Categorical Logic and Type Theory},
+}
+<<<
+
+\p{A book.}

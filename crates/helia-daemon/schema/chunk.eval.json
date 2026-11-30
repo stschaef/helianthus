@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chunk.eval",
+  "description": "Extension: the result of an evaluated literate chunk (`chunk(eval: true)`, @base/literate), found by anchor or by a 1-based line of the entry source. Evaluation runs in the entry's normal passes (results cached by program); set an unsaved buffer first with entry.source.set.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id"],
+    "properties": {
+      "id": { "type": "string" },
+      "anchor": { "type": ["string", "null"] },
+      "line": { "type": ["integer", "null"], "minimum": 1 },
+      "profile": { "type": ["string", "null"] }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["id", "anchor", "name", "found", "evaluated", "status", "results", "text", "end_line"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string" },
+      "anchor": { "type": "string" },
+      "name": { "type": "string" },
+      "found": { "type": "boolean" },
+      "evaluated": { "type": "boolean" },
+      "status": { "type": "string", "enum": ["", "ok", "error", "pending"] },
+      "results": { "type": "string" },
+      "text": { "type": "string" },
+      "end_line": { "type": "integer" }
+    }
+  }
+}

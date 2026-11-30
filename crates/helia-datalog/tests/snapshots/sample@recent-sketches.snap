@@ -1,0 +1,18 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% Newest entries of one kind, limited.\n?X -: is-kind ?X \"sketch\", date ?X ?D\norder by ?D desc\nlimit 10\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+------
+@sk-12
+@sk-11
+@sk-10
+@sk-09
+@sk-08
+@sk-07
+@sk-06
+@sk-05
+@sk-04
+@sk-03
+(10 rows)

@@ -1,0 +1,20 @@
+// Applies `conference-paper`, with an unknown field.
+//
+// Expected facts: kind("kin-0004", "conference-paper"),
+// paper("kin-0004", "POPL", "drafting"), deadline("kin-0004", 2026-07-10),
+// meta("kin-0004", "reviewer", "anonymous") (unknown field: allowed, a
+// W-UNKNOWN-FIELD warning, an error only under `helia check --strict`), author("kin-0004", "helia").
+#import "kin-0002": conference-paper
+#show: conference-paper
+#helia.meta(
+  title: [Grammars as types],
+  author: "helia",
+  venue: "POPL",
+  deadline: "2026-07-10",
+  coauthors: ("A. Author", "B. Author"),
+  reviewer: "anonymous",
+)
+
+This entry transcludes the idea it grew from:
+
+#helia.transclude("kin-0003")

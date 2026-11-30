@@ -1,0 +1,18 @@
+[package]
+name = "helia-capture"
+description = "Code captures for the Helianthus compiler: plain paths, git, jujutsu and remote repositories."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+helia-core.workspace = true
+helia-store.workspace = true
+camino.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex-lite.workspace = true
+
+[dev-dependencies]
+helia-testing.workspace = true
+tempfile.workspace = true

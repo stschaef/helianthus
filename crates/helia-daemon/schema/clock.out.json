@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clock.out",
+  "description": "Stop the running clock: append (start, end) to the entry's clock: list in its helia.meta call by syntax tree, clear <root>/.helia/clock.json, rebuild. Errors when no clock runs, the entry is gone, or at is before the start.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array", "null"],
+    "properties": {
+      "at": { "type": ["string", "null"], "description": "End time instead of now: HH:MM today, or YYYY-MM-DDTHH:MM with an optional ±HH:MM offset." }
+    }
+  },
+  "result": { "$ref": "#/$defs/Interval" },
+  "$defs": {
+    "Interval": {
+      "type": "object",
+      "required": ["id", "start", "end", "minutes", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "start": { "type": "string" },
+        "end": { "type": "string" },
+        "minutes": { "type": "integer", "minimum": 0 },
+        "path": { "type": "string", "description": "The entry file written (absolute)." }
+      }
+    }
+  }
+}

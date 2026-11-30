@@ -1,0 +1,345 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Labelled {
+            label: Label("intro"),
+            body: Heading {
+                level: 1,
+                body: [
+                    Text(
+                        "Headings and paragraphs",
+                    ),
+                ],
+                numbering: Some(
+                    "1.",
+                ),
+                outlined: true,
+            },
+        },
+        Paragraph(
+            [
+                Text(
+                    "A paragraph with ",
+                ),
+                Emph(
+                    [
+                        Text(
+                            "emphasis",
+                        ),
+                    ],
+                ),
+                Text(
+                    ", ",
+                ),
+                Strong(
+                    [
+                        Text(
+                            "strong",
+                        ),
+                    ],
+                ),
+                Text(
+                    ", ",
+                ),
+                RawSpan {
+                    lang: None,
+                    text: "raw span",
+                },
+                Text(
+                    ", a ",
+                ),
+                Link {
+                    url: "https://typst.app",
+                    body: [
+                        Text(
+                            "link",
+                        ),
+                    ],
+                },
+                Text(
+                    ", an entry link ",
+                ),
+                EntryLink {
+                    id: EntryId("min-0002"),
+                    label: None,
+                    body: None,
+                },
+                Text(
+                    ", a labelled reference ",
+                ),
+                LabelRef {
+                    label: Label("intro"),
+                    supplement: None,
+                },
+                Text(
+                    ", a line break ",
+                ),
+                Break,
+                Text(
+                    " and inline math ",
+                ),
+                Math {
+                    src: "a^2 + b^2 = c^2",
+                },
+                Text(
+                    " and a footnote.",
+                ),
+                Footnote(
+                    Inline(
+                        [
+                            Text(
+                                "The footnote body.",
+                            ),
+                        ],
+                    ),
+                ),
+            ],
+        ),
+        Math {
+            src: "sum_(i=1)^n i = (n(n+1))/2",
+        },
+        Heading {
+            level: 2,
+            body: [
+                Text(
+                    "Lists",
+                ),
+            ],
+            numbering: Some(
+                "1.",
+            ),
+            outlined: true,
+        },
+        List {
+            marker: None,
+            tight: true,
+            items: [
+                Inline(
+                    [
+                        Text(
+                            "first bullet",
+                        ),
+                    ],
+                ),
+                Block(
+                    [
+                        Paragraph(
+                            [
+                                Text(
+                                    "second bullet",
+                                ),
+                            ],
+                        ),
+                        List {
+                            marker: None,
+                            tight: true,
+                            items: [
+                                Inline(
+                                    [
+                                        Text(
+                                            "nested bullet",
+                                        ),
+                                    ],
+                                ),
+                            ],
+                        },
+                    ],
+                ),
+            ],
+        },
+        Enum {
+            numbering: None,
+            start: 1,
+            tight: true,
+            items: [
+                EnumItem {
+                    number: None,
+                    body: Inline(
+                        [
+                            Text(
+                                "first enumerated",
+                            ),
+                        ],
+                    ),
+                },
+                EnumItem {
+                    number: None,
+                    body: Inline(
+                        [
+                            Text(
+                                "second enumerated",
+                            ),
+                        ],
+                    ),
+                },
+            ],
+        },
+        Terms {
+            tight: true,
+            items: [
+                TermItem {
+                    term: [
+                        Text(
+                            "Term",
+                        ),
+                    ],
+                    description: Inline(
+                        [
+                            Text(
+                                "its description.",
+                            ),
+                        ],
+                    ),
+                },
+                TermItem {
+                    term: [
+                        Text(
+                            "Other",
+                        ),
+                    ],
+                    description: Inline(
+                        [
+                            Text(
+                                "another description.",
+                            ),
+                        ],
+                    ),
+                },
+            ],
+        },
+        Heading {
+            level: 2,
+            body: [
+                Text(
+                    "Code and quotes",
+                ),
+            ],
+            numbering: Some(
+                "1.",
+            ),
+            outlined: true,
+        },
+        Raw {
+            lang: Some(
+                "python",
+            ),
+            text: "def hello():\n    return \"world\"",
+        },
+        Quote {
+            attribution: Some(
+                [
+                    Text(
+                        "Someone",
+                    ),
+                ],
+            ),
+            body: Inline(
+                [
+                    Text(
+                        "A block quotation.",
+                    ),
+                ],
+            ),
+        },
+        Figure {
+            body: Block(
+                [
+                    Table {
+                        columns: 2,
+                        header: None,
+                        rows: [
+                            [
+                                Inline(
+                                    [
+                                        Strong(
+                                            [
+                                                Text(
+                                                    "A",
+                                                ),
+                                            ],
+                                        ),
+                                    ],
+                                ),
+                                Inline(
+                                    [
+                                        Strong(
+                                            [
+                                                Text(
+                                                    "B",
+                                                ),
+                                            ],
+                                        ),
+                                    ],
+                                ),
+                            ],
+                            [
+                                Inline(
+                                    [
+                                        Text(
+                                            "1",
+                                        ),
+                                    ],
+                                ),
+                                Inline(
+                                    [
+                                        Text(
+                                            "2",
+                                        ),
+                                    ],
+                                ),
+                            ],
+                        ],
+                    },
+                ],
+            ),
+            caption: Some(
+                [
+                    Text(
+                        "A small table.",
+                    ),
+                ],
+            ),
+            kind: None,
+        },
+        Image {
+            src: Asset(
+                AssetRecord {
+                    name: "diagram.svg",
+                    hash: #c96fc2d4aa15,
+                    mime: "image/svg+xml",
+                    size: 100,
+                    url: "/assets/c96fc2d4aa1517120bc3bf656393b5947f89cdba1277f278fd0fe0ec7a401721.svg",
+                },
+            ),
+            alt: Some(
+                "A diagram",
+            ),
+        },
+        Html {
+            tag: Symbol("aside"),
+            attrs: [
+                (
+                    Symbol("class"),
+                    "note",
+                ),
+            ],
+            body: Inline(
+                [
+                    Text(
+                        "Raw HTML aside.",
+                    ),
+                ],
+            ),
+        },
+        Paragraph(
+            [
+                Text(
+                    "Escapes: #, $, *.",
+                ),
+            ],
+        ),
+    ],
+)

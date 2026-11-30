@@ -1,0 +1,5 @@
+% Local rules defining a derived relation, then a query over it.
+active ?X <- todo ?X "pending" _
+active ?X <- todo ?X "in-progress" _
+
+?X -: active ?X, tag ?X "project-b"

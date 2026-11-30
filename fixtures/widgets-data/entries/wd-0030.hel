@@ -1,0 +1,5 @@
+#import "@base/daily": daily
+#show: daily
+#helia.meta(title: [2026-09-24], date: "2026-09-24")
+
+Worked on @wd-0020.

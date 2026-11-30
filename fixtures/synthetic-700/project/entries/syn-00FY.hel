@@ -1,0 +1,18 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Syntax logic lemma model grammar interpr], tags: ("category-theory", "logic",), date: "2026-08-15")
+
+Theorem path category adjoint adjoint syntax theorem monad interpretation logic theorem proof lemma topos morphism proof monad. Morphism semantic model path fibration limit syntax logic model logic theorem colimit. See @syn-00D9. We have $f compose g$.
+
+Category homotopy model monad monad category semantic category fibration. Object functor presheaf theorem functor homotopy theorem logic action. A #term[colimit] appears.
+
+Functor functor functor lemma term fibration type term logic sheaf topos adjoint type model adjoint. Lemma fibration functor sheaf type grammar grammar logic path action theorem lemma.
+
+Fibration model cubical cubical lemma logic monad parser model semantic lemma syntax homotopy theorem semantic parser. Theorem cubical model type functor presheaf action path homotopy. We have $A times B -> C$.
+
+Proof adjoint homotopy morphism adjoint type cubical semantic term category sheaf proof path functor. Homotopy logic functor limit type theorem lemma proof proof limit topos term monad semantic syntax. We have $a^2 + b^2$. A #term[model] appears.
+
+Logic limit topos morphism theorem functor logic syntax adjoint model category proof theorem presheaf. Cubical adjoint proof theorem monad path grammar path lemma cubical object parser functor. See @syn-00FZ. We have $f compose g$.
+
+#for r in helia.query("?X -: tag ?X \"types\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

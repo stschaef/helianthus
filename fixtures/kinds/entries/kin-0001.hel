@@ -1,0 +1,40 @@
+// Declares `paper`: extends note, adds fields with defaults, projects a
+// relation, overrides the layout, and has two skeletons.
+//
+// Expected facts from this entry: kind-of("paper", "note").
+#import "@base/note": page-layout
+#helia.meta(title: [The paper kind], tags: ("kinds",))
+
+#let paper-layout(entry, body) = page-layout(
+  entry,
+  body,
+  extra: helia.group("paper-status", [#entry.meta.stage at #entry.meta.venue]),
+)
+
+#let paper = helia.kind(
+  name: "paper",
+  extends: "note",
+  fields: (
+    venue: (type: "string", default: "unsubmitted"),
+    stage: (enum: ("idea", "drafting", "submitted", "accepted"), default: "idea"),
+    coauthors: (type: "list", of: "string", optional: true),
+  ),
+  relations: (
+    paper: ("venue", "stage"),          // paper(entry, venue, stage)
+  ),
+  layout: paper-layout,
+  skeletons: (
+    default: ```
+      #import "kin-0001": paper
+      #show: paper
+      #helia.meta(title: [$TITLE], author: "$AUTHOR")
+
+      $CURSOR
+      ```,
+    submitted: ```
+      #import "kin-0001": paper
+      #show: paper
+      #helia.meta(title: [$TITLE], stage: "submitted", venue: "$CURSOR")
+      ```,
+  ),
+)

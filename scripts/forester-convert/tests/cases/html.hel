@@ -1,0 +1,7 @@
+#helia.meta(title: [HTML], taxon: "person")
+
+#helia.html("img", ("src": helia.asset("headshot.jpeg").url, "width": "250"), [])
+
+#helia.html("div", ("class": "grid"), [
+  In a div with #helia.html("span", ("style": "color: red"), [a span])\.
+])

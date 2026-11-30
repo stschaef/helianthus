@@ -1,0 +1,5 @@
+#import "@base/todo": todo
+#show: todo
+#helia.meta(title: [A deliberately long todo title that goes on and on so that the calendar line has to be folded at seventy-five octets, with ünïcödé too], status: "pending", due: "2026-10-02")
+
+Body of wd-0026.

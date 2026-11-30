@@ -1,0 +1,37 @@
+# forester-convert: Forester (.tree) to Helianthus (.hel) converter.
+#
+# GPL-3.0-or-later (see LICENSE and README.md): parts of it are derived from
+# Forester. It is a separate program, not a member of the 0BSD helianthus
+# workspace in the repository root, and not linked into the `helia` binary.
+# It uses the 0BSD crates helia-core and helia-texmath by path.
+
+[package]
+name = "forester-convert"
+description = "Convert a Forester forest (.tree) into a Helianthus project (.hel)."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "forester-convert"
+path = "src/bin/forester-convert.rs"
+
+[dependencies]
+helia-core = { path = "../../crates/helia-core" }
+helia-texmath = { path = "../../crates/helia-texmath" }
+typst-syntax = "0.15.1"
+camino = { version = "1", features = ["serde1"] }
+toml = "1"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+# A workspace of its own, so the root (0BSD) workspace does not include it.
+[workspace]
+
+[profile.dev.package."*"]
+opt-level = 1

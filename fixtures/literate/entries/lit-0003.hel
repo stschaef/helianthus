@@ -1,0 +1,32 @@
+#import "@base/literate": chunk
+#helia.meta(title: [Fibonacci in JavaScript], tags: ("literate",))
+
+A JavaScript program in three chunks, tangled to `fib.js` and runnable
+here (the program is the tangled file).
+
+#chunk(file: "fib.js", run: true, stdin: "10\n")[```js
+<<fib>>
+
+const n = Number(readline() ?? "10");
+for (let i = 0; i <= n; i++) {
+  <<print>>
+}
+```]
+
+#chunk(name: "fib")[```js
+function fib(n) {
+  let [a, b] = [0n, 1n];
+  for (let i = 0; i < n; i++) [a, b] = [b, a + b];
+  return a;
+}
+```]
+
+#chunk(name: "print")[```js
+console.log(`fib(${i}) = ${fib(i)}`);
+```]
+
+An anonymous chunk runs on load:
+
+#chunk(run: "auto")[```js
+console.log("2 ** 64 =", 2n ** 64n);
+```]

@@ -1,0 +1,13 @@
+---
+source: crates/helia-extern/tests/packages.rs
+assertion_line: 156
+expression: snap
+---
+cetz-drawing: class=Some("helia-typst-svg") width=Some("8.4em") height=Some("8.4em") role=Some("img")
+paths=10 groups=5 uses=3 currentColor=true black=false
+fletcher-square: class=Some("helia-typst-svg") width=Some("8.7em") height=Some("9.0em") role=Some("img")
+paths=28 groups=30 uses=8 currentColor=true black=false
+fletcher-adjunction: class=Some("helia-typst-svg") width=Some("7.7em") height=Some("5.9em") role=Some("img")
+paths=16 groups=19 uses=5 currentColor=true black=false
+physica-math: class=Some("helia-typst-svg") width=Some("15.2em") height=Some("2.4em") role=Some("img")
+paths=23 groups=29 uses=31 currentColor=true black=false

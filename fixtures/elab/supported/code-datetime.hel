@@ -1,0 +1,5 @@
+#let d = datetime(year: 2026, month: 9, day: 24)
+#assert.eq(d.display(), "2026-09-24")
+#assert.eq(d.display("[month repr:long] [day padding:none], [year]"), "September 24, 2026")
+#assert.eq(d.weekday(), 4)
+#assert.eq(helia.date.today(), d)

@@ -1,0 +1,48 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Heading {
+            level: 1,
+            body: [
+                Text(
+                    "Level one",
+                ),
+            ],
+            numbering: None,
+            outlined: true,
+        },
+        Labelled {
+            label: Label("second"),
+            body: Heading {
+                level: 2,
+                body: [
+                    Text(
+                        "Level two",
+                    ),
+                ],
+                numbering: None,
+                outlined: true,
+            },
+        },
+        Heading {
+            level: 3,
+            body: [
+                Text(
+                    "Level ",
+                ),
+                Strong(
+                    [
+                        Text(
+                            "three",
+                        ),
+                    ],
+                ),
+            ],
+            numbering: None,
+            outlined: true,
+        },
+    ],
+)

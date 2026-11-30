@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc bfcf7b12152ad70cc43303b9a5ca5d4d12261406c9d6061db12687b00feeaf9e # shrinks to store = ["e \"b\" 0", "e @a @b", "f \"b\""], rules = ["p ?Z ?Z <- e ?Z _, e \"a\" ?Z, ?W = ?Z, e ?W _", "q ?X <- q ?X, ?X < ?X"], query = "?A, ?N = count ?B -: p ?A ?B"

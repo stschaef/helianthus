@@ -1,0 +1,8 @@
+\title{Links}
+
+\p{See [the definition](frontmatter), [[markup]], and [an external site](https://example.org/a_b).
+Email [me](mailto:someone@example.org).}
+
+\p{A reference: \ref{markup}. A citation: \cite{jacobs-1999}.}
+
+\p{An asset: [slides](\route-asset{assets/slides.pdf}).}

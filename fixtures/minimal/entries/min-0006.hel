@@ -1,0 +1,6 @@
+// Declares the `counter` widget. The pair (widget, source) in metadata emits
+// the fact `widget-source("counter", <asset hash>)`.
+#helia.meta(title: [Counter widget], visibility: "public", widget: "counter", source: helia.asset("counter.js"))
+#let counter(start: 0) = helia.widget("counter", (start: start))
+
+A button that counts: #counter(start: 1)

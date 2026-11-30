@@ -1,0 +1,9 @@
+// Applies `bug`.
+//
+// Expected facts: kind("kin-0008", "bug"), todo("kin-0008", "in-progress", 2026-09-30),
+// bug("kin-0008", "parser"), meta("kin-0008", "priority", "high") (default).
+#import "kin-0007": bug
+#show: bug
+#helia.meta(title: [Crash on empty input], status: "in-progress", due: "2026-09-30", component: "parser")
+
+The parser panics on an empty file.

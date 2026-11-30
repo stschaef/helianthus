@@ -1,0 +1,82 @@
+// @base/widget: entries that declare an interactive widget.
+//
+// Fields: `widget`, the widget's name as used by `helia.widget(NAME, ..)`,
+// and `source`, the asset holding its code (a module whose default export is
+// `mount(element, props, slot)`). Together they emit the fact
+// `widget-source(NAME, asset-hash)`, which tells the bundler what to build
+// for pages with `uses-widget(page, NAME)`. Such an entry usually also
+// exports a function that mounts the widget:
+//
+//   #let tetris(size: 10) = helia.widget("tetris", (size: size))
+#import "@base/note": page-layout, q
+#helia.meta(title: [The widget kind], tags: ("base",))
+
+/// Name and source of the widget, and the pages that use it.
+#let widget-info(entry) = {
+  let name = entry.meta.at("widget", default: none)
+  if name != none {
+    let users = helia.query(
+      "?X -: uses-widget ?X " + q(name) + "\norder by ?X",
+    )
+    helia.group("widget-info", {
+      [Widget #helia.span("widget-name", raw(name)).]
+      if users.len() > 0 {
+        [ Used on: ]
+        users.map(r => helia.link(r.X)).join([, ])
+      }
+    }, widget: name)
+  }
+}
+
+#let widget-layout(entry, body) = page-layout(entry, body, extra: widget-info(entry))
+
+/// Build-time data for widgets bound to a query (docs/manual/widgets.md,
+/// "Persistent data"). `select` is the body of a Datalog query binding
+/// `?X` to entries, e.g. `kind ?X "reference"`. Returns one dictionary per
+/// entry, ordered by ID, with `id`, `kind`, `title` (plain text in the
+/// props), `tags` and `author` (arrays; facts are unordered, so authors
+/// come sorted), and the entry's scalar metadata fields (the `meta`
+/// relation), all of them, or only those named in `fields`.
+#let records(select, fields: auto) = {
+  let out = (:)
+  for r in helia.query("?X, ?K -: " + select + ", kind ?X ?K\norder by ?X") {
+    out.insert(r.X, (id: r.X, kind: r.K, title: none, tags: (), author: ()))
+  }
+  for r in helia.query("?X, ?T -: " + select + ", title ?X ?T") { out.at(r.X).insert("title", r.T) }
+  for r in helia.query("?X, ?G -: " + select + ", tag ?X ?G\norder by ?G") { out.at(r.X).tags.push(r.G) }
+  for r in helia.query("?X, ?A -: " + select + ", author ?X ?A\norder by ?A") { out.at(r.X).author.push(r.A) }
+  for r in helia.query("?X, ?F, ?V -: " + select + ", meta ?X ?F ?V") {
+    if fields == auto or r.F in fields { out.at(r.X).insert(r.F, r.V) }
+  }
+  out.values()
+}
+
+/// Mount widget `name` with `rows: records(select, fields: fields)` plus
+/// any other named props. Large props are written to a sidecar file by
+/// `helia build` (`[widgets] inline-props-limit`), not inlined in the page.
+#let bound(name, select, fields: auto, body: none, ..props) = {
+  let p = (rows: records(select, fields: fields)) + props.named()
+  if body == none { helia.widget(name, p) } else { helia.widget(name, p, body) }
+}
+
+#let widget = helia.kind(
+  name: "widget",
+  extends: "note",
+  fields: (
+    widget: (type: "string"),
+    source: (type: "asset-ref"),
+    // Default props a demo mount on this page may use.
+    props: (type: "any", optional: true),
+  ),
+  layout: widget-layout,
+  skeletons: (
+    default: ```
+      #import "@base/widget": widget
+      #show: widget
+      #helia.meta(title: [$TITLE], widget: "$ID", source: helia.asset("$ID.js"))
+      #let mount(..props) = helia.widget("$ID", props.named())
+
+      $CURSOR
+      ```,
+  ),
+)

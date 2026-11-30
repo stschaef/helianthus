@@ -1,0 +1,59 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        List {
+            marker: None,
+            tight: false,
+            items: [
+                Inline(
+                    [
+                        Text(
+                            "one",
+                        ),
+                    ],
+                ),
+                Block(
+                    [
+                        Paragraph(
+                            [
+                                Text(
+                                    "two",
+                                ),
+                            ],
+                        ),
+                        List {
+                            marker: None,
+                            tight: true,
+                            items: [
+                                Inline(
+                                    [
+                                        Text(
+                                            "nested",
+                                        ),
+                                    ],
+                                ),
+                            ],
+                        },
+                    ],
+                ),
+                Inline(
+                    [
+                        Text(
+                            "three",
+                        ),
+                    ],
+                ),
+                Inline(
+                    [
+                        Text(
+                            "loose item after a blank line",
+                        ),
+                    ],
+                ),
+            ],
+        },
+    ],
+)

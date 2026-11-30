@@ -1,0 +1,22 @@
+// Declares the STLC visualizer (source: demos/src/stlc, bundled to assets/stlc.js).
+#import "@base/widget": widget
+#show: widget
+#helia.meta(
+  title: [STLC visualizer widget],
+  tags: ("demo", "widget"),
+  widget: "stlc",
+  source: helia.asset("stlc.js"),
+)
+
+/// Mount the visualizer. `term` is the initial term (`\x:Nat. x` syntax),
+/// `strategy` one of "cbv", "cbn", "normal", `tab` one of "tree", "types", "eval".
+#let stlc(term: none, strategy: "cbv", tab: "types") = {
+  let props = (strategy: strategy, tab: tab)
+  if term != none { props.insert("term", term) }
+  helia.widget("stlc", props, [
+    _The interactive visualizer needs JavaScript._
+  ])
+}
+
+The widget parses a term, shows its syntax tree, builds its typing
+derivation step by step, and animates its reduction. See @stlc.

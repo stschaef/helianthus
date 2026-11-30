@@ -1,0 +1,64 @@
+# Typst math corpus (one formula per line; `block:` prefix = display math).
+# Representative of the converted project: category theory, type theory, logic.
+x^2
+a^2 + b^2 = c^2
+f: A -> B
+g compose f
+A times B
+A plus.o B
+A times.o B
+hom(A, B)
+"Hom"_cal(C)(A, B)
+cal(C)^"op"
+F tack.l G
+eta: "id" => G F
+epsilon: F G => "id"
+sum_(i=0)^n i = (n(n+1))/2
+integral_0^1 x dif x
+lim_(n -> infinity) 1/n = 0
+forall x. P(x) -> exists y. Q(x, y)
+Gamma tack.r t : A
+Gamma, x : A tack.r t : B
+lambda x. t
+(lambda x. t) u arrow.r.long_beta t[u slash x]
+Pi_(x : A) B(x)
+Sigma_(x : A) B(x)
+"Id"_A (a, b)
+bb(N)
+bb(Z) subset bb(Q) subset bb(R)
+sqrt(2) in.not bb(Q)
+alpha, beta, gamma, delta
+phi.alt
+{x in X | P(x)}
+chevron.l a, b chevron.r
+||v||
+abs(x - y) < epsilon
+mat(1, 0; 0, 1)
+vec(x, y, z)
+binom(n, k)
+cases(0 "if" x < 0, 1 "otherwise")
+x_1, x_2, dots, x_n
+A arrow.r.hook B
+A arrow.r.twohead B
+A arrow.l.r B
+P and Q or not R
+P => Q
+top, bot
+1/(1 + 1/(1 + 1/x))
+e^(i pi) + 1 = 0
+nabla dot bold(E) = rho / epsilon_0
+partial_t u = Delta u
+overline(z)
+hat(f)
+tilde(x)
+arrow(v)
+f^(-1)(U)
+op("colim", limits: #true)_(i in I) D_i
+lim_(arrow.l) D
+[| t |]_rho
+block:sum_(k=1)^infinity 1/k^2 = pi^2/6
+block:integral_(-infinity)^infinity e^(-x^2) dif x = sqrt(pi)
+block:(a + b)^n = sum_(k=0)^n binom(n, k) a^k b^(n-k)
+block:mat(A, B; C, D) mat(x; y) = mat(A x + B y; C x + D y)
+block:frac(Gamma tack.r t : A -> B quad Gamma tack.r u : A, Gamma tack.r t u : B)
+block:"Hom"(F A, B) tilde.equiv "Hom"(A, G B)

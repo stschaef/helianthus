@@ -1,0 +1,113 @@
+// @base/clock: clock tables over the `clock-day` facts written by
+// `helia clock in` / `helia clock out` (docs/manual/tasks.md, "Clocking").
+//
+//   #import "@base/clock": clock-table
+//   #clock-table()                                  // this week, by entry
+//   #clock-table(range: "month", group-by: "tag")
+//   #clock-table(range: (from: "2026-09-01", to: "2026-09-30"), group-by: "day")
+//   #clock-table(select: "tag ?X \"helia\"")          // only entries tagged helia
+//
+// `range`: "today", "week" (Monday to Sunday), "last-week", "month", "all",
+// or a dictionary with `from` and `to` dates. `group-by`: "entry", "tag"
+// or "day". Minutes are summed per group in the layout (Datalog `sum` adds
+// distinct values only). `helia clock report` prints the same numbers.
+#import "@base/note": q
+#helia.meta(title: [Clock tables], tags: ("base",))
+
+/// A query column as text (IDs and tags are strings).
+#let text-of(v) = if type(v) == str { v } else { repr(v) }
+
+/// `90` → `1:30`.
+#let fmt-hm(m) = {
+  let h = calc.floor(m / 60)
+  let r = m - h * 60
+  str(h) + ":" + if r < 10 { "0" + str(r) } else { str(r) }
+}
+
+/// An integer as a Datalog literal (`str` prints a Unicode minus).
+#let int-lit(n) = if n < 0 { "-" + str(-n) } else { str(n) }
+
+/// The Datalog filter on `?D` (a clock day) for a range.
+#let range-filter(range) = {
+  if type(range) == dictionary {
+    let f = range.at("from", default: none)
+    let t = range.at("to", default: none)
+    (if f != none { ", ?D >= " + str(f) } else { "" }) + (if t != none { ", ?D <= " + str(t) } else { "" })
+  } else if range == "all" {
+    ""
+  } else if range == "today" {
+    ", ?D >= today, ?D <= today"
+  } else if range == "month" {
+    ", prefix ?D " + q(helia.date.today().display("[year]-[month]"))
+  } else {
+    let wd = helia.date.today().weekday()
+    let start = if range == "last-week" { -(wd - 1) - 7 } else { -(wd - 1) }
+    ", ?D >= date-add today " + int-lit(start) + ", ?D <= date-add today " + int-lit(start + 6)
+  }
+}
+
+/// Clocked time per entry, tag or day within `range`, as a table with a
+/// total row. `select` (a Datalog body over `?X`) restricts the entries.
+#let clock-table(range: "week", group-by: "entry", select: none, title: auto) = {
+  let sel = if select == none { "" } else { ", " + select }
+  let filt = range-filter(range)
+  let rows = helia.query("?X, ?D, ?M -: clock-day ?X ?D ?M" + filt + sel)
+  let per-entry = (:)
+  let per-day = (:)
+  for r in rows {
+    let x = text-of(r.at("X", default: ""))
+    let m = r.at("M", default: 0)
+    if type(m) != int { m = 0 }
+    per-entry.insert(x, per-entry.at(x, default: 0) + m)
+    let d = r.at("D", default: "")
+    let dk = if type(d) == datetime { d.display("[year]-[month]-[day]") } else { str(d) }
+    per-day.insert(dk, per-day.at(dk, default: 0) + m)
+  }
+  let total = per-entry.values().sum(default: 0)
+  let groups = ()
+  if group-by == "day" {
+    groups = per-day.keys().sorted().map(k => (key: k, label: [#k], minutes: per-day.at(k)))
+  } else if group-by == "tag" {
+    let per-tag = (:)
+    let tagged = (:)
+    for r in helia.query("?X, ?T -: clock-day ?X ?D ?M, tag ?X ?T" + filt + sel) {
+      let x = text-of(r.at("X", default: ""))
+      let t = text-of(r.at("T", default: ""))
+      if x in per-entry {
+        per-tag.insert(t, per-tag.at(t, default: 0) + per-entry.at(x))
+        tagged.insert(x, true)
+      }
+    }
+    let untagged = per-entry.keys().filter(x => x not in tagged).map(x => per-entry.at(x)).sum(default: 0)
+    if untagged > 0 { per-tag.insert("(untagged)", untagged) }
+    groups = per-tag.keys().map(k => (key: k, label: [#k], minutes: per-tag.at(k)))
+  } else {
+    groups = per-entry.keys().map(k => (key: k, label: helia.link(k), minutes: per-entry.at(k)))
+  }
+  if group-by != "day" {
+    groups = groups.sorted(key: g => (-g.minutes, g.key))
+  }
+  let head = if title == auto {
+    let r = if type(range) == dictionary { "custom range" } else { range }
+    [Clocked time (#r, by #group-by)]
+  } else { title }
+  helia.group(
+    "clock-table",
+    {
+      if head != none { helia.span("clock-table-title", head) }
+      if groups.len() == 0 {
+        [No clocked time.]
+      } else {
+        table(
+          columns: 2,
+          [*#group-by*], [*Time*],
+          ..groups.map(g => (g.label, [#fmt-hm(g.minutes)])).flatten(),
+          [*Total*], [*#fmt-hm(total)*],
+        )
+      }
+    },
+    range: if type(range) == dictionary { "custom" } else { range },
+    group-by: group-by,
+    total: str(total),
+  )
+}

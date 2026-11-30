@@ -1,0 +1,17 @@
+#import "@base/definition": definition
+#show: definition
+#helia.meta(
+  title: [Element of a _Presheaf_],
+  author: ("stevenschaefer", "maxsnew"),
+  contributors: ("someone",),
+  date: "2025-08-25T15:50:15Z",
+  tags: ("category-theory", "draft"),
+  visibility: "draft",
+  layout: "wide",
+  toc: false,
+  show-author: false,
+  external: "https://example.org/presheaf",
+  notebook-uuid: "2C99992E",
+)
+
+A body paragraph.

@@ -1,0 +1,124 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: out
+---
+## min-0001
+asset-ref min-0001 "c96fc2d4aa1517120bc3bf656393b5947f89cdba1277f278fd0fe0ec7a401721"
+author min-0001 "helia"
+date min-0001 2026-09-24
+entry min-0001
+heading min-0001 "" 2 [Code and quotes]
+heading min-0001 "" 2 [Lists]
+heading min-0001 <intro> 1 [Headings and paragraphs]
+kind min-0001 "note"
+label min-0001 <intro>
+link min-0001 min-0002
+meta min-0001 "date" 2026-09-24
+meta min-0001 "visibility" "public"
+tag min-0001 "elements"
+tag min-0001 "fixture"
+title min-0001 [Every element]
+visibility min-0001 "public"
+## min-0002
+cites min-0002 knuth84
+entry min-0002
+heading min-0002 "" 1 [Kitchen gadgets]
+heading min-0002 "" 1 [Notes]
+heading min-0002 "" 2 [Everything tagged fixture]
+import min-0002 min-0003 "greet"
+import min-0002 min-0003 "recipe"
+ingredient min-0002 "baking powder"
+ingredient min-0002 "butter"
+ingredient min-0002 "eggs"
+ingredient min-0002 "flour"
+ingredient min-0002 "milk"
+ingredient min-0002 "salt"
+ingredient min-0002 "sugar"
+kind min-0002 "recipe"
+link min-0002 min-0001
+meta min-0002 "cook" 20
+meta min-0002 "cuisine" "American"
+meta min-0002 "prep" 10
+meta min-0002 "servings" 4
+meta min-0002 "source" "a diner in Ann Arbor"
+meta min-0002 "visibility" "public"
+serves min-0002 4
+tag min-0002 "fixture"
+tag min-0002 "food"
+title min-0002 [Pancakes]
+transclude min-0002 min-0004
+transclude min-0002 min-0005
+transclude min-0002 min-0008
+visibility min-0002 "public"
+## min-0003
+entry min-0003
+import min-0003 @base/note "page-layout"
+kind min-0003 "note"
+kind-of "recipe" "note"
+meta min-0003 "visibility" "public"
+title min-0003 [Macros for the minimal fixture]
+visibility min-0003 "public"
+## min-0004
+capture min-0004 "captured" "hello.py" "" "32c787b9aa1a00e26d17ce408a28c440fbaf3214264171db7431f06894ccd185"
+entry min-0004
+import min-0004 min-0003 "fakesvg"
+kind min-0004 "note"
+meta min-0004 "visibility" "public"
+title min-0004 [Islands, captures, widgets]
+uses-extern min-0004 "fakesvg"
+uses-widget min-0004 "counter"
+visibility min-0004 "public"
+## min-0005
+asset-ref min-0005 "5eea966c209ea259b4118b81408f676e704202175789a67620a8aa773d749265"
+cites min-0005 knuth84
+entry min-0005
+kind min-0005 "note"
+meta min-0005 "visibility" "public"
+title min-0005 [A cited, embedded note]
+visibility min-0005 "public"
+## min-0006
+asset-ref min-0006 "42925337b1958d40cad743bff6a5885bc75e7c84d2c2c7ca106ea85d0deab8c6"
+entry min-0006
+kind min-0006 "note"
+meta min-0006 "visibility" "public"
+meta min-0006 "widget" "counter"
+title min-0006 [Counter widget]
+uses-widget min-0006 "counter"
+visibility min-0006 "public"
+widget-source "counter" "42925337b1958d40cad743bff6a5885bc75e7c84d2c2c7ca106ea85d0deab8c6"
+## min-0007
+entry min-0007
+heading min-0007 "" 1 [Cooking]
+heading min-0007 "" 1 [Flipping]
+kind min-0007 "note"
+link min-0007 min-0002
+meta min-0007 "visibility" "public"
+tag min-0007 "food"
+tag min-0007 "math"
+title min-0007 [The mathematics of pancakes]
+transclude min-0007 min-0002
+transclude min-0007 min-0009
+visibility min-0007 "public"
+## min-0008
+entry min-0008
+import min-0008 min-0003 "recipe"
+ingredient min-0008 "blueberries"
+ingredient min-0008 "lemon juice"
+ingredient min-0008 "sugar"
+kind min-0008 "recipe"
+meta min-0008 "cook" 10
+meta min-0008 "prep" 2
+meta min-0008 "servings" 4
+meta min-0008 "visibility" "public"
+serves min-0008 4
+tag min-0008 "food"
+title min-0008 [Blueberry compote]
+visibility min-0008 "public"
+## min-0009
+entry min-0009
+import min-0009 @base/theorem "theorem"
+kind min-0009 "theorem"
+meta min-0009 "visibility" "public"
+tag min-0009 "math"
+title min-0009 [Bounds on pancake flipping]
+visibility min-0009 "public"

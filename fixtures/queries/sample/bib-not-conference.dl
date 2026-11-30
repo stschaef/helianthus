@@ -1,0 +1,4 @@
+% Negation: references without a tag.
+?X -:
+  is-kind ?X "reference",
+  not tag ?X "conference"

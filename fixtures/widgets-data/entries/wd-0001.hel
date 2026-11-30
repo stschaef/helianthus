@@ -1,0 +1,7 @@
+// Index of the fixture.
+#helia.meta(title: [Widgets with persistent data], tags: ("fixture",))
+
+- The reference library: @wd-0002
+- The agenda: @wd-0003
+- The counter: @wd-0004
+- A page without widgets: @wd-0005

@@ -1,0 +1,42 @@
+---
+source: crates/helia-export/tests/markdown.rs
+expression: e.text
+---
+---
+title: "Pancake sorting"
+id: "thm-root"
+---
+
+We study prefix reversals.
+
+# <a id="entry-thm-def"></a>Definition. Prefix reversal
+
+A *prefix reversal* $r_k$ flips the top $k$ pancakes.
+
+# <a id="entry-thm-thm"></a>Theorem. Bounds on pancake flipping
+
+For all $n$,
+
+<a id="thm-thm-bound"></a>
+
+$$
+(15 n) / 14 <= f(n) <= (18 n) / 11.
+$$
+
+See [bound](#thm-thm-bound).
+
+# <a id="entry-thm-prf"></a>Proof.
+
+Bring the largest pancake to the top, then flip it down.∎
+
+# <a id="entry-thm-rem"></a>Remark. Who proved it
+
+The upper bound is due to Chitturi et al.
+
+# <a id="entry-thm-note"></a>A note
+
+A plain transcluded note.
+
+## Its section
+
+By [the theorem](#entry-thm-thm) and [its bound](#thm-thm-bound).

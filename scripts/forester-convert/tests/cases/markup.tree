@@ -1,0 +1,33 @@
+\title{Markup}
+
+% a comment that disappears
+\p{Plain text with \em{emphasis}, \strong{strong text}, and \code{inline_code()}.
+A second line in the same paragraph.}
+
+\p{Characters typst treats specially: * _ # $ @ < > [brackets] ` ~ \\ and // not a comment, a -- b, and 1. not a list.}
+
+\ul{
+  \li{First item}
+  \li{Second item with \em{emphasis}
+    \ul{
+      \li{Nested item}
+    }
+  }
+}
+
+\ol{
+  \li{One}
+  \li{Two}
+}
+
+\pre{\startverb
+fn main() {
+    println!("hi");
+}
+\stopverb}
+
+\p{Verbatim forms: \verb!|a {b} c! and \verb<<<|x ` y<<< and \startverb raw \p{x}\stopverb.}
+
+\blockquote{A quoted remark.}
+
+\p{emph\em{inside}word and \strong{bold}.}

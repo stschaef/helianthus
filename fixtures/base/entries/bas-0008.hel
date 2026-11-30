@@ -1,0 +1,6 @@
+#import "@base/example": example
+#show: example
+#helia.meta(title: [Even number of a's], tags: ("math",))
+
+The language of words over ${a, b}$ with an even number of $a$ is regular:
+$(b^star a b^star a)^star b^star$.

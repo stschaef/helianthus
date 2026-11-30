@@ -1,0 +1,37 @@
+[package]
+name = "helia-base-tests"
+description = "Tests for the base library (base/): every entry parses, extern helper scripts run against the fake toolchain, derived relations, and (feature `integration`) elaboration and rendering of every base kind."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[features]
+default = []
+# Run the extern helper scripts against the real toolchain (latex, dvisvgm,
+# katex, dot, python3, agda must be on PATH).
+real-tools = []
+# Parse base/rules.dl and the query programs the base layouts build, and check
+# the derived relations on a small fact database, with helia-datalog.
+datalog = ["dep:helia-datalog"]
+# Elaborate and render every base kind fixture. Needs helia-elab: add
+# `helia-elab.workspace = true` (optional) and `helia-render.workspace = true` to
+# [dependencies], then `--features integration`.
+integration = []
+
+[dependencies]
+typst-syntax.workspace = true
+helia-datalog = { workspace = true, optional = true }
+
+[dev-dependencies]
+helia-core.workspace = true
+helia-testing.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+# All integration tests build into one binary (tests/it.rs) to keep the
+# build cache small; each former tests/<name>.rs is the module `<name>`.
+[[test]]
+name = "it"
+path = "tests/it.rs"

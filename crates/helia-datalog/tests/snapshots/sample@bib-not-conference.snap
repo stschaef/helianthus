@@ -1,0 +1,13 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% Negation: references without a tag.\n?X -:\n  is-kind ?X \"reference\",\n  not tag ?X \"conference\"\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+-------
+@ref-01
+@ref-02
+@ref-04
+@ref-07
+@ref-08
+(5 rows)

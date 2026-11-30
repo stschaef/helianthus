@@ -1,0 +1,17 @@
+---
+source: crates/helia-elab/tests/types.rs
+expression: types_of(& src)
+---
+asset: (hash: str, mime: str, name: str, size: int, url: str)
+echo: (str) -> str
+echoed: str
+kind: (content) -> content
+layout: ((id: 't0, ..'r1), content) -> content<block>
+link: content<inline>
+links: array<str>
+me: (byline: dynamic, definitions: dynamic, id: str, kind: str, meta: dynamic, path: dynamic, title: dynamic, toc: dynamic)
+my-id: str
+rows: array<(T: content, X: str)>
+target: str
+today: date
+untyped: array<dynamic>

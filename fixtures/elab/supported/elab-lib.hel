@@ -1,0 +1,6 @@
+// A library entry imported by other fixtures.
+#helia.meta(title: [Library])
+#let double(x) = x * 2
+#let greet(name) = [Hello, #name!]
+#let _hidden = 1
+#let notes = helia.kind(name: "lib-note", extends: "note", fields: (level: (type: "number", default: 1)))

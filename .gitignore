@@ -1,0 +1,20 @@
+/target
+fixtures/forest-real/
+**/*.pending-snap
+.store/mirrors/
+output/
+fixtures/**/.store/
+# Machine-local cargo overrides (e.g. a nix gcc path on NixOS without a system cc).
+# Use `nix develop` for a portable toolchain.
+/.cargo/config.toml
+!fixtures/external/project/.store/
+fixtures/external/project/.store/tmp/
+fixtures/external/project/.store/mirrors/
+
+
+# Local license audit notes (not distributed).
+/LICENSE-AUDIT.md
+
+# build output of the Forester converter (a separate cargo project)
+/scripts/forester-convert/target/
+/result

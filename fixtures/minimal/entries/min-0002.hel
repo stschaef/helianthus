@@ -1,0 +1,57 @@
+#import "min-0003": recipe, greet
+#show: recipe
+#helia.meta(
+  title: [Pancakes],
+  servings: 4,
+  prep: 10,
+  cook: 20,
+  cuisine: "American",
+  source: "a diner in Ann Arbor",
+  tags: ("fixture", "food"),
+  visibility: "public",
+  ingredients: (
+    (qty: "200 g", item: "flour"),
+    (qty: "2 tsp", item: "baking powder"),
+    (qty: "1 tbsp", item: "sugar"),
+    (qty: "a pinch", item: "salt"),
+    (qty: "2", item: "eggs"),
+    (qty: "300 ml", item: "milk"),
+    (qty: "30 g", item: "butter", note: "melted, plus more for the pan"),
+  ),
+)
+
++ Whisk the flour, baking powder, sugar and salt in a large bowl.
++ Beat the eggs into the milk, then stir in the melted butter.
++ Pour the wet ingredients into the dry ones and fold until just combined;
+  a few lumps are fine. Rest the batter for 5 minutes.
++ Heat a lightly buttered pan over medium heat. Pour in about 60 ml of
+  batter per pancake.
++ Flip when bubbles cover the surface and the edges look set, after about
+  2 minutes; cook 1 minute more.
++ Keep warm in a low oven while you cook the rest.
+
+= Notes
+
+#greet("hungry reader") The batter keeps overnight in the fridge; loosen it
+with a splash of milk. See @min-0001 for every other element, and @knuth84 on
+writing things down so that others can follow them.
+
+Serve with the compote:
+
+#helia.transclude("min-0008")
+
+= Kitchen gadgets
+
+#helia.transclude("min-0004", expanded: false)
+
+#include "min-0005"
+
+== Everything tagged fixture
+
+#let _rows = helia.query(```
+?X -: tag ?X "fixture"
+order by ?X
+```)
+#for r in _rows [
+  - #helia.link(r.X)
+]

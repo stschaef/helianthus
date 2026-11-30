@@ -1,0 +1,16 @@
+---
+source: crates/helia-extern/tests/bib.rs
+expression: "listing(&bib(), \"apa\")"
+---
+labels:
+  maclane71: (Mac Lane, 1971)
+  knuth84: (Knuth, 1984)
+  lawvere69: (Lawvere, 1969)
+  hottbook: (The Univalent Foundations Program, 2013)
+  riehl16: (Riehl, 2016)
+references:
+  knuth84: Knuth, D. E. (1984). Literate Programming. The Computer Journal, 27(2), 97–111.
+  lawvere69: Lawvere, F. W. (1969). Adjointness in Foundations. Dialectica, 281–296. https://doi.org/10.1111/j.1746-8361.1969.tb01194.x
+  maclane71: Mac Lane, S. (1971). Categories for the Working Mathematician (Vol. 5, Pt. 5, Chapter 5). Springer.
+  riehl16: Riehl, E. (2016). Category Theory in Context. Dover.
+  hottbook: The Univalent Foundations Program. (2013,). Homotopy Type Theory: Univalent Foundations of Mathematics. https://homotopytypetheory.org/book

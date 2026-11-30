@@ -1,0 +1,12 @@
+[project]
+entries = ["entries"]
+assets = ["assets"]
+store = ".store"
+base-url = "https://example.net"
+id-prefix = "sld"
+default-visibility = "public"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+allow-html = false

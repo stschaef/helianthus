@@ -1,0 +1,2 @@
+// Expected: E-UNKNOWN-KIND (unknown parent kind in `extends`).
+#let orphan-kind = helia.kind(name: "orphan-kind", extends: "no-such-kind", fields: (:))

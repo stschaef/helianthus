@@ -1,0 +1,9 @@
+{
+  "source": "wikipedia",
+  "page": "Adjoint functors",
+  "url": "https://en.wikipedia.org/api/rest_v1/page/html/Adjoint_functors",
+  "page_url": "https://en.wikipedia.org/wiki/Adjoint_functors",
+  "format": "html",
+  "refresh_days": 30,
+  "robots": false
+}

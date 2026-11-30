@@ -1,0 +1,34 @@
+#import "sld-0002": derivation
+#import "sld-0001": euclid
+#import "@base/scene": scene, circle, square, math, create, transform, rotate, fade-in, par, stagger
+#helia.meta(title: [Scenes outside slides], tags: ("demo", "scene"))
+
+Scenes are ordinary values: this note imports two from the decks and
+mounts them inline, where they get a player (play, step, scrub, speed,
+loop), and defines a third on the spot.
+
+== The typing derivation
+
+#derivation(caption: [The derivation of $(lambda x : "Int". x + 1) med 2 : "Int"$, one rule per step.])
+
+== Squares on a right triangle
+
+#euclid()
+
+== A scene defined here
+
+#let spin = scene(width: 8, height: 3, {
+  let s = square(1.6, fill: "purple", fill-opacity: 0.3, stroke: "purple")
+  let c = circle(r: 0.9, at: (2.5, 0), fill: "teal", fill-opacity: 0.3, stroke: "teal")
+  let e = math($e^(i pi) + 1 = 0$, at: (-2.5, 0), size: 0.6)
+  (
+    stagger(create(s), create(c), fade-in(e, shift: (0, -0.4))),
+    par(rotate(s, 90), transform(c, circle(r: 0.5, at: (2.5, 0), fill: "orange", fill-opacity: 0.6, stroke: "orange"))),
+  )
+})
+
+#spin(autoplay: true, loop: true)
+
+== A whole deck, transcluded
+
+#helia.transclude("sld-0001")

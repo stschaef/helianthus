@@ -1,0 +1,6 @@
+// Macros: `greet` is used by inc-0001 .. inc-0010, `unused` by nobody.
+#helia.meta(title: [Macros])
+
+#let unused(x) = x
+#let greet(name) = [Hello, #name!]
+#let shout(x) = strong(x)

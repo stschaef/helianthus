@@ -1,0 +1,32 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="example">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0008" data-kind="example">
+<h2 class="helia-heading"><span class="helia-taxon">Example.</span> Even number of a’s</h2>
+<div class="helia-meta"><span class="helia-tags"><span class="helia-tag" data-tag="math">math</span></span></div>
+</header>
+<div class="helia-body">
+<p>The language of words over <span class="helia-math helia-math-inline helia-pending"><code>{a, b}</code></span> with an even number of <span class="helia-math helia-math-inline helia-pending"><code>a</code></span> is regular: <span class="helia-math helia-math-inline helia-pending"><code>(b^star a b^star a)^star b^star</code></span>.</p>
+</div>
+<footer class="helia-footer">
+<div class="helia-related">
+<h3 class="helia-heading">Related</h3>
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0001" href="/bas-0001.html">Regular languages as types</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0002" href="/bas-0002.html">Regular expression</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0003" href="/bas-0003.html">Kleene</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0004" href="/bas-0004.html">Thompson’s construction</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0005" href="/bas-0005.html">Closure under complement</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0006" href="/bas-0006.html">Closure under intersection</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0014" href="/bas-0014.html">Write the minimality proof</a></li>
+</ul>
+</div>
+</footer>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0008</span> <span class="helia-kind">example</span></div>
+</div>
+</div>

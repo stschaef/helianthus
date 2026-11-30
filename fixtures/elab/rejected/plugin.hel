@@ -1,0 +1,2 @@
+// span: plugin
+#let p = plugin("x.wasm")

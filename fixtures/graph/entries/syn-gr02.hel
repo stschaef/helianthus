@@ -1,0 +1,4 @@
+#helia.meta(title: [A page with its neighbourhood], graph: true)
+
+This page links to @syn-0001 and @syn-0002, so its neighbourhood panel
+shows them and their neighbours.

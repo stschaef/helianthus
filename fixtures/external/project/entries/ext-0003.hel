@@ -1,0 +1,31 @@
+#import "@base/nlab": nlab
+#import "@base/wikipedia": wikipedia
+#helia.meta(title: [Monads, from the nLab and Wikipedia], tags: ("demo", "external"))
+
+This note leans on three nLab pages that this project *wraps*: each is
+published here as a page of its own (a snapshot with the nLab's attribution
+and license), and the links below go to those pages rather than to the nLab:
+#nlab.page("adjoint functor"), #nlab.page("monad") and
+#nlab.page("Kleisli category"). The links point at the snapshot; the
+wrapped page links back to the original.
+
+= Two sections of the nLab's "monad"
+
+The idea and the definition, in that order, with the page's subsections
+left out (`depth: 1`):
+
+#nlab.transclude("monad", section: ("Idea", "Definition"), depth: 1)
+
+= The whole Kleisli category page
+
+A full-page transclusion, collapsed; its headings sit below this section's.
+
+#nlab.transclude("Kleisli category", expanded: false)
+
+= Wikipedia's account
+
+#wikipedia.wrap("Monad (category theory)")[
+  Wikipedia introduces monads through adjunctions first, the order the nLab
+  follows as well; its "read the full page" expander holds the whole
+  article, with attribution below.
+]

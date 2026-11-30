@@ -1,0 +1,313 @@
+% Invented sample facts for the programs in this directory. Taxons are
+% (lowercased) kinds and statuses are the todo kind's status field, i.e.
+% `todo <entry> <status> <due-or-"">`.
+% Format: see helia_datalog::textfmt.
+
+% ---- kinds (declared by base-library entries) ----
+kind-of "todo" "note"
+kind-of "reference" "note"
+kind-of "daily" "journal"
+kind-of "journal" "note"
+kind-of "talk" "note"
+kind-of "conference-talk" "talk"
+kind-of "sketch" "note"
+kind-of "recipe" "note"
+kind-of "person" "note"
+
+% ---- todos ----
+entry @ex-0001
+kind @ex-0001 "todo"
+title @ex-0001 [Cache query results]
+tag @ex-0001 "project-a"
+tag @ex-0001 "feature"
+todo @ex-0001 "pending" 2026-10-01
+date @ex-0001 2026-09-01
+
+entry @ex-0002
+kind @ex-0002 "todo"
+title @ex-0002 [Reload on save]
+tag @ex-0002 "project-a"
+tag @ex-0002 "feature"
+todo @ex-0002 "in-progress" ""
+date @ex-0002 2026-08-15
+
+entry @ex-0003
+kind @ex-0003 "todo"
+title @ex-0003 [Add a query backend]
+tag @ex-0003 "project-a"
+tag @ex-0003 "feature"
+todo @ex-0003 "done" 2026-07-01
+date @ex-0003 2026-06-10
+
+entry @ex-0004
+kind @ex-0004 "todo"
+title @ex-0004 [Port the example module]
+tag @ex-0004 "project-b"
+todo @ex-0004 "pending" 2026-09-30
+date @ex-0004 2026-09-10
+
+entry @ex-0005
+kind @ex-0005 "todo"
+title @ex-0005 [Generalize the main lemma]
+tag @ex-0005 "project-b"
+tag @ex-0005 "subtopic"
+todo @ex-0005 "in-progress" ""
+date @ex-0005 2026-09-05
+
+entry @ex-0006
+kind @ex-0006 "todo"
+title @ex-0006 [Upstream the helper lemmas]
+tag @ex-0006 "project-b"
+todo @ex-0006 "done" ""
+date @ex-0006 2026-05-02
+
+entry @ex-0007
+kind @ex-0007 "todo"
+title @ex-0007 [Export to another format]
+tag @ex-0007 "project-a"
+todo @ex-0007 "cancelled" ""
+date @ex-0007 2026-03-11
+
+entry @ex-0008
+kind @ex-0008 "todo"
+title @ex-0008 [Prove normalization]
+tag @ex-0008 "project-c"
+todo @ex-0008 "pending" 2026-09-20
+date @ex-0008 2026-09-12
+
+entry @ex-0009
+kind @ex-0009 "todo"
+title @ex-0009 [Mechanize the proof]
+tag @ex-0009 "project-c"
+todo @ex-0009 "cancelled" ""
+
+entry @ex-0010
+kind @ex-0010 "todo"
+title @ex-0010 [Build a search index]
+tag @ex-0010 "project-a"
+todo @ex-0010 "pending" ""
+date @ex-0010 2026-09-18
+
+entry @ex-0011
+kind @ex-0011 "todo"
+title @ex-0011 [Write up the construction]
+tag @ex-0011 "project-c"
+tag @ex-0011 "paper"
+todo @ex-0011 "done" ""
+date @ex-0011 2026-04-20
+
+entry @ex-0012
+kind @ex-0012 "todo"
+title @ex-0012 [Simplify the definitions]
+tag @ex-0012 "project-c"
+tag @ex-0012 "project-b"
+todo @ex-0012 "in-progress" 2026-09-20
+date @ex-0012 2026-09-14
+
+entry @ex-0013
+kind @ex-0013 "todo"
+title @ex-0013 [Check the flagged example]
+tag @ex-0013 "paper"
+tag @ex-0013 "flagged"
+todo @ex-0013 "pending" 2026-09-01
+date @ex-0013 2026-08-20
+
+% ---- paper notes ----
+entry @ex-0021
+kind @ex-0021 "note"
+title @ex-0021 [Draft introduction]
+tag @ex-0021 "paper"
+tag @ex-0021 "flagged"
+date @ex-0021 2026-08-01
+
+entry @ex-0022
+kind @ex-0022 "note"
+title @ex-0022 [Related work]
+tag @ex-0022 "paper"
+date @ex-0022 2026-08-03
+
+entry @ex-0023
+kind @ex-0023 "note"
+title @ex-0023 [Worked example]
+tag @ex-0023 "flagged"
+date @ex-0023 2026-08-05
+
+% ---- references ----
+entry @ref-01
+kind @ref-01 "reference"
+title @ref-01 [First reference]
+tag @ref-01 "topic-a"
+tag @ref-01 "topic-d"
+
+entry @ref-02
+kind @ref-02 "reference"
+title @ref-02 [Second reference]
+tag @ref-02 "topic-d"
+tag @ref-02 "topic-g"
+
+entry @ref-03
+kind @ref-03 "reference"
+title @ref-03 [Third reference]
+tag @ref-03 "topic-f"
+tag @ref-03 "conference"
+
+entry @ref-04
+kind @ref-04 "reference"
+title @ref-04 [Fourth reference]
+tag @ref-04 "topic-f"
+
+entry @ref-05
+kind @ref-05 "reference"
+title @ref-05 [Fifth reference]
+tag @ref-05 "topic-b"
+tag @ref-05 "conference"
+
+entry @ref-06
+kind @ref-06 "reference"
+title @ref-06 [Sixth reference]
+tag @ref-06 "topic-e"
+tag @ref-06 "conference"
+
+entry @ref-07
+kind @ref-07 "reference"
+title @ref-07 [Seventh reference]
+tag @ref-07 "topic-c"
+
+entry @ref-08
+kind @ref-08 "reference"
+title @ref-08 [Eighth reference]
+tag @ref-08 "topic-g"
+
+% A note with a bibliography topic that is not a reference (must not appear in a bibliography).
+entry @ex-0031
+kind @ex-0031 "note"
+title @ex-0031 [Notes on topic F]
+tag @ex-0031 "topic-f"
+date @ex-0031 2026-02-02
+
+% ---- bibliography pages ----
+entry @ex-0041
+kind @ex-0041 "note"
+title @ex-0041 [Bibliography for topic F]
+tag @ex-0041 "bibliography"
+date @ex-0041 2025-01-23
+
+entry @ex-0043
+kind @ex-0043 "note"
+title @ex-0043 [Bibliography for topic B]
+tag @ex-0043 "bibliography"
+date @ex-0043 2025-01-23
+
+% ---- a series and some ideas ----
+entry @ex-0051
+kind @ex-0051 "note"
+title @ex-0051 [Main construction]
+tag @ex-0051 "series-x"
+date @ex-0051 2025-06-01
+
+entry @ex-0052
+kind @ex-0052 "note"
+title @ex-0052 [A variant]
+tag @ex-0052 "series-x"
+tag @ex-0052 "idea"
+date @ex-0052 2025-06-03
+
+entry @ex-0053
+kind @ex-0053 "note"
+title @ex-0053 [Idea: a small extension]
+tag @ex-0053 "idea"
+
+% ---- daily / journal ----
+entry @daily-2026-09-20
+kind @daily-2026-09-20 "daily"
+title @daily-2026-09-20 [2026-09-20]
+date @daily-2026-09-20 2026-09-20
+
+entry @daily-2026-09-21
+kind @daily-2026-09-21 "daily"
+title @daily-2026-09-21 [2026-09-21]
+date @daily-2026-09-21 2026-09-21
+
+entry @log
+kind @log "journal"
+title @log [Log]
+
+% ---- talks ----
+entry @talk-a
+kind @talk-a "talk"
+title @talk-a [A workshop talk]
+date @talk-a 2025-06-24
+
+entry @talk-b
+kind @talk-b "conference-talk"
+title @talk-b [A conference talk]
+date @talk-b 2026-01-15
+
+% ---- sketches (12, for limit 10) ----
+entry @sk-01
+kind @sk-01 "sketch"
+date @sk-01 2026-01-05
+entry @sk-02
+kind @sk-02 "sketch"
+date @sk-02 2026-02-05
+entry @sk-03
+kind @sk-03 "sketch"
+date @sk-03 2026-03-05
+entry @sk-04
+kind @sk-04 "sketch"
+date @sk-04 2026-04-05
+entry @sk-05
+kind @sk-05 "sketch"
+date @sk-05 2026-05-05
+entry @sk-06
+kind @sk-06 "sketch"
+date @sk-06 2026-06-05
+entry @sk-07
+kind @sk-07 "sketch"
+date @sk-07 2026-07-05
+entry @sk-08
+kind @sk-08 "sketch"
+date @sk-08 2026-08-05
+entry @sk-09
+kind @sk-09 "sketch"
+date @sk-09 2026-09-05
+entry @sk-10
+kind @sk-10 "sketch"
+date @sk-10 2026-09-06
+entry @sk-11
+kind @sk-11 "sketch"
+date @sk-11 2026-09-07
+entry @sk-12
+kind @sk-12 "sketch"
+date @sk-12 2026-09-08
+
+% ---- recipes ----
+entry @recipe-a
+kind @recipe-a "recipe"
+title @recipe-a [Bread]
+
+entry @recipe-b
+kind @recipe-b "recipe"
+title @recipe-b [Soup]
+
+% ---- structure: links and transclusions ----
+entry @home
+kind @home "note"
+title @home [Home]
+entry @tasks
+kind @tasks "note"
+title @tasks [Tasks]
+transclude @tasks @done-list
+transclude @tasks @archive
+entry @done-list
+kind @done-list "note"
+title @done-list [Done]
+entry @archive
+kind @archive "note"
+title @archive [Archive]
+link @home @tasks
+link @ex-0001 @ex-0003
+link @ex-0021 @ref-01
+link @ex-0051 @ref-01
+link @ex-0052 @ex-0051
+transclude @ex-0041 @ref-03

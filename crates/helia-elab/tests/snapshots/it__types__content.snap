@@ -1,0 +1,14 @@
+---
+source: crates/helia-elab/tests/types.rs
+expression: types_of(& src)
+---
+block: content<block>
+em: content<inline>
+greet: ('t0) -> content
+h: content<block>
+inline: content<inline>
+joined: content<block>
+math: content<inline>
+para: content<block>
+raw-block: content<block>
+wrap: (content<inline>) -> content<inline>

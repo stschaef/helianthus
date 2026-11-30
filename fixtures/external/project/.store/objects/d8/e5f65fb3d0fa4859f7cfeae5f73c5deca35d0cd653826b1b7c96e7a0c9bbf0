@@ -1,0 +1,9 @@
+{
+  "source": "jms",
+  "page": "jms-0001",
+  "url": "https://project.example/jms-0001/index.xml",
+  "page_url": "https://project.example/jms-0001/",
+  "format": "forester-xml",
+  "refresh_days": 30,
+  "robots": null
+}

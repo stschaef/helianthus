@@ -1,0 +1,1 @@
+#helia.embed-pdf(helia.asset("doc.pdf"), page: 2)

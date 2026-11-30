@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.pdf",
+  "description": "Export the entry (and its transclusions up to depth) as PDF; returns the file's path in the store.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id"],
+    "properties": {
+      "id": { "$ref": "defs.json#/$defs/EntryId" },
+      "depth": { "type": ["integer", "null"], "minimum": 0 },
+      "profile": { "$ref": "defs.json#/$defs/Profile" }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["path", "hash", "size", "cached", "diagnostics"],
+    "additionalProperties": false,
+    "properties": {
+      "path": { "type": "string", "description": "Absolute path in the store." },
+      "hash": { "type": "string" },
+      "size": { "type": "integer", "minimum": 0 },
+      "cached": { "type": "boolean" },
+      "diagnostics": { "$ref": "defs.json#/$defs/Diagnostics" }
+    }
+  }
+}

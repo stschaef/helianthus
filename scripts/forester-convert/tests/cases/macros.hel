@@ -1,0 +1,10 @@
+#import "fixture-macros": *
+#helia.meta(title: [Macros])
+
+Local macro: *hi*!. Imported text macro: Dependent Lambek Calculus. Citation macro: #helia.link("jacobs-1999")[\[jacobs-1999\]]\.
+
+Got: scoped value.
+
+#helia.html("mark", (:), [highlighted])
+
+abab

@@ -1,0 +1,87 @@
+// @base/typst: full typst fragments, rendered by the embedded typst compiler
+// to themable SVG (the in-process `typst` extern; see docs/manual/externs.md).
+//
+// Entries are evaluated by helia's own evaluator, which implements typst's
+// language but not its layout engine, so an entry cannot import typst
+// packages (`#import "@preview/..."` is E-UNSUPPORTED) or use `box`, `grid`,
+// `place`, `context` and friends. A typst island is the way to use them: the
+// fragment is compiled by real typst as a standalone document (page sized to
+// its content, 10pt text) and inlined as SVG whose black strokes and glyphs
+// follow the page's text colour (`currentColor`), so it works in dark mode.
+//
+//   #import "@base/typst": typst
+//
+//   // A fletcher commutative square: the source is plain typst.
+//   #typst(```
+//     #import "@preview/fletcher:0.5.8": diagram, node, edge
+//     #diagram(cell-size: 12mm, $
+//       A edge(f, ->) edge("d", g, ->) & B edge("d", h, ->) \
+//       C edge(k, ->) & D
+//     $)
+//   ```)
+//
+//   // Or let the helper write the import lines.
+//   #let cetz = typst.with(imports: ("@preview/cetz:0.4.2": ("canvas", "draw")))
+//   #cetz(```#canvas({ import draw: *; circle((0, 0)); line((0, 0), (1, 1)) })```)
+//
+// A paragraph holding only the call becomes a block (centred) island;
+// inside text it is an inline SVG.
+//
+// Packages resolve from the project's package cache (`<store>/typst-packages`).
+// `helia typst fetch` downloads every `@preview/name:version` spec mentioned in
+// the project's entries, with the packages they depend on; `helia typst fetch
+// @preview/cetz:0.4.2` fetches one. With `[externs] allow-network = true` a
+// missing package is downloaded on first use; otherwise it is an immediate
+// E-PACKAGE diagnostic naming the package and the fetch command, never a
+// hang. Results are cached in the store like every extern.
+//
+// `$...$` in an entry is plain typst math (the `typst-math` extern) with no
+// package imports (the entry's own bindings expand as math macros, see
+// docs/manual/language.md): package math functions (physica's `dv`, unify's `unit`, ...) are
+// only available inside a `typst` island:
+//
+//   #typst(imports: ("@preview/physica:0.9.8": "*"), ```$ dv(f, x) = f'(x) $```)
+//
+// PDF export includes the fragment's source verbatim, so islands are
+// typeset by typst natively there.
+#helia.meta(title: [The typst extern], tags: ("base", "extern"))
+
+/// The in-process extern: `typst-fragment(src: "...")`.
+#let typst-fragment = helia.extern(
+  name: "typst",
+  args: (src: "string"),
+  returns: "svg",
+  run: "typst",
+  trusted: true,
+  version: "typst-2",   // bump when the in-process prelude changes (cached results)
+)
+
+/// One `#import` line: `names` is `"*"`, a name, or an array of names.
+#let _import-line(spec, names) = {
+  let names = if type(names) == array { names.join(", ") } else { names }
+  "#import \"" + spec + "\": " + names
+}
+
+/// `typst(body, imports: none, preamble: none)`: render `body` (a raw block or a
+/// string of typst markup) with the in-process typst compiler.
+///
+/// - `imports`: package imports to prepend, either an array of specs (each
+///   imported with `*`) or a dictionary from spec to the names to import
+///   (`"*"`, a name, or an array of names).
+/// - `preamble`: typst source (string or raw block) inserted after the imports (set rules, helper
+///   definitions shared by several islands).
+#let typst(body, imports: none, preamble: none) = {
+  let src = if type(body) == str { body } else { body.text }
+  let lines = if imports == none {
+    ()
+  } else if type(imports) == dictionary {
+    imports.pairs().map(p => _import-line(p.at(0), p.at(1)))
+  } else {
+    imports.map(spec => _import-line(spec, "*"))
+  }
+  if preamble != none {
+    lines.push(if type(preamble) == str { preamble } else { preamble.text })
+  }
+  lines.push(src)
+  typst-fragment(src: lines.join("\n"))
+}

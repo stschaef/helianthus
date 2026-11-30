@@ -1,0 +1,22 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "A button that counts: ",
+                ),
+                Widget {
+                    name: Symbol("counter"),
+                    props: {
+                        "start": 1,
+                    },
+                    slot: None,
+                },
+            ],
+        ),
+    ],
+)

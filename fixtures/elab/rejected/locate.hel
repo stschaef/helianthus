@@ -1,0 +1,2 @@
+// span: locate
+#locate(loc => loc)

@@ -1,0 +1,14 @@
+// A remote Forester forest, declared once and imported where it is used.
+#import "@base/external": external-site
+#helia.meta(title: [The JMS project], tags: ("demo", "external"))
+
+#let jms = external-site(
+  name: "jms",
+  base-url: "https://project.example",
+  format: "forester",
+  theme: (badge: "jms", accent: "#8c2d5a"),
+  license: "CC BY 4.0",
+)
+
+Trees of #link("https://project.example")[project.example] are linked and
+transcluded with `jms.link`, `jms.transclude` and `jms.title`.

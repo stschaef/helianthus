@@ -1,0 +1,14 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Morphism parser presheaf proof parser lo], tags: ("category-theory", "parsing",), date: "2026-08-04")
+
+Category model presheaf topos theorem parser topos monad proof logic presheaf cubical syntax functor fibration theorem model. Grammar type path colimit lemma parser monad fibration.
+
+Object logic proof colimit category cubical term monad logic syntax limit action. Colimit sheaf type homotopy interpretation theorem proof theorem proof fibration interpretation monad semantic action semantic action functor. We have $integral_0^1 x dif x$.
+
+Sheaf object colimit homotopy theorem limit logic semantic adjoint grammar adjoint. Parser path theorem object adjoint parser proof morphism functor category. See @syn-00HK. A #term[presheaf] appears.
+
+Topos model semantic proof morphism logic sheaf colimit presheaf type path logic monad lemma sheaf. Type limit logic interpretation monad category homotopy grammar category. See @syn-004Q.
+
+#for r in helia.query("?X -: tag ?X \"cubical\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

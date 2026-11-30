@@ -1,0 +1,11 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% Local rules defining a derived relation, then a query over it.\nactive ?X <- todo ?X \"pending\" _\nactive ?X <- todo ?X \"in-progress\" _\n\n?X -: active ?X, tag ?X \"project-b\"\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+--------
+@ex-0004
+@ex-0005
+@ex-0012
+(3 rows)

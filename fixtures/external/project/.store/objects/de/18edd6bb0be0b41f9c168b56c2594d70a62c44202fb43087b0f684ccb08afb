@@ -1,0 +1,13 @@
+{
+  "source": "wikipedia",
+  "page": "Adjoint functors",
+  "url": "https://en.wikipedia.org/api/rest_v1/page/html/Adjoint_functors",
+  "final_url": "https://ncatlab.org/api/rest_v1/page/html/Adjoint_functors",
+  "fetched": "2026-09-25",
+  "status": 200,
+  "content_type": "text/html",
+  "etag": null,
+  "last_modified": null,
+  "raw": "8667f58748ff28b986550a1723c3c1448ab47b5fcf855ef450bfb36e82591c3a",
+  "bytes": 4244
+}

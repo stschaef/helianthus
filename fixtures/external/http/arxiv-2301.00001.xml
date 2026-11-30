@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <id>https://arxiv.org/api/query-fixture</id>
+  <title>arXiv Query: search_query=&amp;id_list=2301.00001</title>
+  <updated>2023-01-02T00:00:00Z</updated>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <entry>
+    <id>http://arxiv.org/abs/2301.00001v2</id>
+    <updated>2023-02-10T12:00:00Z</updated>
+    <published>2023-01-01T18:30:00Z</published>
+    <title>Graded Monads and
+      Effect Systems for Everyone</title>
+    <summary>  We study graded monads.
+  They are everywhere.  </summary>
+    <author><name>Ada Lovelace</name></author>
+    <author><name>Émile Borel</name></author>
+    <arxiv:doi>10.1145/9999999</arxiv:doi>
+    <arxiv:journal_ref>Proc. ACM Program. Lang. 7 (2023)</arxiv:journal_ref>
+    <link href="http://arxiv.org/abs/2301.00001v2" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2301.00001v2" rel="related" type="application/pdf"/>
+    <arxiv:primary_category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+</feed>

@@ -1,0 +1,30 @@
+#import "@base/literate": chunk
+#helia.meta(title: [Doubling and greeting], tags: ("agda", "literate"))
+
+Doubling, by recursion on the unary naturals:
+
+#chunk(name: "double")[```agda
+double : Nat → Nat
+double zero = zero
+double (suc n) = suc (suc (double n))
+```]
+
+Agda's builtin `IO` has no primitives, so output goes through postulates
+compiled to JavaScript by the JS backend:
+
+#chunk(name: "io")[```agda
+postulate putStrLn : String → IO ⊤
+{-# COMPILE JS putStrLn = s => cb => { process.stdout.write(s + "\n"); cb(0); } #-}
+
+postulate showNat : Nat → String
+{-# COMPILE JS showNat = n => n.toString() #-}
+
+greet : Nat → String
+greet n = primStringAppend "hello, " (primStringAppend (showNat n) "!")
+```]
+
+A second piece of ⟨imports⟩, appended after the one in #link("lit-0001"):
+
+#chunk(name: "imports")[```agda
+open import Agda.Builtin.Bool
+```]

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "helia-daemon/notifications.json",
+  "title": "notifications",
+  "description": "Server-to-client notifications after watch.subscribe (on the socket: JSON-RPC notifications {jsonrpc, method, params}; over HTTP: server-sent events on /api/events with `event: <method>` and `data: <params>`).",
+  "notifications": {
+    "ready": { "$ref": "#/$defs/BuildEvent" },
+    "rebuilt": { "$ref": "#/$defs/BuildEvent" },
+    "diagnostics": {
+      "type": "object",
+      "description": "The complete current diagnostics of one entry (id) or of no entry (id null). Empty items clear earlier ones.",
+      "required": ["id", "path", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": ["string", "null"] },
+        "path": { "type": ["string", "null"] },
+        "items": { "$ref": "defs.json#/$defs/Diagnostics" }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["message"],
+      "additionalProperties": false,
+      "properties": { "message": { "type": "string" } }
+    },
+    "render.fragments.progress": {
+      "type": "object",
+      "description": "Sent on the connection of a render.fragments request with stream: true (no watch.subscribe needed): SVGs of deferred fragments, keyed by hash, in batches; the last has done: true. Stops early when a newer request for the same buffer arrives.",
+      "required": ["buffer", "version", "items", "done"],
+      "additionalProperties": false,
+      "properties": {
+        "buffer": { "type": "string" },
+        "version": { "type": "integer" },
+        "items": { "type": "array", "items": { "$ref": "defs.json#/$defs/RenderedFragment" } },
+        "done": { "type": "boolean" }
+      }
+    },
+    "subscribed": {
+      "type": "object",
+      "description": "SSE only: the first event of /api/events.",
+      "required": ["ready"],
+      "properties": { "ready": { "type": "boolean" } }
+    }
+  },
+  "$defs": {
+    "BuildEvent": {
+      "type": "object",
+      "required": ["profile", "ids", "changed", "pages", "written", "errors", "warnings", "ms", "cause"],
+      "additionalProperties": false,
+      "properties": {
+        "profile": { "type": "string" },
+        "ids": { "type": "array", "items": { "type": "string" }, "description": "Entries whose pages were rewritten." },
+        "changed": { "type": "array", "items": { "type": "string" }, "description": "Changed paths, relative to the project root." },
+        "pages": { "type": "integer", "minimum": 0 },
+        "written": { "type": "integer", "minimum": 0 },
+        "errors": { "type": "integer", "minimum": 0 },
+        "warnings": { "type": "integer", "minimum": 0 },
+        "ms": { "type": "number", "minimum": 0 },
+        "cause": { "enum": ["watch", "request"] }
+      }
+    }
+  }
+}

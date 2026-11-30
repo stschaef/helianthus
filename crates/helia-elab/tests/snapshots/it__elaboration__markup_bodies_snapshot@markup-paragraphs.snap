@@ -1,0 +1,22 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "First paragraph, with two lines joined by a space.",
+                ),
+            ],
+        ),
+        Paragraph(
+            [
+                Text(
+                    "Second paragraph.",
+                ),
+            ],
+        ),
+    ],
+)

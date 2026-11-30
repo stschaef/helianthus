@@ -1,0 +1,18 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="widget">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0016" data-kind="widget">
+<h2 class="helia-heading"><span class="helia-taxon">Widget.</span> Counter</h2>
+</header>
+<div class="helia-widget-info" data-widget="counter">Widget <span class="helia-widget-name"><code class="helia-raw-inline">counter</code></span>. Used on: <a class="helia-entry-link" data-entry="bas-0016" href="/bas-0016.html">Counter</a></div>
+<div class="helia-body">
+<p>A button that counts: <span class="helia-widget" data-props="{&quot;start&quot;:2}" data-widget="counter"></span></p>
+</div>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0016</span> <span class="helia-kind">widget</span></div>
+</div>
+</div>

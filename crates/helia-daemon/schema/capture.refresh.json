@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "capture.refresh",
+  "description": "Fetch remote capture sources (or one source) and re-resolve branches; rebuilds when anything changed.",
+  "mutating": true,
+  "params": { "type": ["object", "array", "null"], "properties": { "source": { "type": ["string", "null"] } } },
+  "result": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["source", "branch", "old", "new"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "branch": { "type": "string" },
+        "old": { "type": ["string", "null"] },
+        "new": { "type": "string" }
+      }
+    }
+  }
+}

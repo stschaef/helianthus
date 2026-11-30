@@ -1,0 +1,4 @@
+#helia.meta(title: [Self])
+#assert.eq(helia.self.id, "helia-self-target-date")
+#assert.eq(helia.target, "html")
+#assert.eq(type(helia.date.today()), datetime)

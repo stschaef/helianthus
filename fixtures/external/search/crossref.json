@@ -1,0 +1,14 @@
+{"status":"ok","message-type":"work-list","message":{"total-results":2,"items":[
+ {"DOI":"10.1145/3729281","type":"journal-article","title":["Linear Logic for Resource Semantics"],
+  "author":[{"given":"Ada","family":"Lovelace"},{"given":"Alan","family":"Turing"}],
+  "container-title":["Proceedings of the ACM on Programming Languages"],
+  "issued":{"date-parts":[[2025,6]]},"is-referenced-by-count":12,
+  "abstract":"<jats:p>We study linear logic as a logic of resources.</jats:p>",
+  "URL":"https://doi.org/10.1145/3729281",
+  "link":[{"URL":"https://dl.acm.org/doi/pdf/10.1145/3729281","content-type":"application/pdf"}]},
+ {"DOI":"10.1016/0304-3975(87)90045-4","type":"journal-article","title":["Linear logic"],
+  "author":[{"given":"Jean-Yves","family":"Girard"}],
+  "container-title":["Theoretical Computer Science"],
+  "issued":{"date-parts":[[1987]]},"is-referenced-by-count":4500,
+  "URL":"https://doi.org/10.1016/0304-3975(87)90045-4"}
+]}}

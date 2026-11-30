@@ -1,0 +1,10 @@
+#set heading(numbering: "1.")
+#set enum(numbering: "a)")
+#set list(marker: "*")
+#set raw(lang: "text")
+#set text(lang: "en")
+#set document(title: [Set rules], author: "helia")
+= Numbered
++ lettered
+- starred
+`plain`

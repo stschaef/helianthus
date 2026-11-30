@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# katex-to-html: LaTeX math on stdin -> KaTeX HTML on stdout.
+#
+# Used by the @base/katex extern. Input format: the first line is `%display`
+# or `%inline`; the rest (macro definitions, then the formula) is passed to
+# `katex` unchanged.
+#
+# Environment:
+#   FX_FAKE_TOOLS=1   do not run KaTeX; print a deterministic <span> derived
+#                     from the input's SHA-256, containing the escaped source.
+#   FX_KATEX          katex command (default: katex, from the `katex` npm
+#                     package; `npx katex` also works)
+set -euo pipefail
+
+IFS= read -r mode || true
+src=$(cat)
+
+case "$mode" in
+  %display) display=1 ;;
+  %inline) display=0 ;;
+  *) echo "katex-to-html: first line must be %display or %inline, got '$mode'" >&2; exit 2 ;;
+esac
+
+if [[ "${FX_FAKE_TOOLS:-}" == 1 || ",${FX_FAKE_TOOLS:-}," == *",katex,"* ]]; then
+  h=$(printf '%s\n%s' "$mode" "$src" | sha256sum | cut -c1-16)
+  esc=$(printf '%s' "$src" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g')
+  if [[ $display == 1 ]]; then cls="katex-display"; else cls="katex"; fi
+  printf '<span class="%s" data-fake="katex" data-hash="%s">%s</span>\n' "$cls" "$h" "$esc"
+  exit 0
+fi
+
+read -r -a katex_cmd <<< "${FX_KATEX:-katex}"
+if ! command -v "${katex_cmd[0]}" >/dev/null 2>&1; then
+  echo "katex-to-html: '${katex_cmd[0]}' not found on PATH (install the katex npm package)" >&2
+  exit 127
+fi
+args=()
+if [[ $display == 1 ]]; then args+=(--display-mode); fi
+printf '%s' "$src" | "${katex_cmd[@]}" "${args[@]}"

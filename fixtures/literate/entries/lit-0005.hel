@@ -1,0 +1,19 @@
+#import "@base/literate": chunk
+#helia.meta(title: [A literate shell script], tags: ("literate",))
+
+Shell scripts cannot run in a browser (they need a Unix), but they tangle
+like anything else. Line directives are on for `sh` by default.
+
+#chunk(file: "bin/count.sh")[```sh
+#!/bin/sh
+set -eu
+<<count>>
+```]
+
+#chunk(name: "count", order: 1)[```sh
+echo "lines: $(wc -l < "$1")"
+```]
+
+#chunk(name: "count")[```sh
+echo "counting $1"
+```]

@@ -1,0 +1,22 @@
+[project]
+entries = ["entries"]
+assets = ["assets"]
+store = ".store"
+base-url = "https://example.net"
+id-prefix = "min"
+default-visibility = "public"
+bibliography = ["refs/refs.bib"]
+citation-style = "ieee"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+allow-html = false
+
+[profiles.private]
+visibilities = ["public", "draft", "private"]
+output = "output/private"
+allow-html = true
+
+[theme]
+css = ["theme/recipe.css"]

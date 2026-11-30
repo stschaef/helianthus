@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.set",
+  "description": "Rewrite one field of the entry's helia.meta call by syntax tree, preserving all other formatting (inserting the field when absent). value is printed according to the field's declared type unless expr is true (then it is a typst expression inserted verbatim). Followed by a rebuild when the file changed.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id", "field", "value"],
+    "properties": {
+      "id": { "$ref": "defs.json#/$defs/EntryId" },
+      "field": { "type": "string" },
+      "value": { "type": ["string", "number", "boolean"] },
+      "expr": { "type": ["boolean", "null"] }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["path", "changed"],
+    "additionalProperties": false,
+    "properties": { "path": { "type": "string" }, "changed": { "type": "boolean" } }
+  }
+}

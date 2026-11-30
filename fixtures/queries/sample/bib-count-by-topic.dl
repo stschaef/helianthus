@@ -1,0 +1,5 @@
+% An aggregate: number of references per tag, ordered by tag.
+?T, ?N = count ?X -:
+  is-kind ?X "reference",
+  tag ?X ?T
+order by ?T

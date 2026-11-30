@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# helia-node: run the JavaScript program on stdin with Node.js; its stdout is
+# the extern's result (text, or JSON for `chunk(eval: true, results:
+# "value")` in @base/literate).
+#
+# Environment:
+#   HELIA_FAKE_TOOLS=1   do not run node; print `{"fake":"node","hash":"..."}`.
+#   HELIA_NODE           node command (default: node)
+set -euo pipefail
+
+code=$(cat)
+
+if [[ "${HELIA_FAKE_TOOLS:-}" == 1 || ",${HELIA_FAKE_TOOLS:-}," == *",node,"* ]]; then
+  printf '{"fake":"node","hash":"%s"}\n' "$(printf '%s' "$code" | sha256sum | cut -c1-16)"
+  exit 0
+fi
+
+node=${HELIA_NODE:-node}
+if ! command -v "$node" >/dev/null 2>&1; then
+  echo "helia-node: '$node' not found on PATH" >&2
+  exit 127
+fi
+printf '%s\n' "$code" | "$node" -

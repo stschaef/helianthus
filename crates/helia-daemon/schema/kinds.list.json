@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "kinds.list",
+  "description": "Every kind declared in the project or the base library, with fields, relations and skeletons.",
+  "mutating": false,
+  "params": { "$ref": "defs.json#/$defs/Empty" },
+  "result": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["name", "extends", "defined_in", "fields", "relations", "skeletons", "pdf_export"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "extends": { "type": ["string", "null"] },
+        "defined_in": { "type": ["string", "null"] },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "values", "optional", "default"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string", "description": "string, content, date, datetime, number, boolean, enum, entry-ref, asset-ref, list of T, any" },
+              "values": { "type": "array", "items": { "type": "string" } },
+              "optional": { "type": "boolean" },
+              "default": {}
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "columns"],
+            "additionalProperties": false,
+            "properties": { "name": { "type": "string" }, "columns": { "type": "array", "items": { "type": "string" } } }
+          }
+        },
+        "skeletons": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Skeleton name -> text." },
+        "pdf_export": { "type": "boolean" }
+      }
+    }
+  }
+}

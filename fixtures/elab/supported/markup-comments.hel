@@ -1,0 +1,3 @@
+Visible // a line comment
+text /* a block
+comment */ continues.

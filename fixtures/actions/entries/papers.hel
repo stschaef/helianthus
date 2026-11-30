@@ -1,0 +1,4 @@
+#import "@base/paper-search": paper-search
+#helia.meta(title: [Find papers])
+
+#paper-search(limit: 5)

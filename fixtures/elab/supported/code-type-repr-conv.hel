@@ -1,0 +1,6 @@
+#assert.eq(type(1), int)
+#assert.eq(repr((1, "a")), "(1, \"a\")")
+#assert.eq(str(42), "42")
+#assert.eq(int("7") + 1, 8)
+#assert.eq(float(1), 1.0)
+#assert.eq(type("x") == str, true)

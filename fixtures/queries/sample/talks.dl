@@ -1,0 +1,2 @@
+% is-kind includes kinds extending talk (base/rules.dl).
+?X -: is-kind ?X "talk"

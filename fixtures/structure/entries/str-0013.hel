@@ -1,0 +1,5 @@
+#import "@base/todo": todo
+#show: todo
+#helia.meta(title: [Logged], status: "done", log: ("2026-02-01T10:00",))
+
+Completed via log; see @str-0010.

@@ -1,0 +1,12 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% Date arithmetic: pending todos due within seven days of today, soonest first.\n?X, ?Due -:\n  todo ?X \"pending\" ?Due,\n  ?Due <= date-add today 7\norder by ?Due\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X       | ?Due
+---------+-----------
+@ex-0013 | 2026-09-01
+@ex-0008 | 2026-09-20
+@ex-0004 | 2026-09-30
+@ex-0001 | 2026-10-01
+(4 rows)

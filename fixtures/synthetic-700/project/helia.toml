@@ -1,0 +1,9 @@
+[project]
+entries = ["entries"]
+id-prefix = "syn"
+default-visibility = "public"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+allow-html = false

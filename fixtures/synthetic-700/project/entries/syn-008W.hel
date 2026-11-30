@@ -1,0 +1,16 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Interpretation interpretation presheaf l], tags: ("notes", "cubical",), date: "2026-06-13")
+
+Homotopy grammar term functor interpretation functor sheaf proof logic fibration. Interpretation presheaf monad object parser presheaf proof proof object fibration syntax grammar path path. See @syn-00GF.
+
+Semantic syntax interpretation parser theorem term semantic cubical action morphism model. Topos adjoint topos adjoint theorem functor adjoint cubical theorem homotopy. We have $f compose g$. A #term[syntax] appears.
+
+== Monad homotopy functor term pa
+
+Adjoint logic interpretation path cubical object category semantic topos. Interpretation sheaf grammar functor object cubical category sheaf grammar interpretation parser adjoint. A #term[object] appears.
+
+#helia.transclude("syn-003H")
+
+#for r in helia.query("?X -: tag ?X \"category-theory\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

@@ -1,0 +1,10 @@
+#emph[e] #strong[s] #raw("r", lang: "rust") #link("https://x.org")[x] #footnote[f] #linebreak()
+#heading(level: 2)[H]
+#list([a], [b])
+#enum([one], [two])
+#terms(([T], [D]))
+#quote(block: true, attribution: [A])[Q]
+#figure(table(columns: 2, [a], [b]), caption: [C])
+#image("pic.svg", alt: "a picture")
+#parbreak()
+#text(lang: "en")[text passes through]

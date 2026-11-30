@@ -1,0 +1,74 @@
+// @base/graph: an interactive force-directed graph of the project.
+//
+//   #import "@base/graph": graph
+//   #graph()                                       // every entry
+//   #graph(select: "tag ?X \"logic\"", edges: ("link", "cites"), height: 600)
+//
+// Nodes are the entries a Datalog body binding `?X` selects (default: every
+// non-base entry); edges are the `link`, `transclude` and `cites` facts
+// among them (the `graph-edge(from, to, type)` relation of base/rules.dl).
+// The data is computed at build time and passed as props, so the view works
+// on a static site; large props go to a sidecar file
+// (`[widgets] inline-props-limit`). The widget (`base/assets/graph.js`)
+// draws on a canvas: pan, zoom, drag, hover highlights neighbours, click
+// opens the entry; kind and tag filter chips, edge type toggles, a search
+// box, colours per kind from the `--helia-graph-<kind>` theme tokens, and a
+// list of the entries as the accessible fallback.
+//
+// The per-entry neighbourhood panel (1-2 hops) is part of `@base/note`'s
+// page layout, off by default: `graph: true` on an entry, or
+// `[graph] neighborhood = true` (or a list of kinds) in helia.toml.
+// `widget` + `source` emit widget-source(NAME, hash) whatever the kind; the
+// widget kind is not applied (no import of @base/widget, which imports
+// @base/note, which mounts this widget).
+#helia.meta(
+  title: [Graph view],
+  tags: ("base",),
+  widget: "base-graph",
+  source: helia.asset("@base/graph.js"),
+)
+
+#let _q(s) = "\"" + s + "\""
+
+/// Nodes `(id, title, kind, tags)` and edges `(from, to, type)` for the
+/// entries `select` binds to `?X`, as a props dictionary.
+#let graph-data(select: "entry ?X, not prefix ?X \"@base/\"", edges: ("link", "transclude", "cites")) = {
+  let nodes = (:)
+  for r in helia.query("?X, ?K -: " + select + ", kind ?X ?K\norder by ?X") {
+    nodes.insert(r.X, (id: r.X, title: r.X, kind: r.K, tags: ()))
+  }
+  for r in helia.query("?X, ?T -: " + select + ", title ?X ?T") {
+    if r.X in nodes { nodes.at(r.X).insert("title", r.T) }
+  }
+  for r in helia.query("?X, ?G -: " + select + ", tag ?X ?G\norder by ?G") {
+    if r.X in nodes { nodes.at(r.X).tags.push(r.G) }
+  }
+  let es = ()
+  for t in edges {
+    for r in helia.query("?A, ?B -: graph-edge ?A ?B " + _q(t) + "\norder by ?A, ?B") {
+      if r.A in nodes and r.B in nodes and r.A != r.B { es.push((r.A, r.B, t)) }
+    }
+  }
+  (nodes: nodes.values(), edges: es)
+}
+
+/// The static fallback (no JavaScript, PDF): the entries as links.
+#let _fallback(nodes) = if nodes.len() == 0 { [No entries.] } else {
+  list(..nodes.map(n => helia.link(n.id)))
+}
+
+/// Mount the graph view over the entries `select` binds to `?X`.
+#let graph(
+  select: "entry ?X, not prefix ?X \"@base/\"",
+  edges: ("link", "transclude", "cites"),
+  height: 520,
+  title: none,
+  seed: 1,
+) = {
+  let d = graph-data(select: select, edges: edges)
+  helia.widget(
+    "base-graph",
+    d + (height: height, title: title, seed: seed, mode: "full"),
+    _fallback(d.nodes),
+  )
+}

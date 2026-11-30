@@ -1,0 +1,32 @@
+#import "@base/literate": chunk
+#helia.meta(title: [Greeting, literately], tags: ("agda", "literate"))
+
+This entry and #link("lit-0002")[its sequel] are one literate Agda program:
+the module `Greet` is tangled to `Greet.agda`, type-checked by Agda, shown
+with Agda's own highlighting (click an identifier to go to its
+definition, even in another entry), and compiled to JavaScript so it runs
+in your browser.
+
+#chunk(file: "Greet.agda", run: true)[```agda
+module Greet where
+
+<<imports>>
+
+<<io>>
+
+<<double>>
+
+main : IO ⊤
+main = putStrLn (greet (double 21))
+```]
+
+The imports come from Agda's builtin modules; #link("lit-0002") adds one more.
+
+#chunk(name: "imports")[```agda
+open import Agda.Builtin.Nat
+open import Agda.Builtin.String
+open import Agda.Builtin.Unit
+open import Agda.Builtin.IO
+```]
+
+#include "lit-0002"

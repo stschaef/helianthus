@@ -1,0 +1,33 @@
+#helia.meta(title: [Queries], author: "stevenschaefer")
+
+#for r in helia.query(```
+?X -:
+  tag ?X "todo",
+  kind ?X "definition",
+  not tag ?X "icebox",
+  sort-date ?X ?D
+order by ?D desc
+```) {
+  helia.transclude(r.X, expanded: false)
+}
+
+#for r in helia.query(```
+active ?X <- tag ?X "urgent"
+?X -:
+  active ?X,
+  link ?X "markup",
+  sort-date ?X ?D
+order by ?D desc
+limit 5
+```) {
+  helia.transclude(r.X, expanded: false)
+}
+
+#for r in helia.query(```
+?X -:
+  meta ?X "taxon" "person",
+  sort-date ?X ?D
+order by ?D desc
+```) {
+  helia.transclude(r.X, expanded: false)
+}

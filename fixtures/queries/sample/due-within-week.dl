@@ -1,0 +1,5 @@
+% Date arithmetic: pending todos due within seven days of today, soonest first.
+?X, ?Due -:
+  todo ?X "pending" ?Due,
+  ?Due <= date-add today 7
+order by ?Due

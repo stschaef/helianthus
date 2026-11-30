@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ref.fetch_pdf",
+  "description": "The open-access PDF of a reference entry (arXiv, the landing page's citation_pdf_url, Unpaywall, then OpenAlex's and Semantic Scholar's copies checked against the title), written to <first asset dir>/<pdf-dir>/<id>.pdf, and the entry's pdf field set to its asset. An entry with a PDF is left alone unless force; a PDF already at that file is taken without fetching; from (an absolute path) takes a local file instead of fetching. The fetch runs without holding the project.",
+  "mutating": true,
+  "params": {
+    "type": [
+      "object",
+      "array"
+    ],
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "defs.json#/$defs/EntryId"
+      },
+      "force": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "from": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "email": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Unpaywall's address instead of [references] unpaywall-email."
+      }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": [
+      "status",
+      "pdf",
+      "path",
+      "source",
+      "notes",
+      "landing"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "status": {
+        "enum": [
+          "fetched",
+          "exists",
+          "none"
+        ]
+      },
+      "pdf": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The asset name."
+      },
+      "path": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The PDF's file."
+      },
+      "source": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "notes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "What was tried, when nothing was found."
+      },
+      "landing": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Where to look by hand, when nothing was found."
+      }
+    }
+  }
+}

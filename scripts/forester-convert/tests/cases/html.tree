@@ -1,0 +1,9 @@
+\title{HTML}
+\taxon{person}
+
+\xmlns:html{http://www.w3.org/1999/xhtml}
+\p{\<html:img>[src]{\route-asset{assets/headshot.jpeg}}[width]{250}{}}
+
+\<html:div>[class]{grid}{
+  \p{In a div with \<html:span>[style]{color: red}{a span}.}
+}

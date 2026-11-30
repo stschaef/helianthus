@@ -1,0 +1,7 @@
+#let rows = helia.query("?X -: tag ?X \"t\"", (X: "entry-ref"))
+#for r in rows [- #helia.link(r.X)
+]
+#let raw-rows = helia.query(```
+?X -: entry ?X
+```)
+#assert.eq(type(raw-rows), array)

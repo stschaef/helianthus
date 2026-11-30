@@ -1,0 +1,26 @@
+// Declares `bug`: extends a base kind (`todo`), so it inherits the `todo`
+// relation, the status/due/priority fields, the todo layout and its
+// skeletons (`default` is overridden, `with-due` inherited); it overrides
+// the default of `priority` and adds `component`.
+//
+// Relations: todo(entry, status, due), bug(entry, component).
+#helia.meta(title: [The bug kind], tags: ("kinds",))
+
+#let bug = helia.kind(
+  name: "bug",
+  extends: "todo",
+  fields: (
+    priority: (enum: ("low", "medium", "high"), default: "high"),
+    component: (type: "string", default: "core"),
+  ),
+  relations: (
+    bug: ("component",),
+  ),
+  skeletons: (
+    default: ```
+      #import "kin-0007": bug
+      #show: bug
+      #helia.meta(title: [$TITLE], component: "$CURSOR")
+      ```,
+  ),
+)

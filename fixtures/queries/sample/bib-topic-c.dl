@@ -1,0 +1,4 @@
+% A bibliography: references with one tag.
+?X -:
+  tag ?X "topic-c",
+  is-kind ?X "reference"

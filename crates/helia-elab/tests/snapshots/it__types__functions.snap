@@ -1,0 +1,19 @@
+---
+source: crates/helia-elab/tests/types.rs
+expression: types_of(& src)
+---
+a: int
+add: ('t0, y?: int) -> dynamic
+adder: ('t0, y?: int) -> dynamic
+apply: (('t0) -> 't1, 't0) -> 't1
+b: str
+c: dynamic
+compose: (('t0) -> 't1, ('t2) -> 't0) -> ('t2) -> 't1
+const: ('t0, 't1) -> 't0
+d: dynamic
+e: ('t0) -> 't0
+fact: (dynamic) -> dynamic
+id: ('t0) -> 't0
+inc: ('t0) -> dynamic
+twice: (('t0) -> 't0) -> ('t0) -> 't0
+variadic: (..dynamic) -> dynamic

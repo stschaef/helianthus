@@ -1,0 +1,10 @@
+#let (a, .., z) = (1, 2, 3, 4)
+#assert.eq((a, z), (1, 4))
+#let (x: px, y) = (x: 10, y: 20)
+#assert.eq(px + y, 30)
+#let (_, second) = (1, 2)
+#assert.eq(second, 2)
+#let p = 0
+#let q = 0
+#((p, q) = (5, 6))
+#assert.eq(p * q, 30)

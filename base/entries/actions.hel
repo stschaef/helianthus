@@ -1,0 +1,30 @@
+// @base/actions: actions shipped with helia (docs/manual/actions.md).
+//
+//   helia action run add-paper --param id=arXiv:2301.00001
+//
+// An action is a named callback with typed parameters whose `run` returns
+// project edits; the CLI, the daemon (`action.run`), Emacs (`helia-run-action`)
+// and widgets (`api.action`) run it. A project entry declaring an action of
+// the same name replaces the one here.
+#helia.meta(title: [Actions], tags: ("base",))
+
+/// Add a paper (an arXiv ID, a DOI or a publisher URL) as a `reference`
+/// entry with full metadata and its open-access PDF (`helia ref add`), then
+/// set its reading status and tags. Used by `@base/paper-search`. Needs
+/// `[actions] allow-network = true`.
+#let add-paper = helia.action(
+  name: "add-paper",
+  description: "Add a paper (arXiv ID, DOI or URL) as a reference entry, with its open-access PDF",
+  params: (
+    id: (type: "string", description: "arXiv:ID, doi:DOI or a URL"),
+    key: (type: "string", optional: true, description: "citation key (entry ID)"),
+    reading: (type: "string", optional: true, description: "to-read, reading or read"),
+    tags: (type: "list", optional: true),
+  ),
+  permission: "network",
+  run: p => (
+    (op: "ref.add", id: p.id, key: p.key, bind: "paper"),
+    if p.reading != none { (op: "set", id: "$paper", field: "reading", value: p.reading) },
+    if p.tags != none { (op: "set", id: "$paper", field: "tags", value: p.tags) },
+  ),
+)

@@ -1,0 +1,2 @@
+// span: counter
+#counter(heading).display()

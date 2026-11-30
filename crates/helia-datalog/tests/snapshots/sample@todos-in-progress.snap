@@ -1,0 +1,11 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% Todos with one status, any due date.\n?X -: todo ?X \"in-progress\" _\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+--------
+@ex-0002
+@ex-0005
+@ex-0012
+(3 rows)

@@ -1,0 +1,3 @@
+#let a = helia.asset("pic.svg")
+#assert.eq(a.name, "pic.svg")
+#image("pic.svg")

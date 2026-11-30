@@ -1,0 +1,10 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% is-kind includes kinds extending talk (base/rules.dl).\n?X -: is-kind ?X \"talk\"\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+-------
+@talk-a
+@talk-b
+(2 rows)

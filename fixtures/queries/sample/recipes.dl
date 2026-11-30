@@ -1,0 +1,2 @@
+% A kind filter.
+?X -: is-kind ?X "recipe"

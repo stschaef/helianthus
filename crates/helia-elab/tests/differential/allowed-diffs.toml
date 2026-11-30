@@ -1,0 +1,34 @@
+# Intentional differences between our evaluator and typst 0.15.1 on the
+# differential corpus (tests/differential/corpus.txt).
+#
+# `program` must be the corpus line exactly (including any ` ||| ` split).
+# The differential test fails if a listed program stops differing, so remove
+# entries once the behaviour converges.
+
+[[diff]]
+program = 'type(regex("a"))'
+reason = "we have no `regex` type; a regex is represented as a function value"
+
+[[diff]]
+program = "datetime(hour: 1, minute: 2, second: 3)"
+reason = "time-only datetimes are unsupported (E-UNSUPPORTED); project dates always carry a date"
+
+[[diff]]
+program = 'toml("d = 03:04:05") ||| toml(bytes("d = 03:04:05"))'
+reason = "TOML local times would decode to a time-only datetime, which we do not support; we keep the string"
+
+[[diff]]
+program = "datetime(year: 2024, month: 3, day: 5) - datetime(year: 2024, month: 3, day: 1)"
+reason = "we have no `duration` type, so datetime subtraction is unsupported"
+
+[[diff]]
+program = "calc.atan2(1, 1)"
+reason = "we have no angles; inverse trigonometric functions return floats (radians)"
+
+[[diff]]
+program = 'json(bytes("1"))'
+reason = "we have no `bytes` type or file loading; data functions take the data string directly"
+
+[[diff]]
+program = 'json.decode("[1]")'
+reason = "data functions take the data string directly, so we keep the `.decode` spelling (removed in typst 0.15) as an alias"

@@ -1,0 +1,53 @@
+---
+source: crates/helia-render/tests/transclusion.rs
+expression: normalize_html(&r.body_html)
+---
+<p>root intro</p>
+<section class="helia-transclusion" data-depth="1" data-entry="a">
+<details open>
+<summary class="helia-transclusion-summary"><h2 class="helia-transclusion-title" id="a"><span class="helia-number">1</span> <span class="helia-title">Chapter A</span>&nbsp;<a class="helia-slug" href="/a.html">a</a></h2></summary>
+<div class="helia-transclusion-body">
+<section class="helia-heading-section" data-level="2">
+<details open>
+<summary class="helia-heading-summary"><h3 class="helia-heading">A heading</h3>
+</summary>
+<div class="helia-heading-body">
+<p>a body</p>
+<section class="helia-transclusion" data-depth="2" data-entry="b">
+<details open>
+<summary class="helia-transclusion-summary"><h3 class="helia-transclusion-title" id="b"><span class="helia-number">1.1</span> <span class="helia-title">Section B</span>&nbsp;<a class="helia-slug" href="/b.html">b</a></h3></summary>
+<div class="helia-transclusion-body">
+<section class="helia-heading-section" data-level="3">
+<details open>
+<summary class="helia-heading-summary"><h4 class="helia-heading">B heading</h4>
+</summary>
+<div class="helia-heading-body">
+<p>b body</p>
+</div>
+</details>
+</section>
+</div>
+</details>
+</section>
+<section class="helia-transclusion" data-depth="2" data-entry="c">
+<details open>
+<summary class="helia-transclusion-summary"><h3 class="helia-transclusion-title" id="c"><span class="helia-number">1.2</span> <span class="helia-title">Section C</span>&nbsp;<a class="helia-slug" href="/c.html">c</a></h3></summary>
+<div class="helia-transclusion-body">
+<p>c body</p>
+</div>
+</details>
+</section>
+</div>
+</details>
+</section>
+</div>
+</details>
+</section>
+<section class="helia-transclusion" data-depth="1" data-entry="d">
+<details open>
+<summary class="helia-transclusion-summary"><h2 class="helia-transclusion-title" id="d"><span class="helia-number">2</span> <span class="helia-title">Chapter D</span>&nbsp;<a class="helia-slug" href="/d.html">d</a></h2></summary>
+<div class="helia-transclusion-body">
+<p>d body</p>
+</div>
+</details>
+</section>

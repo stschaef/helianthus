@@ -1,0 +1,9 @@
+// Applies `paper` relying on every default.
+//
+// Expected facts: kind("kin-0003", "paper"), paper("kin-0003", "unsubmitted", "idea"),
+// visibility("kin-0003", "draft") (from default-visibility), no `coauthors` meta.
+#import "kin-0001": paper
+#show: paper
+#helia.meta(title: [An idea for a paper])
+
+Nothing written yet.

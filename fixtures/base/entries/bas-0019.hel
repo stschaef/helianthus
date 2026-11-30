@@ -1,0 +1,34 @@
+// One call of each base extern (answered by the fake toolchain in tests).
+#import "@base/latex": latex
+#import "@base/katex": katex
+#import "@base/graphviz": dot
+#import "@base/shell": shell
+#import "@base/python": python, python-json
+#import "@base/agda-check": agda-check
+#import "bas-0017": preamble
+#helia.meta(title: [Base externs], tags: ("fixture",))
+
+#let tikz(body) = latex(src: body.text, preamble: preamble.text)
+
+A commuting square:
+
+#tikz(```
+\begin{tikzcd} A \arrow[r] \arrow[d] & B \arrow[d] \\ C \arrow[r] & D \end{tikzcd}
+```)
+
+KaTeX, inline: #katex("\\mathcal{C}(A, B)").
+
+#dot(```
+digraph { q0 -> q1 [label="a"]; q1 -> q0 [label="b"] }
+```)
+
+The shell says #shell(`echo hello`).trim().
+
+Python says #python(`print(6 * 7)`).trim(); as data,
+#python-json(`import json; print(json.dumps({"n": 3}))`).at("n", default: 0) items.
+
+#agda-check(```agda
+module Unit where
+data ⊤ : Set where
+  tt : ⊤
+```)

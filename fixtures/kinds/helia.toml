@@ -1,0 +1,8 @@
+# Kind inheritance, schemas, defaults, skeletons and relation projection.
+# Entries under invalid/ are not an entries root: each must produce the
+# diagnostic named in its header when elaborated on its own.
+[project]
+entries = ["entries"]
+assets = ["assets"]
+id-prefix = "kin"
+default-visibility = "draft"

@@ -1,0 +1,7 @@
+// Emits widget-source("counter", <hash of counter.js>).
+#import "@base/widget": widget
+#show: widget
+#helia.meta(title: [Counter], widget: "counter", source: helia.asset("counter.js"))
+#let counter(start: 0) = helia.widget("counter", (start: start))
+
+A button that counts: #counter(start: 2)

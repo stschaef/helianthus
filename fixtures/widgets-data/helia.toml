@@ -1,0 +1,33 @@
+# Widgets with persistent data (docs/manual/widgets.md, "Persistent data"):
+# the @base/library, @base/agenda and @base/counter widgets, large props in
+# a sidecar, calendar.ics. Pin HELIA_TODAY=2026-09-24 in tests.
+[project]
+entries = ["entries"]
+assets = ["assets"]
+store = ".store"
+base-url = "https://example.net/project"
+id-prefix = "wd"
+default-visibility = "public"
+author = "helia"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+allow-html = false
+
+[profiles.private]
+visibilities = ["public", "draft", "private"]
+output = "output/private"
+allow-html = true
+
+[build]
+default-profile = "public"
+
+[widgets]
+# Small, so the library's props (every reference) go to a sidecar file.
+inline-props-limit = 1024
+
+[calendar]
+query = '?X -: kind ?X "daily"'
+include-done = false
+name = "Widget fixture"

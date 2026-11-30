@@ -1,0 +1,12 @@
+#import "@base/todo": todo
+#show: todo
+// The metadata call below has comments and unusual spacing on purpose.
+#helia.meta(
+    title   : [Odd   *spacing*],   // keep this comment
+  status:"pending" ,  /* and this one */
+        due: "2026-10-01",
+	priority:   "low",
+	author: "Someone",
+)
+
+Body text with #strong[markup] stays   exactly as is.

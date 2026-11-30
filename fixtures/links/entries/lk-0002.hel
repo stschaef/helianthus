@@ -1,0 +1,2 @@
+#helia.meta(title: [Second entry])
+Nothing but a #link("bogus:thing") and a #link("Mailto:x@y.z").

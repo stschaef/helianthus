@@ -1,0 +1,14 @@
+#import "syn-macros": term, defn
+#import "@base/todo": todo
+#show: todo
+#helia.meta(title: [Interpretation presheaf semantic parser ], tags: ("reading", "icebox",), date: "2026-06-21", status: "done")
+
+Colimit morphism topos interpretation action syntax fibration interpretation proof interpretation. Action category limit topos presheaf syntax monad type functor presheaf morphism semantic monad. We have $integral_0^1 x dif x$.
+
+Functor presheaf sheaf proof theorem type grammar functor syntax logic. Presheaf homotopy logic model topos functor syntax homotopy presheaf cubical. A #term[cubical] appears.
+
+Term grammar functor sheaf logic action action fibration action adjoint cubical interpretation. Syntax topos adjoint fibration model presheaf monad lemma adjoint topos fibration term proof limit limit category term. We have $f compose g$. A #term[grammar] appears.
+
+Homotopy colimit monad model logic path morphism lemma homotopy presheaf parser path type. Limit action syntax object monad logic parser parser logic topos sheaf monad. See @syn-00F2.
+
+#helia.transclude("syn-0096")

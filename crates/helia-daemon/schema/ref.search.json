@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ref.search",
+  "description": "Search arXiv, Crossref, OpenAlex, Semantic Scholar and DBLP in parallel (one request each), merge by DOI, arXiv ID and normalized title, rank (title match, citations, recency, agreement, open PDF) and return at most limit hits (default 10). Read-only; allowed over HTTP (the paper-search widget uses it for the APIs browsers cannot reach). A failing source is reported in sources, not as an error. [references] contact-email, when set, is sent to Crossref and OpenAlex as mailto.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["query"],
+    "properties": {
+      "query": { "type": "string" },
+      "limit": { "type": ["integer", "null"], "minimum": 0 },
+      "sources": { "type": ["array", "null"], "items": { "enum": ["arxiv", "crossref", "openalex", "semanticscholar", "dblp"] } }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["query", "hits", "sources"],
+    "additionalProperties": false,
+    "properties": {
+      "query": { "type": "string" },
+      "hits": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["title", "authors", "venue", "year", "abstract", "doi", "arxiv", "url", "pdf", "citations", "sources", "input", "score"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "authors": { "type": "array", "items": { "type": "string" } },
+            "venue": { "type": ["string", "null"] },
+            "year": { "type": ["integer", "null"] },
+            "abstract": { "type": ["string", "null"] },
+            "doi": { "type": ["string", "null"] },
+            "arxiv": { "type": ["string", "null"] },
+            "url": { "type": ["string", "null"] },
+            "pdf": { "type": ["string", "null"] },
+            "citations": { "type": ["integer", "null"] },
+            "sources": { "type": "array", "items": { "type": "string" } },
+            "input": { "type": "string" },
+            "score": { "type": "number" }
+          }
+        }
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "status", "count", "ms"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "status": { "enum": ["ok", "error"] },
+            "count": { "type": "integer", "minimum": 0 },
+            "error": { "type": "string" },
+            "ms": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

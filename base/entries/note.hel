@@ -1,0 +1,530 @@
+// @base/note: the root kind, and the page furniture every base kind reuses.
+//
+// Every other base kind extends `note` and most of them reuse `page-layout`
+// unchanged: the kind label shown in the header is derived from the entry's
+// kind name (or its `taxon` field), so a kind that only adds fields needs no
+// layout of its own.
+//
+// Page furniture is built from `helia.group(role, body, ..attrs)` (a
+// `Block::Group`) and `helia.span(role, body, ..attrs)` (an `Inline::Span`),
+// never from `helia.html`, so layouts work under the `public` profile.
+// HTML: `<div class="helia-ROLE">` / `<span class="helia-ROLE">` (the roles `header`,
+// `footer`, `article`, `nav`, `aside`, `section` print as those elements); attributes print as `data-KEY`.
+// PDF: groups and spans print their body only.
+//
+// Roles used here: page, article, identity, toc,
+// header, meta, body, references, definitions, def, def-head, backlinks,
+// related, footer, entry, env;
+// spans: taxon, date, author, tags, tag, visibility, id, kind, path, def-name,
+// def-kind, def-signature. References, definitions, backlinks and related
+// entries are `collapsible` groups (their heading is the summary).
+#helia.meta(title: [The note kind and the base page layout], tags: ("base",))
+
+// ------------------------------------------------------------------ helpers
+
+/// A string literal for a Datalog program: `"id"`.
+#let q(s) = "\"" + s + "\""
+
+/// `ids` newest first: by `sort-date` (base/rules.dl: a date, or a partial
+/// date, as YYYYMMDD), undated last, ties by ID. The default order of every
+/// list of works (backlinks, cited by, a venue's papers, ...).
+#let newest-first(ids) = {
+  // One small query per entry, not one over every entry: a page then depends
+  // only on the dates of what it lists, so adding an entry elsewhere does not
+  // re-render it.
+  let key(x) = {
+    let r = helia.query("?D -: sort-date " + q(x) + " ?D")
+    let d = if r.len() > 0 { r.at(0).D } else { 0 }
+    if type(d) == int { d } else if type(d) == datetime { d.year() * 10000 + d.month() * 100 + d.day() } else { 0 }
+  }
+  ids.map(x => (x, key(x))).sorted(key: p => (-p.at(1), p.at(0))).map(p => p.at(0))
+}
+
+/// "theorem" -> "Theorem", "extern-preamble" -> "Extern preamble".
+#let capitalize(s) = if s.len() == 0 { s } else { upper(s.first()) + s.slice(1).replace("-", " ") }
+
+/// The label shown before an entry's title, or `none` for plain notes.
+/// A `taxon` field (a free-form kind label) wins over the kind name.
+#let kind-label(entry) = {
+  let taxon = entry.meta.at("taxon", default: none)
+  if taxon != none and taxon != "" {
+    capitalize(taxon)
+  } else if entry.kind == "note" {
+    none
+  } else {
+    capitalize(entry.kind)
+  }
+}
+
+/// Dates are shown as YYYY-MM-DD; a date that is still a string is shown as is.
+#let fmt-date(d) = if type(d) == datetime { d.display("[year]-[month]-[day]") } else { str(d) }
+
+/// One person: when an entry with that ID exists and has a title (Forester's
+/// `\author{id}` convention), a link to it showing its title; else the name.
+/// One memoized query per distinct name, shared by every page.
+#let fmt-person(name) = {
+  let rows = if type(name) == str { helia.query("?T -: title " + q(name) + " ?T\nlimit 1") } else { () }
+  if rows.len() > 0 { helia.link(name, rows.first().T) } else { [#name] }
+}
+
+/// One author or a list of authors, as inline content (see `fmt-person`).
+#let fmt-authors(a) = if type(a) == array { a.map(fmt-person).join([, ]) } else { fmt-person(a) }
+
+/// The page title: the entry's title, or its ID when it has none.
+#let title-of(entry) = if entry.title == none { [#entry.id] } else { entry.title }
+
+/// A "Download" link to a PDF asset that saves it under a readable name
+/// rather than its content hash: the asset's file name (`pdfs/x.pdf` saves
+/// as `x.pdf`), else `<id>.pdf`. HTML only; `none` for anything but a
+/// published PDF asset (not when the profile withholds it).
+#let pdf-download(asset, id) = {
+  let shown = (
+    type(asset) == dictionary and asset.at("url", default: "") != "" and not helia.withheld(asset)
+      and asset.at("mime", default: "") == "application/pdf"
+  )
+  if helia.target == "html" and shown {
+    let name = asset.at("name", default: "").split("/").last()
+    let name = if name == "" { id + ".pdf" } else { name }
+    helia.span("download", [Download], href: asset.url, download: name)
+  }
+}
+
+// ------------------------------------------------------------------ pieces
+
+/// The metadata line under the title: date, authors, tags, visibility. A
+/// kind with a `byline` (`@base/template`) decides it: the line reads authors,
+/// then the byline (standing for the date and the descriptive fields), then
+/// tags and visibility; its links have a row of their own. (Listings show the
+/// byline alone.)
+#let meta-line(entry, links: none) = {
+  let m = entry.meta
+  let items = ()
+  let byline = entry.at("byline", default: none)
+  let d = m.at("date", default: none)
+  let a = m.at("author", default: none)
+  let show-authors = (
+    a != none and a != "" and a != () and m.at("show-author", default: true) != false
+  )
+  if byline != none {
+    if show-authors { items.push(helia.span("author", fmt-authors(a))) }
+    items.push(helia.span("byline", byline))
+  } else if d != none {
+    items.push(helia.span("date", fmt-date(d)))
+  } else if type(m.at("year", default: none)) == int {
+    // A partial date (references): year, or year-month.
+    let mo = m.at("month", default: none)
+    let s = str(m.year) + if type(mo) == int { "-" + (if mo < 10 { "0" } else { "" }) + str(mo) } else { "" }
+    items.push(helia.span("date", [#s]))
+  }
+  if byline == none and show-authors {
+    items.push(helia.span("author", fmt-authors(a)))
+  }
+  let c = m.at("contributors", default: none)
+  if byline == none and c != none and c != () {
+    items.push(helia.span("contributors", [with #fmt-authors(c)]))
+  }
+  // A `pdf` asset (kept from Forester's `\meta{pdf}{\route-asset{..}}`).
+  let pdf = m.at("pdf", default: none)
+  let shown-pdf = type(pdf) == dictionary and pdf.at("url", default: "") != "" and not helia.withheld(pdf)
+  if byline == none and shown-pdf {
+    items.push(helia.span("pdf", link(pdf.url, [PDF])))
+    let dl = pdf-download(pdf, entry.id)
+    if dl != none { items.push(helia.span("pdf-download", dl)) }
+  }
+  // Common descriptive metadata (Forester's default theme prints these too):
+  // text or content fields, then web addresses.
+  for key in ("position", "institution", "venue", "source") {
+    if byline != none { break }
+    let v = m.at(key, default: none)
+    if v != none and v != "" { items.push(helia.span(key, [#v])) }
+  }
+  // `nlab: "Day convolution"`: the nLab's article of that name, linked (not copied)
+  let nlab = m.at("nlab", default: none)
+  if byline == none and type(nlab) == str and nlab != "" {
+    items.push(helia.span("nlab", link("https://ncatlab.org/nlab/show/" + nlab.replace(" ", "+"), [nLab])))
+  }
+  for (key, label, prefix) in (
+    ("external", [link], ""),
+    ("slides", [slides], ""),
+    ("video", [video], ""),
+    ("doi", [doi], "https://doi.org/"),
+    ("orcid", [ORCID], "https://orcid.org/"),
+  ) {
+    if byline != none { break }
+    let v = m.at(key, default: none)
+    // A reference shows its DOI in the bibliographic block instead.
+    if type(v) == str and v != "" and not (key == "doi" and entry.kind == "reference") {
+      items.push(helia.span(key, link(prefix + v, label)))
+    }
+  }
+  let tags = m.at("tags", default: none)
+  if tags != none and tags.len() > 0 {
+    // a tag with a page (the entry `tag-<name>`) links to it
+    let chip(t) = {
+      let page = "tag-" + t
+      helia.span("tag", if helia.entry(page) != none { helia.link(page, [#t]) } else { [#t] }, tag: t)
+    }
+    items.push(helia.span("tags", tags.map(chip).join([ ])))
+  }
+  let v = m.at("visibility", default: none)
+  if v != none and v != "public" { items.push(helia.span("visibility", [#v], level: v)) }
+  // A kind's link fields (`@base/template`), last.
+  if links != none { items.push(helia.span("entry-links", links)) }
+  if items.len() > 0 { helia.group("meta", items.join([ · ])) }
+}
+
+/// The header: kind label, title, metadata line (ending with `links`, when
+/// given).
+#let entry-header(entry, links: none) = {
+  let label = kind-label(entry)
+  helia.group("header", {
+    if label != none {
+      [= #helia.span("taxon", [#label.]) #title-of(entry)]
+    } else {
+      [= #title-of(entry)]
+    }
+    meta-line(entry, links: links)
+  }, entry: entry.id, kind: entry.kind)
+}
+
+/// A nested list of table-of-contents items (dicts with `entry`, `label`,
+/// `level`, `title`, `anchor`, `children`). Each item links in-page to
+/// `#anchor`, the id the HTML backend prints for that heading or
+/// transclusion on this page, so following the contents scrolls (and
+/// unfolds) rather than leaving the page.
+#let toc-list(items) = list(..items.map(it => {
+  link("#" + it.anchor, it.title)
+  if it.children.len() > 0 { toc-list(it.children) }
+}))
+
+/// The number of items in a table of contents, nested ones included.
+#let toc-count(items) = {
+  let n = 0
+  for it in items { n += 1 + toc-count(it.children) }
+  n
+}
+
+/// A compact, folded "Contents" disclosure at the top of the article, shown
+/// when the entry has at least `min` contents items. The entry's `toc` field
+/// overrides: `true` always shows it (when non-empty), `false` never does.
+#let toc-section(entry, min: 3) = {
+  let toc = entry.toc
+  let want = entry.meta.at("toc", default: auto)
+  if toc == none or toc.len() == 0 or want == false { return none }
+  if want != true and toc-count(toc) < min { return none }
+  helia.group("toc", {
+    [== Contents]
+    toc-list(toc)
+  }, collapsible: "true", open: "false")
+}
+
+/// The identity line at the foot of the page: ID, kind and source path.
+#let identity-line(entry) = helia.group("identity", {
+  helia.span("id", [#entry.id])
+  [ ]
+  helia.span("kind", [#entry.kind])
+  if entry.path != none {
+    [ ]
+    helia.span("path", [#entry.path])
+  }
+})
+
+/// This entry's reference list, if it cites anything the bibliography can
+/// format. `helia.references()` is `none` when there is nothing to list.
+#let references-section(entry) = {
+  let refs = helia.references()
+  if refs != none {
+    helia.group("references", {
+      [== References]
+      refs
+    }, collapsible: "true")
+  }
+}
+
+/// Context: the entries this one is transcluded into (as Forester shows
+/// them), so a reader who lands on a lemma sees what it is part of. Only
+/// entries the profile publishes, like every query.
+#let context-section(entry) = {
+  let parents = newest-first(helia.query("?P -: transclude ?P " + q(entry.id)).map(r => r.P).dedup())
+  let hidden = (:)
+  for r in helia.query("?X -: unlisted ?X") { hidden.insert(r.X, true) }
+  if entry.id not in hidden { parents = parents.filter(p => p not in hidden) }
+  if parents.len() > 0 {
+    helia.group("context", {
+      [== Context]
+      list(..parents.map(p => helia.link(p)))
+    }, collapsible: "true")
+  }
+}
+
+/// Entries that link to (or cite) this one.
+#let backlinks-section(entry, except: ()) = {
+  // `except`: entries shown elsewhere on the page (a reference's "Cited by")
+  let from = newest-first(helia.backlinks(entry.id).filter(b => b not in except))
+  // Unlisted entries (base/rules.dl) only show among unlisted entries.
+  let hidden = (:)
+  for r in helia.query("?X -: unlisted ?X") { hidden.insert(r.X, true) }
+  if entry.id not in hidden { from = from.filter(b => b not in hidden) }
+  if from.len() > 0 {
+    helia.group("backlinks", {
+      [== Backlinks]
+      list(..from.map(b => helia.link(b)))
+    }, collapsible: "true")
+  }
+}
+
+/// The entry's 1-2 hop neighbourhood in the graph of links, transclusions
+/// and citations, as a small `base-graph` widget (@base/graph). Off by
+/// default: on when the entry sets `graph: true`, or when `[graph]
+/// neighborhood` in helia.toml is `true` or a list containing the entry's
+/// kind (`graph: false` opts an entry out). At most `limit` nodes.
+#let neighborhood-section(entry, limit: 60) = {
+  let on = entry.meta.at("graph", default: none)
+  if on == none {
+    let s = helia.setting("graph-neighborhood")
+    on = s == true or (type(s) == array and entry.kind in s)
+  }
+  if on != true { return none }
+  let c = q(entry.id)
+  let ids = (entry.id,)
+  for r in helia.query("?B -: graph-adj " + c + " ?B\norder by ?B") {
+    if r.B not in ids and ids.len() < limit { ids.push(r.B) }
+  }
+  for r in helia.query("?C -: graph-adj " + c + " ?B, graph-adj ?B ?C\norder by ?C") {
+    if r.C not in ids and ids.len() < limit { ids.push(r.C) }
+  }
+  if ids.len() < 2 { return none }
+  let nodes = (:)
+  for id in ids { nodes.insert(id, (id: id, title: id, kind: "note", tags: ())) }
+  for rest in ("graph-adj " + c + " ?X", "graph-adj " + c + " ?B, graph-adj ?B ?X") {
+    for r in helia.query("?X, ?K -: " + rest + ", kind ?X ?K") {
+      if r.X in nodes { nodes.at(r.X).insert("kind", r.K) }
+    }
+    for r in helia.query("?X, ?T -: " + rest + ", title ?X ?T") {
+      if r.X in nodes { nodes.at(r.X).insert("title", r.T) }
+    }
+  }
+  for r in helia.query("?T -: title " + c + " ?T\nlimit 1") { nodes.at(entry.id).insert("title", r.T) }
+  nodes.at(entry.id).insert("kind", entry.kind)
+  let edges = ()
+  for prog in (
+    "?A, ?B, ?R -: graph-edge ?A ?B ?R, graph-adj " + c + " ?A",
+    "?A, ?B, ?R -: graph-edge ?A ?B ?R, graph-adj " + c + " ?B",
+  ) {
+    for r in helia.query(prog + "\norder by ?A, ?B, ?R") {
+      let e = (r.A, r.B, r.R)
+      if r.A in nodes and r.B in nodes and r.A != r.B and e not in edges { edges.push(e) }
+    }
+  }
+  helia.group("neighborhood", {
+    [== Neighbourhood]
+    helia.widget(
+      "base-graph",
+      (nodes: nodes.values(), edges: edges, mode: "neighborhood", focus: entry.id, height: 260),
+      list(..ids.slice(1).map(i => helia.link(i))),
+    )
+  }, collapsible: "true")
+}
+
+/// Entries sharing tags with this one, ranked by how specific the shared tags are. A tag weighs
+/// ln(`scale` / n), n the entries carrying it (this one included): a tag on a few entries says
+/// more than one on hundreds. An entry is listed when its shared tags weigh at least `min-score`
+/// (one tag on about `scale`/e^`min-score` entries or fewer, or several broader ones) and number
+/// at least `min-shared`; best first, at most `limit`, each with its shared tags, most specific
+/// first. Entries linked or citing either way are left out: those are the backlinks, the body's
+/// links, or (for references) the Cites section.
+#let related-section(entry, limit: 12, min-shared: 1, min-score: 4.0, scale: 1000) = {
+  let linked = (:)
+  for r in helia.query("?B -: link " + q(entry.id) + " ?B") { linked.insert(r.B, true) }
+  for r in helia.query("?B -: link ?B " + q(entry.id)) { linked.insert(r.B, true) }
+  for r in helia.query("?B -: cites " + q(entry.id) + " ?B") { linked.insert(r.B, true) }
+  for b in helia.backlinks(entry.id) { linked.insert(b, true) }
+  // `related` applies the unlisted filter
+  let allowed = (:)
+  for r in helia.query("?B -: related " + q(entry.id) + " ?B") { allowed.insert(r.B, true) }
+  // one query gives both: how many entries carry each of this entry's tags, and who shares which
+  let size = (:)
+  let shared = (:)
+  for r in helia.query("?B, ?T -: tag " + q(entry.id) + " ?T, tag ?B ?T, ?B != " + q(entry.id)) {
+    size.insert(r.T, size.at(r.T, default: 1) + 1)
+    if r.B in allowed and r.B not in linked { shared.insert(r.B, shared.at(r.B, default: ()) + (r.T,)) }
+  }
+  let weight(t) = calc.max(0, calc.ln(scale / size.at(t, default: 1)))
+  let score(b) = shared.at(b).map(weight).sum(default: 0)
+  let ids = shared.keys().filter(b => shared.at(b).len() >= min-shared and score(b) >= min-score)
+  let ids = ids.sorted(key: b => (-score(b), b))
+  let ids = if ids.len() > limit { ids.slice(0, limit) } else { ids }
+  if ids.len() > 0 {
+    helia.group("related", {
+      [== Related]
+      list(..ids.map(b => {
+        helia.link(b)
+        let tags = shared.at(b).sorted(key: t => (-weight(t), t))
+        // each tag as `#tag`, linking to its page (`tag-<name>`) when there is one
+        let tag-link(t) = {
+          let label = [\##t]
+          if helia.entry("tag-" + t) != none { helia.link("tag-" + t, label) } else { label }
+        }
+        [ #helia.span("related-tags", tags.map(tag-link).join([ ]))]
+      }))
+    }, collapsible: "true")
+  }
+}
+
+/// The definitions this entry exports (macros, kinds, externs, values), each
+/// with its kind, signature and source, from `entry.definitions`. Reference
+/// material rather than reading: last in the footer, folded.
+#let definitions-section(entry) = {
+  let defs = entry.at("definitions", default: ())
+  if defs.len() > 0 {
+    helia.group("definitions", {
+      [== Definitions]
+      for d in defs {
+        helia.group("def", {
+          helia.group("def-head", {
+            helia.span("def-name", raw(d.name))
+            [ ]
+            helia.span("def-kind", [#d.kind], kind: d.kind)
+            if d.signature != none {
+              [ ]
+              helia.span("def-signature", raw(d.signature, lang: "typst"))
+            }
+          })
+          raw(d.source, lang: "typst", block: true)
+        }, name: d.name, kind: d.kind)
+      }
+    }, collapsible: "true", open: "false")
+  }
+}
+
+// ------------------------------------------------------------------ layouts
+
+/// The base page layout. `extra` is block content placed between the header
+/// and the body (status lines, bibliographic data, ...); `after` goes between
+/// the body and the reference list (query listings, navigation).
+/// On the web: one column: header, `extra`, a folded "Contents" (`toc-section`, only
+/// for entries with enough headings and transclusions), body, references,
+/// then a footer of backlinks, related and (folded) definitions, and the
+/// identity line (ID, kind, path). An entry with `header: false` omits the
+/// header (a home page that opens with its own introduction).
+/// In PDF: header, body, references only.
+#let page-layout(entry, body, extra: none, after: none, links: none, related-min: 1, backlinks: true) = {
+  if helia.target == "html" {
+    helia.group("page", {
+      helia.group("article", {
+        if entry.meta.at("header", default: true) != false { entry-header(entry, links: links) }
+        extra
+        toc-section(entry)
+        helia.group("body", body)
+        after
+        references-section(entry)
+        neighborhood-section(entry)
+        // a kind that shows its backlinks itself (in `after`) passes `backlinks: false`
+        let ctx = context-section(entry)
+        let bl = if backlinks { backlinks-section(entry) }
+        let rel = related-section(entry, min-shared: related-min)
+        let defs = definitions-section(entry)
+        if ctx != none or bl != none or rel != none or defs != none { helia.group("footer", { ctx; bl; rel; defs }) }
+      })
+      identity-line(entry)
+    }, kind: entry.kind)
+  } else {
+    entry-header(entry, links: links)
+    extra
+    body
+    after
+    references-section(entry)
+  }
+}
+
+/// The note page layout.
+#let note-layout(entry, body) = page-layout(entry, body)
+
+/// Inside another entry: the backend prints the title; the body is inserted
+/// with no other furniture than a wrapper recording the kind.
+#let note-transcluded(entry, body) = helia.group("entry", body, entry: entry.id, kind: entry.kind)
+
+/// Transcluded layout for numbered environments (theorem, lemma, ...).
+/// Convention for backends: when a transcluded body is a single `env` group,
+/// its `label` attribute (and the transclusion number when `numbered: "true"`)
+/// prefixes the transclusion title, e.g. "Theorem 3.2. Title". On an
+/// entry's own page the header shows the label instead.
+#let env-transcluded(entry, body) = helia.group(
+  "env",
+  body,
+  entry: entry.id,
+  kind: entry.kind,
+  label: capitalize(entry.meta.at("taxon", default: entry.kind)),
+  numbered: "true",
+)
+
+/// Unnumbered environments (proof, remark, example when unnumbered).
+#let unnumbered-transcluded(entry, body) = helia.group(
+  "env",
+  body,
+  entry: entry.id,
+  kind: entry.kind,
+  label: capitalize(entry.meta.at("taxon", default: entry.kind)),
+  numbered: "false",
+)
+
+// ------------------------------------------------------------------ PDF
+
+/// Default typst preamble for PDF export. A project-level preamble from
+/// `[pdf] preamble` in `helia.toml` is printed before this one.
+#let pdf-preamble = ```typ
+#set document(title: none)
+#set page(paper: "a4", margin: (x: 2.5cm, y: 2.5cm), numbering: "1")
+#set text(font: ("Libertinus Serif", "New Computer Modern"), size: 11pt)
+#set par(justify: true)
+#set heading(numbering: "1.1")
+#show heading: set block(above: 1.4em, below: 1em)
+#show link: set text(fill: rgb("#1c5d99"))
+#show raw.where(block: true): set block(fill: luma(245), inset: 8pt, radius: 3pt, width: 100%)
+```
+
+// ------------------------------------------------------------------ the kind
+
+#let visibility-levels = {
+  let levels = helia.setting("visibility-levels")
+  if levels == none { ("private", "draft", "public") } else { levels }
+}
+
+#let note = helia.kind(
+  name: "note",
+  fields: (
+    title: (type: "content", optional: true),
+    // One author or several: a single string is accepted and stored as a
+    // one-element list, so `entry.meta.author` is always an array.
+    author: (type: "list", of: "string", optional: true),
+    // Forester's `\contributor`s: people credited besides the authors.
+    contributors: (type: "list", of: "string", optional: true),
+    date: (type: "date", optional: true),
+    tags: (type: "list", of: "string", optional: true),
+    // When absent, the project's `default-visibility` (helia.toml) applies.
+    // The levels are the built-in ones and the project's `[visibilities]`.
+    visibility: (enum: visibility-levels, optional: true),
+    taxon: (type: "string", optional: true),
+    // Show the graph neighbourhood panel (`neighborhood-section`).
+    graph: (type: "boolean", optional: true),
+    // Per-entry labels for a kind's link fields (`@base/template`), e.g.
+    // `labels: (eprint: [arXiv (extended version)])`.
+    labels: (type: "any", optional: true),
+  ),
+  relations: (:),
+  layout: note-layout,
+  transcluded: note-transcluded,
+  skeletons: (
+    default: ```
+      #helia.meta(title: [$TITLE], author: "$AUTHOR", date: "$DATE")
+
+      $CURSOR
+      ```,
+    tagged: ```
+      #helia.meta(title: [$TITLE], author: "$AUTHOR", date: "$DATE", tags: ())
+
+      $CURSOR
+      ```,
+  ),
+  pdf: (preamble: pdf-preamble.text, export: false),
+)

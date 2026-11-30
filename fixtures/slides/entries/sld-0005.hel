@@ -1,0 +1,15 @@
+#import "@base/slides": *
+#show: slides.with(transition: "fade")
+#helia.meta(title: [A small deck], subtitle: [Testing], author: "Tester", date: "2026-09-24", tags: ("test",))
+
+= First
+- one #pause
+- two
+
+#notes[Say hello.]
+
+== Sub
+#fragment(effect: "fade-up")[Appears.]
+
+= Second
+#columns[Left][Right]

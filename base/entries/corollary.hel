@@ -1,0 +1,25 @@
+// @base/corollary: the corollary kind, a numbered environment.
+//
+// On its own page the header reads "Corollary. <title>". Transcluded, the body
+// is wrapped in an `env` group whose `label` attribute ("Corollary") the
+// backend puts before the transclusion title, with the transclusion
+// number when the transclusion is numbered ("Corollary 3.2.").
+#import "@base/note": page-layout, env-transcluded
+#helia.meta(title: [The corollary kind], tags: ("base",))
+
+#let corollary = helia.kind(
+  name: "corollary",
+  extends: "note",
+  fields: (:),
+  layout: page-layout,
+  transcluded: env-transcluded,
+  skeletons: (
+    default: ```
+      #import "@base/corollary": corollary
+      #show: corollary
+      #helia.meta(title: [$TITLE], author: "$AUTHOR", date: "$DATE")
+
+      $CURSOR
+      ```,
+  ),
+)

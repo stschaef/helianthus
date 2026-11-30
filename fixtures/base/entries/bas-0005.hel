@@ -1,0 +1,5 @@
+#import "@base/proposition": proposition
+#show: proposition
+#helia.meta(title: [Closure under complement], tags: ("math",))
+
+Regular languages are closed under complement.

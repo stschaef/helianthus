@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "external.status",
+  "description": "Every external page builds asked for, with its snapshot date.",
+  "mutating": false,
+  "params": { "type": ["object", "array", "null"] },
+  "result": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["source", "page", "url", "fetched", "stale", "bytes"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "page": { "type": "string" },
+        "url": { "type": "string" },
+        "fetched": { "type": ["string", "null"] },
+        "stale": { "type": "boolean" },
+        "bytes": { "type": ["integer", "null"] }
+      }
+    }
+  }
+}

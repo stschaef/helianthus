@@ -1,0 +1,5 @@
+#helia.meta(title: [A cited, embedded note], visibility: "public")
+
+As shown by #helia.cite("knuth84", supplement: [p. 3]), literate programming works.
+
+#helia.embed-pdf(helia.asset("tiny.pdf"), page: 1)

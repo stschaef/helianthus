@@ -1,0 +1,5 @@
+---
+source: crates/helia-scene/tests/frames.rs
+expression: "frame(\"start\", \"html\")"
+---
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="helia-scene-svg" viewBox="-4 -2.25 8 4.5" width="320" height="180" role="img" data-frame="start"><g class="helia-scene-root" stroke-linecap="round" stroke-linejoin="round"><g data-id="frame"><path d="M-2.8 -1.5H2.8A0.2 0.2 0 0 1 3 -1.3V1.3A0.2 0.2 0 0 1 2.8 1.5H-2.8A0.2 0.2 0 0 1 -3 1.3V-1.3A0.2 0.2 0 0 1 -2.8 -1.5Z" fill="none" stroke="#5c5c5c" stroke-width="0.04" style="stroke:var(--helia-muted,#5c5c5c)"/></g></g></svg>

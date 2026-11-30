@@ -1,0 +1,11 @@
+#import "min-0003": fakesvg
+#helia.meta(title: [Islands, captures, widgets], visibility: "public")
+
+An island: #fakesvg("hello")
+
+#let hello = helia.capture("captured", "hello.py")
+The captured file is #hello.path:
+
+#hello.code(lines: (1, 2))
+
+#helia.widget("counter", (start: 3), [Counter fallback text.])

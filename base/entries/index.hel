@@ -1,0 +1,94 @@
+// @base/index: query-driven listings of entries.
+//
+// An index entry selects entries by tag and/or kind and lists them after its
+// body. Fields:
+// - `of-tag`: only entries with this tag;
+// - `of-kind`: only entries of this kind or of a kind extending it;
+// - `sort`: "date" (newest first, undated entries after, by ID), "id", or
+//   "title" (by title text);
+// - `mode`: "list" (links) or "transclude" (collapsed transclusions, as in
+//   Forester's query blocks);
+// - `limit`: at most this many entries;
+// - `include-unlisted`: also list unlisted entries (base/rules.dl).
+// The index never lists itself.
+#import "@base/note": page-layout, q
+#helia.meta(title: [The index kind], tags: ("base",))
+
+/// The selection as Datalog body atoms over ?X.
+#let selection(entry) = {
+  let m = entry.meta
+  let atoms = ("entry ?X", "?X != " + q(entry.id))
+  let tag = m.at("of-tag", default: none)
+  if tag != none and tag != "" { atoms.push("tag ?X " + q(tag)) }
+  let kind = m.at("of-kind", default: none)
+  if kind != none and kind != "" { atoms.push("is-kind ?X " + q(kind)) }
+  if not m.at("include-unlisted", default: false) { atoms.push("not unlisted ?X") }
+  atoms.join(", ")
+}
+
+/// Entry IDs of the selection, in the requested order.
+#let select(entry) = {
+  let m = entry.meta
+  let sort = m.at("sort", default: "date")
+  let limit = m.at("limit", default: none)
+  let lim = if limit == none { "" } else { "\nlimit " + str(limit) }
+  let sel = selection(entry)
+  let ids = if sort == "date" {
+    let dated = helia.query("?X, ?D -: " + sel + ", date ?X ?D\norder by ?D desc, ?X" + lim)
+    let undated = helia.query(
+      "dated ?X <- date ?X ?D\n?X -: " + sel + ", not dated ?X\norder by ?X" + lim,
+    )
+    dated.map(r => r.X) + undated.map(r => r.X)
+  } else if sort == "title" {
+    helia.query("?X, ?T -: " + sel + ", title ?X ?T\norder by ?T, ?X" + lim).map(r => r.X)
+  } else {
+    helia.query("?X -: " + sel + "\norder by ?X" + lim).map(r => r.X)
+  }
+  if limit == none { ids } else { ids.slice(0, calc.min(limit, ids.len())) }
+}
+
+#let listing(entry) = {
+  let ids = select(entry)
+  let mode = entry.meta.at("mode", default: "list")
+  helia.group("index", {
+    if ids.len() == 0 {
+      helia.group("empty", [No entries.])
+    } else if mode == "transclude" {
+      for id in ids { helia.transclude(id, expanded: false) }
+    } else {
+      list(..ids.map(id => helia.link(id)))
+    }
+  }, mode: mode)
+}
+
+#let index-layout(entry, body) = page-layout(entry, body, after: listing(entry))
+
+/// Transcluded, the listing still follows the body.
+#let index-transcluded(entry, body) = helia.group("entry", body + listing(entry), entry: entry.id, kind: entry.kind)
+
+#let index = helia.kind(
+  name: "index",
+  extends: "note",
+  fields: (
+    of-tag: (type: "string", optional: true),
+    of-kind: (type: "string", optional: true),
+    sort: (enum: ("date", "id", "title"), default: "date"),
+    mode: (enum: ("list", "transclude"), default: "list"),
+    limit: (type: "number", optional: true),
+    include-unlisted: (type: "boolean", default: false),
+  ),
+  layout: index-layout,
+  transcluded: index-transcluded,
+  skeletons: (
+    default: ```
+      #import "@base/index": index
+      #show: index
+      #helia.meta(title: [$TITLE], of-tag: "$CURSOR")
+      ```,
+    by-kind: ```
+      #import "@base/index": index
+      #show: index
+      #helia.meta(title: [$TITLE], of-kind: "$CURSOR", sort: "id")
+      ```,
+  ),
+)

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.create",
+  "description": "Allocate the next ID, write the kind's skeleton (placeholders filled, $CURSOR removed), set fields. A title may be given as the title parameter or as fields.title. Followed by a rebuild (a rebuilt notification) when the daemon builds.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["kind"],
+    "properties": {
+      "kind": { "type": "string" },
+      "skeleton": { "type": ["string", "null", "object"], "description": "Skeleton name (default: default). null, {} and \"\" mean the default." },
+      "fields": {
+        "anyOf": [
+          { "type": ["object", "null"], "additionalProperties": { "type": ["string", "number", "boolean", "array"] } },
+          { "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2 } }
+        ]
+      },
+      "title": { "type": ["string", "null"] }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["id", "path", "cursor"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string" },
+      "path": { "type": "string", "description": "Absolute path of the new file." },
+      "cursor": { "type": ["integer", "null"], "minimum": 0, "description": "Byte offset where the skeleton's $CURSOR was." }
+    }
+  }
+}

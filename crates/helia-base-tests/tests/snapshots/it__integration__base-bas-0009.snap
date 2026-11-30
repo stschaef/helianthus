@@ -1,0 +1,17 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="remark">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0009" data-kind="remark">
+<h2 class="helia-heading"><span class="helia-taxon">Notation.</span> On notation</h2>
+</header>
+<div class="helia-body">
+<p>We write <span class="helia-math helia-math-inline helia-pending"><code>L(e)</code></span> for the language of <span class="helia-math helia-math-inline helia-pending"><code>e</code></span>. (The <code class="helia-raw-inline">taxon</code> field replaces the kind label: this page’s header reads “Notation.”)</p>
+</div>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0009</span> <span class="helia-kind">remark</span></div>
+</div>
+</div>

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "helia-daemon/defs.json",
+  "title": "defs",
+  "description": "Shared definitions of the helia daemon protocol.",
+  "$defs": {
+    "EntryId": { "type": "string", "description": "An entry ID (the file name stem)." },
+    "OptString": { "type": ["string", "null"] },
+    "EntryRef": {
+      "type": "object",
+      "description": "An entry reference in query rows and fact arguments.",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": { "id": { "type": "string" }, "title": { "type": "string" } }
+    },
+    "TermJson": {
+      "description": "A result term: entry references are objects, dates ISO strings, content its plain text.",
+      "anyOf": [
+        { "type": ["string", "number", "boolean"] },
+        { "$ref": "#/$defs/EntryRef" }
+      ]
+    },
+    "DiagnosticItem": {
+      "type": "object",
+      "description": "A diagnostic. Lines and columns are 1-based; columns count UTF-8 bytes; range is the byte range.",
+      "required": ["entry", "path", "code", "severity", "message", "notes", "rendered"],
+      "additionalProperties": false,
+      "properties": {
+        "entry": { "type": ["string", "null"] },
+        "path": { "type": ["string", "null"] },
+        "code": { "type": "string" },
+        "severity": { "enum": ["error", "warning", "info"] },
+        "message": { "type": "string" },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "range": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 1 },
+        "end_line": { "type": "integer", "minimum": 1 },
+        "end_column": { "type": "integer", "minimum": 1 },
+        "rendered": { "type": "string" }
+      }
+    },
+    "Diagnostics": { "type": "array", "items": { "$ref": "#/$defs/DiagnosticItem" } },
+    "Profile": { "type": ["string", "null"], "description": "A profile name from helia.toml (null: the default profile)." },
+    "Empty": { "type": ["object", "array", "null"], "description": "No parameters.", "maxItems": 0 },
+    "Color": { "type": ["string", "null"], "description": "#rgb, #rrggbb (or #rgba, #rrggbbaa) or a color name." },
+    "ByteRange": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+    "FragmentKind": { "enum": ["math", "display", "typst", "extern"] },
+    "RenderedFragment": {
+      "type": "object",
+      "description": "An editor SVG: width/height in pixels (size x scale per em), currentColor replaced by the requested color; baseline: pixels from the bottom of the image up to the text baseline (inline math only).",
+      "properties": {
+        "hash": { "type": "string" },
+        "svg": { "type": "string" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "baseline": { "type": "number" },
+        "error": { "type": "string" },
+        "pending": { "type": "boolean" },
+        "kind": { "$ref": "defs.json#/$defs/FragmentKind" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

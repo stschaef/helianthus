@@ -1,0 +1,33 @@
+#import "@base/literate": chunk, chunk-result, query-var
+#helia.meta(title: [Shell results], tags: ("babel",))
+
+#chunk(name: "greeting", eval: true)[```sh
+echo "hello from sh"
+```]
+
+#chunk(name: "count", eval: true, vars: (n: 3, who: "it's me"), results: "table")[```sh
+for i in $(seq 1 $n); do printf '%s\t%s\n' "$i" "$((i * i))"; done
+echo "who	$who"
+```]
+
+#chunk(name: "upper", eval: true, vars: (g: <greeting>))[```sh
+printf '%s' "$g" | tr a-z A-Z
+```]
+
+#chunk(eval: true, exports: "results")[```sh
+echo "results only"
+```]
+
+#chunk(eval: true, exports: "code")[```sh
+echo "code only"
+```]
+
+#chunk(name: "silent", eval: true, results: "none")[```sh
+echo "not shown"
+```]
+
+#chunk(name: "tags", eval: true, vars: (rows: query-var("?T -: tag ?E ?T\norder by ?T")), results: "table")[```sh
+printf '%s\n' "$rows"
+```]
+
+The greeting was #chunk-result("greeting").

@@ -1,0 +1,235 @@
+// @base/literate: literate programming (tangling in the style of noweb and
+// org-babel's `:tangle`, with Agda support and runnable chunks).
+//
+//   #import "@base/literate": chunk
+//
+//   #chunk(file: "src/Hello.agda")[```agda
+//   module Hello where
+//   <<imports>>
+//   ```]
+//
+//   #chunk(name: "imports")[```agda
+//   open import Agda.Builtin.String
+//   ```]
+//
+// A chunk renders its code with a header (name, output file, a permalink,
+// and links to the other pieces of the chunk and to the chunks using it) and
+// emits the facts `chunk(entry, name, lang, file, order-key, hash)`,
+// `chunk-body(entry, hash, anchor, line, after, text)` and
+// `chunk-ref(entry, name, ref)`. `helia tangle` writes every chunk that has a
+// `file` (docs/manual/literate.md).
+//
+// Arguments of `chunk(body, ..)`:
+// - `body`: a raw block (or content holding one), a string, or a capture.
+// - `name`: the chunk name; pieces with the same name are concatenated (in
+//   any entries). Defaults to `file`; a chunk with neither is anonymous
+//   (displayed, runnable, never tangled).
+// - `lang`: defaults to the raw block's language, then the file extension.
+// - `file`: output path (relative) of this chunk when tangled.
+// - `order`, `after`: placement among the pieces of the chunk (default: by
+//   entry ID, then source order; `order` first, lower first; `after: "ID"`
+//   right after the pieces from entry ID).
+// - `run`: `none`, `true` (the language's default runner, see
+//   `@base/runner`), `"auto"` (run when the page loads) or a runner.
+//   The program is the tangled file the piece belongs to, else the
+//   chunk's expansion.
+// - `stdin`: initial stdin of the runner.
+// - `agda`: for Agda chunks that belong to a tangled file, type-check the
+//   file (and the tangled modules it imports) with the `agda-literate`
+//   extern and use Agda's semantic highlighting (identifiers link to their
+//   definitions). `agda-flags`: extra flags (e.g. `-l standard-library`).
+//   When Agda is not installed the lexical highlighter is used.
+// - `header`: show the chunk header (default true).
+// - `eval`: run the chunk at build time (org-babel style; python, sh, js)
+//   and show its result below the code. Cached in the store by the program.
+// - `results`: `"output"` (stdout, verbatim; default), `"value"` (the last
+//   expression, as data: tables for lists of rows), `"table"` (the value, or
+//   JSON/TSV/CSV output, as a table), `"image"` (stdout is an SVG or PNG,
+//   see `image`) or `"none"` (run, show nothing).
+// - `vars`: variables defined before the code: literals, `<name>` (the result
+//   of chunk `name`), `query-var("..")` (query rows; second pass only).
+// - `exports`: `"both"` (default), `"code"`, `"results"` or `"none"`.
+// - `image`: `"svg"` (default) or `"png"`, for `results: "image"`.
+// `chunk-result("name")` is the result of an evaluated chunk, in prose.
+// Manual: docs/manual/literate.md, section "Evaluating chunks".
+#import "@base/runner": runners, run-widget
+#helia.meta(title: [Literate programming], tags: ("base", "literate"))
+
+/// Type-check and semantically highlight a tangled Agda file. Returns the
+/// helper's output (a string for `helia.chunk-code(check:)`), or `none`
+/// when there is nothing to check yet (first pass).
+#let agda-extern = helia.extern(
+  name: "agda-literate",
+  args: (bundle: "string", flags: "string"),
+  returns: "text",
+  run: (
+    command: ("agda-literate",),
+    // First line: extra agda flags; the rest is the module bundle.
+    stdin: (bundle, flags) => flags + "\n" + bundle,
+    stdout: "text",
+    timeout: 900,
+    network: false,
+  ),
+  version: "agda-literate-1",
+)
+
+#let agda-check-file(file, flags: "") = {
+  let t = helia.tangle(file: file)
+  if t.bundle == none or t.text == "" { none } else { agda-extern(bundle: t.bundle, flags: flags) }
+}
+
+// Build-time evaluators (`chunk(eval: true)`): one data extern per language
+// and result form. The program (variables + chunk + value wrapper) is the
+// only argument, so results are cached by it.
+#let _ev(name, cmd, stdout, returns) = helia.extern(
+  name: name,
+  args: (code: "string"),
+  returns: returns,
+  run: (command: (cmd,), stdin: (code) => code, stdout: stdout, timeout: 120, network: false),
+  version: "babel-1",
+)
+#let evaluators = (
+  python: (
+    text: _ev("babel-python", "helia-python", "text", "text"),
+    json: _ev("babel-python-json", "helia-python", "json", "json"),
+    svg: _ev("babel-python-svg", "helia-python", "asset:svg", "asset"),
+    png: _ev("babel-python-png", "helia-python", "asset:png", "asset"),
+  ),
+  sh: (
+    text: _ev("babel-sh", "helia-shell", "text", "text"),
+    svg: _ev("babel-sh-svg", "helia-shell", "asset:svg", "asset"),
+    png: _ev("babel-sh-png", "helia-shell", "asset:png", "asset"),
+  ),
+  js: (
+    text: _ev("babel-js", "helia-node", "text", "text"),
+    json: _ev("babel-js-json", "helia-node", "json", "json"),
+    svg: _ev("babel-js-svg", "helia-node", "asset:svg", "asset"),
+  ),
+)
+
+/// The result of the evaluated chunk `name` (`default` when unavailable).
+#let chunk-result = helia.chunk-result
+
+/// A chunk variable holding the rows of a query (the chunk then runs in
+/// the second pass: its result cannot feed facts).
+#let query-var(program) = (query: program)
+
+#let _plural(n, w) = str(n) + " " + w + if n == 1 { "" } else { "s" }
+
+/// The header line of a piece.
+#let chunk-header(c, status: none) = {
+  let title = if c.name == "" {
+    helia.span("chunk-lang", if c.lang == "" { "code" } else { c.lang })
+  } else if c.file != none and c.name == c.file {
+    helia.span("chunk-file", raw(c.file))
+  } else {
+    helia.span("chunk-name", [⟨#c.name⟩])
+  }
+  let op = if c.name == "" { none } else if c.index > 1 { "+≡" } else { "≡" }
+  helia.group("chunk-header", {
+    link("#" + c.anchor, title)
+    if op != none { helia.span("chunk-op", op) }
+    if c.pieces.len() > 1 { helia.span("chunk-count", str(c.index) + "/" + str(c.pieces.len())) }
+    if c.file != none and c.name != c.file {
+      helia.span("chunk-file", [→ #raw(c.file)])
+    } else if c.file == none and c.files.len() > 0 {
+      helia.span("chunk-file", [in #c.files.map(f => raw(f)).join([, ])])
+    }
+    if c.prev != none { helia.span("chunk-nav", [#link(c.prev.url)[◂ continues]]) }
+    if c.next != none { helia.span("chunk-nav", [#link(c.next.url)[continued ▸]]) }
+    if c.used-in.len() > 0 {
+      helia.span("chunk-used", [used in #c.used-in.map(u => link(u.url)[⟨#u.name⟩]).join([, ])])
+    }
+    if status == "ok" {
+      helia.span("chunk-status", "✓ checked", status: "ok")
+    } else if status == "error" {
+      helia.span("chunk-status", "✗ does not check", status: "error")
+    } else if status == "missing" {
+      helia.span("chunk-status", "agda unavailable", status: "missing")
+    }
+  })
+}
+
+/// Declare and render a chunk piece.
+#let chunk(
+  body,
+  name: none,
+  lang: auto,
+  file: none,
+  order: 0,
+  after: none,
+  run: none,
+  stdin: "",
+  agda: true,
+  agda-flags: "",
+  header: true,
+  eval: false,
+  results: "output",
+  vars: (:),
+  exports: "both",
+  image: "svg",
+) = {
+  let c = helia.chunk(body, name: name, lang: lang, file: file, order: order, after: after)
+  let check = if agda and c.lang == "agda" and c.files.len() > 0 {
+    agda-check-file(c.files.first(), flags: agda-flags)
+  } else { none }
+  let code = helia.chunk-code(c, check: check)
+  let runner = if run == none or run == false {
+    none
+  } else if type(run) == dictionary {
+    run
+  } else {
+    runners.at(c.lang, default: none)
+  }
+  helia.group(
+    "chunk",
+    {
+      let res = if eval { helia.chunk-eval(c, evaluators: evaluators, results: results, vars: vars, image: image) } else { none }
+      let show-code = not eval or exports == "both" or exports == "code"
+      if header and (show-code or exports == "results") { chunk-header(c, status: code.status) }
+      if show-code { code.code }
+      if res != none and (exports == "both" or exports == "results") {
+        if res.status == "pending" {
+          helia.group("chunk-results", [], results: results, status: "pending", chunk: c.anchor)
+        } else if res.content != none { res.content }
+      }
+      if c.diagnostics.len() > 0 {
+        helia.group("chunk-problems", list(..c.diagnostics.map(d => [#raw(d.code) #d.message])))
+      }
+      if code.messages.len() > 0 {
+        helia.group(
+          "chunk-messages",
+          list(..code.messages.map(m => [line #m.line: #raw(m.text)])),
+        )
+      }
+      if run != none and run != false {
+        if runner == none {
+          helia.group("chunk-problems", [No runner for language #raw(c.lang).])
+        } else {
+          let program = if c.files.len() > 0 { helia.tangle(file: c.files.first()).text } else { c.program }
+          run-widget(runner, program, autorun: run == "auto", stdin: stdin, label: if c.name == "" { none } else { c.name })
+        }
+      }
+    },
+    id: c.anchor,
+    name: c.name,
+    lang: c.lang,
+    status: code.status,
+    ..if c.file != none { (file: c.file) } else { (:) },
+  )
+}
+
+/// A list of the project's tangled files, each with the chunks it is made
+/// of (for an index entry; `helia build` also writes `tangle/index.html`).
+#let tangled-files() = {
+  let rows = helia.query("?F -: chunk ?E ?N ?L ?F ?O ?H, ?F != \"\"\norder by ?F")
+  let files = rows.map(r => r.F).dedup()
+  if files.len() == 0 {
+    helia.group("empty", [No tangled files.])
+  } else {
+    helia.group("tangled-files", list(..files.map(f => {
+      let t = helia.tangle(file: f)
+      [#raw(f) (#t.lang, #_plural(t.text.split("\n").len() - 1, "line")): #t.pieces.map(p => link(p.url)[⟨#p.name⟩]).join([, ])]
+    })))
+  }
+}

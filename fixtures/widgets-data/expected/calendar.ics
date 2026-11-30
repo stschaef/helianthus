@@ -1,0 +1,53 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//helia//Helianthus project calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Widget fixture
+BEGIN:VTODO
+UID:wd-0020@example.net
+DTSTAMP:20260924T120000Z
+SUMMARY:Write the minimality proof
+DUE;VALUE=DATE:20260920
+STATUS:NEEDS-ACTION
+PRIORITY:1
+CATEGORIES:math
+URL:https://example.net/project/wd-0020.html
+END:VTODO
+BEGIN:VTODO
+UID:wd-0025@example.net
+DTSTAMP:20260924T120000Z
+SUMMARY:Call Ana\; bring notes\, slides and the draft
+DUE:20260924T143000
+STATUS:NEEDS-ACTION
+CATEGORIES:errands
+URL:https://example.net/project/wd-0025.html
+END:VTODO
+BEGIN:VTODO
+UID:wd-0021@example.net
+DTSTAMP:20260924T120000Z
+SUMMARY:Review Brzozowski derivatives
+DUE;VALUE=DATE:20260930
+STATUS:IN-PROCESS
+PRIORITY:5
+CATEGORIES:reading,regex
+URL:https://example.net/project/wd-0021.html
+END:VTODO
+BEGIN:VTODO
+UID:wd-0026@example.net
+DTSTAMP:20260924T120000Z
+SUMMARY:A deliberately long todo title that goes on and on so that the cale
+ ndar line has to be folded at seventy-five octets\, with ünïcödé too
+DUE;VALUE=DATE:20261002
+STATUS:NEEDS-ACTION
+URL:https://example.net/project/wd-0026.html
+END:VTODO
+BEGIN:VEVENT
+UID:wd-0030@example.net
+DTSTAMP:20260924T120000Z
+SUMMARY:2026-09-24
+DTSTART;VALUE=DATE:20260924
+TRANSP:TRANSPARENT
+URL:https://example.net/project/wd-0030.html
+END:VEVENT
+END:VCALENDAR

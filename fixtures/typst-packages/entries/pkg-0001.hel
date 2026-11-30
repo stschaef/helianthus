@@ -1,0 +1,74 @@
+#helia.meta(title: [Diagrams from typst packages], tags: ("typst", "category-theory"))
+#import "@base/typst": typst
+
+Entries cannot import typst packages directly: helia evaluates entries without
+typst's layout engine. A `typst` island hands its source to the embedded typst
+compiler, which may import any package from the package cache
+(`helia typst fetch`). The result is an SVG that follows the page's text colour.
+
+= A commutative square
+
+#typst(```
+#import "@preview/fletcher:0.5.8": diagram, node, edge
+#diagram(cell-size: 15mm, $
+  A edge(f, ->) edge("d", g, ->) & B edge("d", h, ->) \
+  C edge(k, "->") & D
+$)
+```)
+
+The square commutes when $h compose f = k compose g$.
+
+= A pullback
+
+#typst(```
+#import "@preview/fletcher:0.5.8": diagram, node, edge
+#diagram(cell-size: 15mm, $
+  X edge("drr", u, ->, bend: #20deg) edge("ddr", v, ->, bend: #(-20deg)) edge("dr", exists! ell, "-->") & & \
+  & P edge(pi_2, ->) edge("d", pi_1, ->, label-side: #right) & B edge("d", g, ->, label-side: #left) \
+  & A edge(f, ->, label-side: #right) & C
+$, node((1.25, 1.25), $corner.r.b$))
+```)
+
+= An adjunction
+
+#let cd = typst.with(imports: ("@preview/fletcher:0.5.8": ("diagram", "node", "edge")))
+
+#cd(```
+#diagram(spacing: 20mm, $
+  cal(C) edge(F, "->", bend: #35deg) edge(G, "<-", bend: #(-35deg), label-side: #right) & cal(D)
+$, node((0.5, 0), $bot$, stroke: none))
+```)
+
+$F tack.l G$ means $cal(D)(F X, Y) tilde.equiv cal(C)(X, G Y)$, naturally in $X$ and $Y$.
+
+= A naturality square
+
+#cd(```
+#diagram(cell-size: 15mm, $
+  F X edge(alpha_X, ->) edge("d", F f, ->) & G X edge("d", G f, ->) \
+  F Y edge(alpha_Y, ->) & G Y
+$)
+```)
+
+= A cetz drawing
+
+#typst(imports: ("@preview/cetz:0.4.2": ("canvas", "draw")), ```
+#canvas({
+  import draw: *
+  line((-1.5, 0), (1.5, 0), mark: (end: ">"))
+  line((0, -1.5), (0, 1.5), mark: (end: ">"))
+  circle((0, 0), radius: 1)
+  line((0, 0), (0.7071, 0.7071))
+  content((1.05, 1.05), $e^(i theta)$)
+})
+```)
+
+= Package math
+
+Plain `$...$` math cannot call package functions; an island can:
+#typst(imports: ("@preview/physica:0.9.8": "*"), ```$dv(f, x)$```)
+inline, and as a block:
+
+#typst(imports: ("@preview/physica:0.9.8": "*"), ```
+$ pdv(f, x, y) = pdv(f, y, x) $
+```)

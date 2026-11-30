@@ -1,0 +1,4 @@
+#helia.meta(title: [A capture])
+
+#let c = helia.capture("captured", "code.txt")
+#c.code(lines: (1, 2))

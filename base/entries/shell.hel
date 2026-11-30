@@ -1,0 +1,29 @@
+// @base/shell: run a shell script at build time and use its output as text.
+//
+//   #import "@base/shell": shell
+//   #let n = shell(```sh ls /usr/share | wc -l```)   // `sh` is the language tag
+//   There are #n.trim() entries.
+//
+// The script runs under `bash -euo pipefail` in the extern's scratch
+// directory, without network access. The result is text (language data), so
+// it is available during the first pass and may feed facts. It is cached by
+// the script's text; bump `version` in a copy of this entry to rerun scripts
+// whose output depends on the outside world.
+#helia.meta(title: [The shell extern], tags: ("base", "extern"))
+
+#let shell-extern = helia.extern(
+  name: "shell",
+  args: (script: "string"),
+  returns: "text",
+  run: (
+    command: ("helia-shell",),
+    stdin: (script) => script,
+    stdout: "text",
+    timeout: 60,
+    network: false,
+  ),
+  version: "shell-1",
+)
+
+/// Accepts a string, a raw block, or a capture record.
+#let shell(script) = shell-extern(script: if type(script) == str { script } else { script.text })

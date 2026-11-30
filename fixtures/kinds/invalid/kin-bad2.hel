@@ -1,0 +1,4 @@
+// Expected: E-SCHEMA (`stage` must be one of "idea", "drafting", "submitted", "accepted").
+#import "kin-0001": paper
+#show: paper
+#helia.meta(title: [Bad stage], stage: "published")

@@ -1,0 +1,30 @@
+// @base/journal: dated journal entries (longer-form than dailies).
+//
+// `date` is required; the page links the previous and next journal entries
+// by date. Relation: `journal(entry, date)`.
+#import "@base/note": page-layout
+#import "@base/daily": date-nav
+#helia.meta(title: [The journal kind], tags: ("base",))
+
+#let journal-layout(entry, body) = page-layout(entry, body, after: date-nav(entry, "journal"))
+
+#let journal = helia.kind(
+  name: "journal",
+  extends: "note",
+  fields: (
+    date: (type: "date"),
+  ),
+  relations: (
+    journal: ("date",),
+  ),
+  layout: journal-layout,
+  skeletons: (
+    default: ```
+      #import "@base/journal": journal
+      #show: journal
+      #helia.meta(title: [$TITLE], date: "$DATE", author: "$AUTHOR")
+
+      $CURSOR
+      ```,
+  ),
+)

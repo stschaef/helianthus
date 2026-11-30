@@ -1,0 +1,4 @@
+#helia.meta(title: [Synthetic macros])
+#let term(x) = emph(x)
+#let defn(name, body) = [*#name.* #body]
+#let unused(x) = x

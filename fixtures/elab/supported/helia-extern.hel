@@ -1,0 +1,10 @@
+#let echo = helia.extern(
+  name: "echo",
+  args: (src: "string"),
+  returns: "text",
+  run: (command: ("cat",), stdin: (src) => src, stdout: "text", timeout: 5),
+  version: "1",
+)
+#let pic = helia.extern(name: "pic", args: (src: "string", n: "int"), returns: "svg", run: (command: "pic"))
+#assert.eq(echo("hi"), "hi")
+#pic("x", n: 2)

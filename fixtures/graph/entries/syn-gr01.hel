@@ -1,0 +1,6 @@
+#import "@base/graph": graph
+#helia.meta(title: [Graph of the project], tags: ("fixture",))
+
+Every entry, with links, transclusions and citations:
+
+#graph(title: "The synthetic project", height: 560)

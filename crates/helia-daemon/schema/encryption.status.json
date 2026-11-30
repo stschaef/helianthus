@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "encryption.status",
+  "description": "Encrypted entries (<id>.hel.age), whether the age identity ($HELIA_AGE_IDENTITY or [encryption] identity) works, and warnings: plaintext .hel entries marked encrypt: true, an identity file inside the project that is not gitignored, recipients missing. Titles only for decryptable entries.",
+  "mutating": false,
+  "params": { "type": ["object", "array", "null"], "properties": {} },
+  "result": {
+    "type": "object",
+    "required": ["recipients", "identity_ok", "passphrase", "entries", "marked_plaintext", "warnings"],
+    "additionalProperties": false,
+    "properties": {
+      "recipients": { "type": "array", "items": { "type": "string" } },
+      "identity": { "type": ["string", "null"] },
+      "identity_ok": { "type": "boolean" },
+      "identity_error": { "type": ["string", "null"] },
+      "passphrase": { "type": "boolean" },
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "path", "decryptable"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string" },
+            "path": { "type": "string" },
+            "decryptable": { "type": "boolean" },
+            "title": { "type": ["string", "null"] },
+            "error": { "type": ["string", "null"] }
+          }
+        }
+      },
+      "marked_plaintext": { "type": "array", "items": { "type": "string" } },
+      "warnings": { "type": "array", "items": { "type": "string" } }
+    }
+  }
+}

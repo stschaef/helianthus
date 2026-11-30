@@ -1,0 +1,5 @@
+#import "@base/lemma": lemma
+#show: lemma
+#helia.meta(title: [Thompson's construction], tags: ("math",))
+
+Every regular expression has an equivalent NFA with $epsilon$-transitions.

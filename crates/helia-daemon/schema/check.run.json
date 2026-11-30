@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "check.run",
+  "description": "Extension (what helia check sends): check every entry without writing; strict reports unknown fields and fails on warnings.",
+  "mutating": false,
+  "params": { "type": ["object", "array", "null"], "properties": { "strict": { "type": ["boolean", "null"] } } },
+  "result": {
+    "type": "object",
+    "required": ["entries", "errors", "warnings", "failed", "diagnostics"],
+    "additionalProperties": false,
+    "properties": {
+      "entries": { "type": "integer", "minimum": 0 },
+      "errors": { "type": "integer", "minimum": 0 },
+      "warnings": { "type": "integer", "minimum": 0 },
+      "failed": { "type": "boolean" },
+      "diagnostics": { "$ref": "defs.json#/$defs/Diagnostics" }
+    }
+  }
+}

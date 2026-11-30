@@ -1,0 +1,7 @@
+# Parity fixture: the playground pipeline (crates/helia-wasm, native and wasm)
+# must print the same page bodies as helia-build for these entries. No math,
+# externs, assets or citations (the playground renders those differently).
+[project]
+entries = ["entries"]
+id-prefix = "par"
+default-visibility = "public"

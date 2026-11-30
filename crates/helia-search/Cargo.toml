@@ -1,0 +1,24 @@
+[package]
+name = "helia-search"
+description = "Site search for the Helianthus compiler: tokenizer, index format (sharded, deterministic), ranking and snippets shared with base/theme/search.js."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+autotests = false
+
+[dependencies]
+helia-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+helia-testing.workspace = true
+tempfile.workspace = true
+camino.workspace = true
+
+# All integration tests build into one binary (tests/it.rs) to keep the
+# build cache small; each former tests/<name>.rs is the module `<name>`.
+[[test]]
+name = "it"
+path = "tests/it.rs"

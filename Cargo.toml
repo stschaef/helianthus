@@ -1,0 +1,76 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+# scripts/forester-convert is a separate GPL-3.0-or-later program with its own workspace.
+exclude = ["scripts"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+rust-version = "1.85"
+
+[workspace.dependencies]
+helia-core = { path = "crates/helia-core" }
+helia-testing = { path = "crates/helia-testing" }
+helia-elab = { path = "crates/helia-elab" }
+helia-datalog = { path = "crates/helia-datalog" }
+helia-render = { path = "crates/helia-render" }
+helia-pdf = { path = "crates/helia-pdf" }
+helia-extern = { path = "crates/helia-extern" }
+helia-capture = { path = "crates/helia-capture" }
+helia-store = { path = "crates/helia-store" }
+helia-highlight = { path = "crates/helia-highlight" }
+helia-build = { path = "crates/helia-build" }
+helia-daemon = { path = "crates/helia-daemon" }
+helia-lsp = { path = "crates/helia-lsp" }
+helia-texmath = { path = "crates/helia-texmath" }
+helia-widgets = { path = "crates/helia-widgets" }
+helia-literate = { path = "crates/helia-literate" }
+helia-external = { path = "crates/helia-external" }
+helia-search = { path = "crates/helia-search" }
+helia-export = { path = "crates/helia-export" }
+helia-crypt = { path = "crates/helia-crypt" }
+helia-fmt = { path = "crates/helia-fmt" }
+helia-sync = { path = "crates/helia-sync" }
+
+typst-syntax = "0.15.1"
+blake3 = "1"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "1"
+indexmap = { version = "2", features = ["serde"] }
+smallvec = { version = "1", features = ["serde", "union", "const_generics"] }
+ordered-float = { version = "5", features = ["serde"] }
+camino = { version = "1", features = ["serde1"] }
+thiserror = "2"
+insta = { version = "1", features = ["json", "yaml"] }
+tempfile = "3"
+proptest = "1"
+regex-lite = "0.1"
+
+# Debug info dominates the size of target/: every tests/*.rs is its own
+# statically linked binary. Line tables keep file:line in backtraces and
+# panics (and still allow stepping); full variable info only for our crates
+# when needed (`CARGO_PROFILE_DEV_DEBUG=true`). Dependencies get none.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[profile.release]
+debug = 1
+
+# Size-optimized build of crates/helia-wasm for the browser playground:
+# `cargo build -p helia-wasm --target wasm32-unknown-unknown --profile wasm`
+# (see crates/helia-wasm/build-wasm.sh).
+[profile.wasm]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+debug = 0
+strip = true
+panic = "abort"

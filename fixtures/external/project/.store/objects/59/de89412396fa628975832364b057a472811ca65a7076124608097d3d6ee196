@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- Trimmed snapshot of the Wikipedia REST API page
+     /api/rest_v1/page/html/Monad_(category_theory) (fetched 2026-09-25;
+     Wikipedia, CC BY-SA 4.0): the lead and "Introduction and definition" up
+     to "Formal definition", verbatim. For helia-external tests. -->
+<html prefix="dc: http://purl.org/dc/terms/ mw: http://mediawiki.org/rdf/" about="//en.wikipedia.org/wiki/Special:Redirect/revision/1374246101"><head prefix="mwr: //en.wikipedia.org/wiki/Special:Redirect/"><meta charset="utf-8"/><link rel="dc:replaces" resource="mwr:revision/1365862051"/><meta property="mw:revisionSHA1" content="7v4v8yed83ziclrlpxfd7i9npgntkmv"/><meta property="dc:modified" content="2026-09-10T19:54:58Z"/><meta property="mw:pageNamespace" content="0"/><meta property="mw:pageId" content="355140"/><meta property="mw:htmlVersion" content="2.8.0"/><meta property="mw:html:version" content="2.8.0"/><base href="//en.wikipedia.org/wiki/"/><link rel="dc:isVersionOf" href="//en.wikipedia.org/wiki/Monad_(category_theory)"/><title>Monad (category theory)</title><meta property="mw:jsConfigVars" content='{"wgParsoidHtmlVersion":"2.8.0"}'/><meta property="mw:generalModules" content="ext.math.polyfills|ext.cite.ux-enhancements|ext.scribunto.logs"/><meta property="mw:moduleStyles" content="ext.math.styles|ext.cite.parsoid.styles|ext.cite.styles|mediawiki.skinning.content.parsoid"/><link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=ext.math.styles%7Cext.cite.parsoid.styles%7Cext.cite.styles%7Cmediawiki.skinning.content.parsoid%7Cmediawiki.skinning.interface%7Csite.styles&amp;only=styles&amp;skin=vector"/><meta http-equiv="content-language" content="en"/><meta http-equiv="vary" content="Accept"/><meta http-equiv="x-mediawiki-render-id" content="aeef1d85-b88d-11f1-a446-53df5f4683b3"/></head><body class="mw-content-ltr sitedir-ltr ltr mw-body-content mediawiki mw-parser-output parsoid-body" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha24" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" data-mw='{"parts":[{"template":{"target":{"wt":"Short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Operation in algebra and mathematics"}},"i":0}}]}' id="mwAg">Operation in algebra and mathematics</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="./Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="./Category:Short_description_is_different_from_Wikidata"/></span>
+<span class="mw-empty-elt" about="#mwt2" typeof="mw:Transclusion" data-mw='{"parts":[{"template":{"target":{"wt":"distinguish","href":"./Template:Distinguish"},"params":{"1":{"wt":"Monad (homological algebra)"}},"i":0}}]}' id="mwAw"><style data-mw-deduplicate="TemplateStyles:r1368532237" typeof="mw:Extension/templatestyles" about="#mwt3" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Hatnote/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hatnote{font-style:italic}.mw-parser-output div.hatnote{padding-left:1.6em;margin-bottom:0.5em}.mw-parser-output .hatnote i{font-style:normal}.mw-parser-output .hatnote+.mw-empty-elt+.hatnote{margin-top:-0.5em}@media print{body.ns-0 .mw-parser-output .hatnote{display:none!important}}</style></span><div role="note" class="hatnote navigation-not-searchable" about="#mwt2" id="mwBA">Not to be confused with <a rel="mw:WikiLink" href="./Monad_(homological_algebra)" title="Monad (homological algebra)">Monad (homological algebra)</a>.</div>
+<span class="mw-empty-elt" about="#mwt4" typeof="mw:Transclusion" data-mw='{"parts":[{"template":{"target":{"wt":"for","href":"./Template:For"},"params":{"1":{"wt":"the uses of monads in computer software"},"2":{"wt":"monads in functional programming"}},"i":0}}]}' id="mwBQ"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1368532237" about="#mwt5" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Hatnote/styles.css"},"body":{"extsrc":""}}'/></span><div role="note" class="hatnote navigation-not-searchable" about="#mwt4" id="mwBg">For the uses of monads in computer software, see <a rel="mw:WikiLink" href="./Monads_in_functional_programming" title="Monads in functional programming" class="mw-redirect">monads in functional programming</a>.</div>
+
+<p id="mwBw">In <a rel="mw:WikiLink" href="./Category_theory" title="Category theory" id="mwCA">category theory</a>, a branch of <a rel="mw:WikiLink" href="./Mathematics" title="Mathematics" id="mwCQ">mathematics</a>, a <b id="mwCg">monad</b> is a triple <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt6" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"(T, \\eta, \\mu)"}}' id="mwCw"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle (T,\eta ,\mu )}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mo stretchy="false">(</mo>
+        <mi>T</mi>
+        <mo>,</mo>
+        <mi>η<!-- η --></mi>
+        <mo>,</mo>
+        <mi>μ<!-- μ --></mi>
+        <mo stretchy="false">)</mo>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle (T,\eta ,\mu )}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/1f6a079fdd7db84ff79f403826519b09ee8ba056" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:8.085ex; height:2.843ex;" alt="{\displaystyle (T,\eta ,\mu )}"/></span> consisting of a <a rel="mw:WikiLink" href="./Functor" title="Functor" id="mwDA">functor</a> <i id="mwDQ">T</i> from a category to itself and two <a rel="mw:WikiLink" href="./Natural_transformation" title="Natural transformation" id="mwDg">natural transformations</a> <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt7" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\eta, \\mu"}}' id="mwDw"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \eta ,\mu }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>η<!-- η --></mi>
+        <mo>,</mo>
+        <mi>μ<!-- μ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \eta ,\mu }</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/3f1ff549e7bd205f3e7ad6ea747cbd0475a9a066" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:3.605ex; height:2.176ex;" alt="{\displaystyle \eta ,\mu }"/></span> that satisfy versions of the <a rel="mw:WikiLink" href="./Associativity" title="Associativity" class="mw-redirect" id="mwEA">associativity</a> and <a rel="mw:WikiLink" href="./Unitality?action=edit&amp;redlink=1" title="Unitality" class="new" typeof="mw:LocalizedAttrs" data-mw-i18n='{"title":{"lang":"x-page","key":"red-link-title","params":["Unitality"]}}' id="mwEQ">unitality</a> axioms.  
+Equivalently, a monad is a <a rel="mw:WikiLink" href="./Monoid_(category_theory)" title="Monoid (category theory)" id="mwEg">monoid</a> in the <a rel="mw:WikiLink" href="./Category_(mathematics)" title="Category (mathematics)" id="mwEw">category</a> of <a rel="mw:WikiLink" href="./Endofunctor" title="Endofunctor" class="mw-redirect" id="mwFA">endofunctors</a> of some fixed category (an endofunctor is a <a rel="mw:WikiLink" href="./Functor" title="Functor" id="mwFQ">functor</a> mapping a category to itself).</p>
+
+<p id="mwFg">For example, if <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt8" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"F, G"}}' id="mwFw"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle F,G}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>F</mi>
+        <mo>,</mo>
+        <mi>G</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle F,G}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/986666e6e8feddc018c06deca748781e42646cb1" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.671ex; width:4.601ex; height:2.509ex;" alt="{\displaystyle F,G}"/></span> are functors <a rel="mw:WikiLink" href="./Adjoint_functor" title="Adjoint functor" class="mw-redirect" id="mwGA">adjoint</a> to each other, then <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt9" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"T = G \\circ F"}}' id="mwGQ"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle T=G\circ F}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>T</mi>
+        <mo>=</mo>
+        <mi>G</mi>
+        <mo>∘<!-- ∘ --></mo>
+        <mi>F</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle T=G\circ F}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/658aaf5bcf5d379b85de489e141031b419636b80" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:10.497ex; height:2.176ex;" alt="{\displaystyle T=G\circ F}"/></span> together with <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt10" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\eta, \\mu"}}' id="mwGg"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle \eta ,\mu }">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>η<!-- η --></mi>
+        <mo>,</mo>
+        <mi>μ<!-- μ --></mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle \eta ,\mu }</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/3f1ff549e7bd205f3e7ad6ea747cbd0475a9a066" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.838ex; width:3.605ex; height:2.176ex;" alt="{\displaystyle \eta ,\mu }"/></span> determined by the adjoint relation is a monad.</p>
+
+<p id="mwGw">According to mathematician <a rel="mw:WikiLink" href="./John_C._Baez" title="John C. Baez" id="mwHA">John Baez</a>, a monad can be considered at least in two ways:<sup about="#mwt13" class="mw-ref reference" id="cite_ref-Baez_1-0" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Baez"},"body":{"id":"mw-reference-text-cite_note-Baez-1"}}'><a href="./Monad_(category_theory)#cite_note-Baez-1" id="mwHQ"><span class="mw-reflink-text" id="mwHg"><span class="cite-bracket" id="mwHw">[</span>1<span class="cite-bracket" id="mwIA">]</span></span></a></sup></p>
+<ol id="mwIQ"><li id="mwIg">A monad as a generalized monoid; this is clear since a monad is a monoid in a certain category,</li>
+<li id="mwIw">A monad as a tool for studying algebraic gadgets; for example, a <a rel="mw:WikiLink" href="./Group_(mathematics)" title="Group (mathematics)" id="mwJA">group</a> can be described by a certain monad.</li></ol>
+
+<p id="mwJQ">Monads are used in the theory of pairs of <a rel="mw:WikiLink" href="./Adjoint_functors" title="Adjoint functors" id="mwJg">adjoint functors</a>, and they generalize <a rel="mw:WikiLink" href="./Closure_operator" title="Closure operator" id="mwJw">closure operators</a> on <a rel="mw:WikiLink" href="./Partially_ordered_set" title="Partially ordered set" id="mwKA">partially ordered sets</a> to arbitrary categories. Monads are also useful in the <a rel="mw:WikiLink" href="./Type_theory" title="Type theory" id="mwKQ">theory of datatypes</a>, the <a rel="mw:WikiLink" href="./Denotational_semantics" title="Denotational semantics" id="mwKg">denotational semantics</a> of <a rel="mw:WikiLink" href="./Imperative_programming_language" title="Imperative programming language" class="mw-redirect" id="mwKw">imperative programming languages</a>, and in <a rel="mw:WikiLink" href="./Functional_programming_language" title="Functional programming language" class="mw-redirect" id="mwLA">functional programming languages</a>, allowing languages without mutable state to do things such as simulate <a rel="mw:WikiLink" href="./For-loop" title="For-loop" class="mw-redirect" id="mwLQ">for-loops</a>; see <a rel="mw:WikiLink" href="./Monad_(functional_programming)" title="Monad (functional programming)" id="mwLg">Monad (functional programming)</a>.</p>
+
+<p id="mwLw">A monad is also called, especially in old literature, a <b id="mwMA">triple</b>, <b id="mwMQ">triad</b>, <b id="mwMg">standard construction</b> and <b id="mwMw">fundamental construction</b>.<sup about="#mwt16" class="mw-ref reference" id="cite_ref-2" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-2"}}'><a href="./Monad_(category_theory)#cite_note-2" id="mwNA"><span class="mw-reflink-text" id="mwNQ"><span class="cite-bracket" id="mwNg">[</span>2<span class="cite-bracket" id="mwNw">]</span></span></a></sup></p>
+
+</section><section data-mw-section-id="1" id="mwOQ"><h2 id="Introduction_and_definition">Introduction and definition</h2>
+
+<p id="mwOg">A monad is a certain type of <a rel="mw:WikiLink" href="./Endofunctor" title="Endofunctor" class="mw-redirect" id="mwOw">endofunctor</a>. For example, if <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt17" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"F"}}' id="mwPA"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle F}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>F</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle F}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/545fd099af8541605f7ee55f08225526be88ce57" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.741ex; height:2.176ex;" alt="{\displaystyle F}"/></span> and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt18" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"G"}}' id="mwPQ"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle G}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>G</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle G}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/f5f3c8921a3b352de45446a6789b104458c9f90b" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.827ex; height:2.176ex;" alt="{\displaystyle G}"/></span> are a pair of <a rel="mw:WikiLink" href="./Adjoint_functors" title="Adjoint functors" id="mwPg">adjoint functors</a>, with <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt19" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"F"}}' id="mwPw"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle F}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>F</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle F}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/545fd099af8541605f7ee55f08225526be88ce57" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.741ex; height:2.176ex;" alt="{\displaystyle F}"/></span> left adjoint to <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt20" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"G"}}' id="mwQA"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle G}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>G</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle G}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/f5f3c8921a3b352de45446a6789b104458c9f90b" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.827ex; height:2.176ex;" alt="{\displaystyle G}"/></span>, then the composition <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt21" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"G \\circ F"}}' id="mwQQ"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle G\circ F}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>G</mi>
+        <mo>∘<!-- ∘ --></mo>
+        <mi>F</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle G\circ F}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/9893b421c332c86e71c5279ba248b6ac40ce9711" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:5.762ex; height:2.176ex;" alt="{\displaystyle G\circ F}"/></span> is a monad.  If <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt22" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"F"}}' id="mwQg"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle F}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>F</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle F}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/545fd099af8541605f7ee55f08225526be88ce57" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.741ex; height:2.176ex;" alt="{\displaystyle F}"/></span> and <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt23" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"G"}}' id="mwQw"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle G}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>G</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle G}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/f5f3c8921a3b352de45446a6789b104458c9f90b" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:1.827ex; height:2.176ex;" alt="{\displaystyle G}"/></span> are inverse to each other, the corresponding monad is the <a rel="mw:WikiLink" href="./Identity_functor" title="Identity functor" class="mw-redirect" id="mwRA">identity functor</a>.  In general, adjunctions are not <a rel="mw:WikiLink" href="./Equivalence_of_categories" title="Equivalence of categories" id="mwRQ">equivalences</a>—they relate categories of different natures.  The monad theory matters as part of the effort to capture what it is that adjunctions 'preserve'. The other half of the theory, of what can be learned likewise from consideration of <span class="mwe-math-element mwe-math-element-inline" typeof="mw:Extension/math" about="#mwt24" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"F \\circ G"}}' id="mwRg"><span class="mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="mathjax_ignore" alttext="{\displaystyle F\circ G}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mi>F</mi>
+        <mo>∘<!-- ∘ --></mo>
+        <mi>G</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle F\circ G}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/06884914e84a1cc4f097b9f03a59363315e212be" class="mwe-math-fallback-image-inline mw-invert skin-invert" aria-hidden="true" style="vertical-align: -0.338ex; width:5.762ex; height:2.176ex;" alt="{\displaystyle F\circ G}"/></span>, is discussed under the dual theory of <i id="mwRw">comonads</i>.</p>
+
+</section></body></html>

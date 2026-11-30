@@ -1,0 +1,18 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Term topos fibration colimit homotopy fi], tags: ("parsing", "cubical",), date: "2026-07-28")
+
+Action category logic proof sheaf syntax model theorem category monad proof monad topos. Theorem syntax grammar fibration presheaf homotopy action lemma fibration. See @syn-00B5. We have $sum_(i=0)^n i$. A #term[colimit] appears.
+
+Parser colimit proof theorem presheaf interpretation syntax interpretation lemma functor adjoint object functor lemma. Path adjoint logic colimit proof limit semantic presheaf type functor.
+
+Term functor functor parser theorem proof proof cubical logic. Proof monad type colimit type semantic presheaf grammar grammar fibration grammar topos logic. See @syn-0010.
+
+Category interpretation cubical category action adjoint interpretation syntax adjoint colimit colimit type sheaf colimit. Sheaf object syntax cubical homotopy type monad category functor action monad action monad object model limit. We have $integral_0^1 x dif x$.
+
+Adjoint colimit presheaf homotopy proof topos logic model topos term colimit fibration morphism topos syntax semantic. Object adjoint cubical lemma cubical object fibration cubical type logic model action colimit semantic type. A #term[topos] appears.
+
+#helia.transclude("syn-000X")
+
+#for r in helia.query("?X -: tag ?X \"icebox\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

@@ -1,0 +1,5 @@
+#let sign(x) = if x > 0 { "pos" } else if x < 0 { "neg" } else { "zero" }
+#assert.eq(sign(3), "pos")
+#assert.eq(sign(-1), "neg")
+#assert.eq(sign(0), "zero")
+#if true [shown] else [hidden]

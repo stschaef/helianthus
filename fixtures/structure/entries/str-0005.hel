@@ -1,0 +1,8 @@
+#helia.meta(title: [Parent])
+
+= Intro
+Before.
+
+#helia.transclude("str-0006")
+
+After, see @str-0006:kid.

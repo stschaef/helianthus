@@ -1,0 +1,26 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="proof">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0007" data-kind="proof">
+<h2 class="helia-heading"><span class="helia-taxon">Proof.</span> Proof of Kleene’s theorem</h2>
+</header>
+<div class="helia-proof-of">Proof of <a class="helia-entry-link" data-entry="bas-0003" href="/bas-0003.html">Kleene</a>.</div>
+<div class="helia-body">
+<p>Thompson’s construction (<a class="helia-entry-link" data-entry="bas-0004" href="/bas-0004.html">Thompson’s construction</a>) gives one direction; state elimination gives the other.<span class="helia-qed">∎</span></p>
+</div>
+<footer class="helia-footer">
+<div class="helia-related">
+<h3 class="helia-heading">Related</h3>
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0004" href="/bas-0004.html">Thompson’s construction</a></li>
+</ul>
+</div>
+</footer>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0007</span> <span class="helia-kind">proof</span></div>
+</div>
+</div>

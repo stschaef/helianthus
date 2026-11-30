@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "encryption.decrypt",
+  "description": "The decrypted text of an encrypted entry (read from disk, not the overlay). With write: replace <id>.hel.age by the plaintext <id>.hel (returns the new path, no text). Marked mutating so HTTP refuses it without --allow-edit.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id"],
+    "properties": { "id": { "type": "string" }, "write": { "type": "boolean" } }
+  },
+  "result": {
+    "type": "object",
+    "required": ["id"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string" },
+      "text": { "type": "string" },
+      "path": { "type": ["string", "null"] }
+    }
+  }
+}

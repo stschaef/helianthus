@@ -1,0 +1,64 @@
+# cargo-deny configuration: license and source policy.
+# Run: nix shell nixpkgs#cargo-deny -c cargo deny check licenses sources
+#
+# Helianthus's own crates are 0BSD (see LICENSE). Third-party crates must be
+# under one of the licenses below; see THIRD-PARTY-NOTICES.md for the notices
+# that binaries built from this workspace must carry.
+
+[graph]
+all-features = true
+# Check every target we might ship on (not only the host).
+targets = [
+  "x86_64-unknown-linux-gnu",
+  "aarch64-unknown-linux-gnu",
+  "x86_64-apple-darwin",
+  "aarch64-apple-darwin",
+  "x86_64-pc-windows-msvc",
+  "wasm32-unknown-unknown",
+]
+
+[licenses]
+# Permissive licenses, plus MPL-2.0: file-level weak copyleft that imposes
+# nothing on our own code as long as we don't modify the MPL-licensed files
+# (cssparser and dtoa-short, via ammonia).
+allow = [
+  "0BSD",
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "BSL-1.0",
+  "CC0-1.0",
+  "Unlicense",
+  "Unicode-3.0",
+  "CDLA-Permissive-2.0", # webpki-roots (Mozilla's CA list, data)
+  "MPL-2.0",
+]
+# Not listed on purpose: GPL/LGPL/AGPL/SSPL and anything unknown. Crates that
+# offer a copyleft license only as one alternative (self_cell:
+# "Apache-2.0 OR GPL-2.0-only"; r-efi: "MIT OR Apache-2.0 OR
+# LGPL-2.1-or-later") pass because a permissive alternative is allowed; we
+# use them under that alternative.
+#
+# Data embedded by crates whose Cargo license field does not describe it (the
+# fonts in typst-assets, syntax definitions in two-face/syntect, CSL styles
+# in hayagriva, hyphenation patterns in hypher) is not checked by cargo-deny;
+# it is covered by THIRD-PARTY-NOTICES.md.
+confidence-threshold = 0.93
+
+[licenses.private]
+# Check our own (unpublished) workspace crates too: they must say 0BSD.
+ignore = false
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

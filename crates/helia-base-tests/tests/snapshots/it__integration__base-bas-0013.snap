@@ -1,0 +1,19 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="journal">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0013" data-kind="journal">
+<h2 class="helia-heading"><span class="helia-taxon">Journal.</span> A week in</h2>
+<div class="helia-meta"><span class="helia-date">2026-09-23</span></div>
+</header>
+<div class="helia-body">
+<p>The second journal entry; the previous one is linked below the body.</p>
+</div>
+<div class="helia-date-nav"><span class="helia-prev">← <a class="helia-entry-link" data-entry="bas-0012" href="/bas-0012.html">Starting the fixture project</a></span></div>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0013</span> <span class="helia-kind">journal</span></div>
+</div>
+</div>

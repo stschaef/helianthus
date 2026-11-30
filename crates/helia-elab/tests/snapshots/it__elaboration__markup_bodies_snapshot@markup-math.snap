@@ -1,0 +1,24 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "Inline ",
+                ),
+                Math {
+                    src: "a^2 + b^2 = c^2",
+                },
+                Text(
+                    " and display:",
+                ),
+            ],
+        ),
+        Math {
+            src: "sum_(i=1)^n i = (n (n + 1)) / 2",
+        },
+    ],
+)

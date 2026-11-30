@@ -1,0 +1,11 @@
+#let layout(entry, body) = helia.group("page", body, id: entry.id)
+#let paperish = helia.kind(
+  name: "paperish",
+  extends: "note",
+  fields: (status: (enum: ("a", "b"), default: "a"), due: (type: "date", optional: true), who: "string"),
+  relations: (paperish: ("status",)),
+  layout: layout,
+  transcluded: (entry, body) => body,
+  skeletons: (default: "#helia.meta(title: [$TITLE])"),
+  pdf: (preamble: "#set page(width: 10cm)", export: false),
+)

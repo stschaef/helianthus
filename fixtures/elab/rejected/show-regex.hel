@@ -1,0 +1,2 @@
+// span: regex("a")
+#show regex("a"): [b]

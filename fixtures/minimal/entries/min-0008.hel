@@ -1,0 +1,22 @@
+// A second recipe, transcluded into the pancakes (min-0002) as a card.
+#import "min-0003": recipe
+#show: recipe
+#helia.meta(
+  title: [Blueberry compote],
+  servings: 4,
+  prep: 2,
+  cook: 10,
+  tags: ("food",),
+  visibility: "public",
+  ingredients: (
+    (qty: "300 g", item: "blueberries", note: "fresh or frozen"),
+    (qty: "2 tbsp", item: "sugar"),
+    (qty: "1 tbsp", item: "lemon juice"),
+  ),
+)
+
++ Simmer the blueberries, sugar and lemon juice in a small pan, stirring now
+  and then, until about half the berries have burst.
++ Take off the heat; the compote thickens as it cools.
+
+Keeps a week in the fridge.

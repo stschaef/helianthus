@@ -1,0 +1,12 @@
+# Structure edits (crates/helia-build/src/structure): extract, inline, refile,
+# archive. Used by crates/helia-build/tests/structure.rs, helia-daemon, helia-cli
+# and helia-lsp tests.
+[project]
+entries = ["entries"]
+store = ".store"
+id-prefix = "str"
+default-visibility = "public"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"

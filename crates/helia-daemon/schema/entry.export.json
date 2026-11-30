@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.export",
+  "description": "Export the entry as Markdown or LaTeX (what `helia export` prints). Nothing is written: the result carries the document, the generated BibTeX and the names of the supporting files.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id", "format"],
+    "properties": {
+      "id": { "$ref": "defs.json#/$defs/EntryId" },
+      "format": { "enum": ["md", "markdown", "latex", "tex"] },
+      "opts": {
+        "type": ["object", "null"],
+        "additionalProperties": false,
+        "properties": {
+          "depth": { "type": ["integer", "null"], "minimum": 0 },
+          "profile": { "$ref": "defs.json#/$defs/Profile" },
+          "math": { "enum": ["typst", "tex"] },
+          "flavor": { "enum": ["gfm", "pandoc"] },
+          "citations": { "enum": ["pandoc", "text"] },
+          "front_matter": { "type": "boolean" },
+          "fragment": { "type": "boolean" },
+          "code": { "enum": ["verbatim", "listings", "minted"] },
+          "bib": { "enum": ["natbib", "biblatex", "bibtex"] },
+          "shift_headings": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["format", "path", "text", "files", "bib", "diagnostics"],
+    "additionalProperties": false,
+    "properties": {
+      "format": { "enum": ["md", "tex"] },
+      "path": { "type": ["string", "null"], "description": "Suggested file name of the document." },
+      "text": { "type": "string" },
+      "files": { "type": "array", "items": { "type": "string" }, "description": "Supporting files (relative paths) `helia export` would write next to the document." },
+      "bib": { "type": ["string", "null"], "description": "Generated BibTeX for the cited keys." },
+      "diagnostics": { "$ref": "defs.json#/$defs/Diagnostics" }
+    }
+  }
+}

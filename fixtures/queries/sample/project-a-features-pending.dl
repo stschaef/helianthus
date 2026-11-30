@@ -1,0 +1,5 @@
+% Two tags and a todo status.
+?X -:
+  tag ?X "feature",
+  tag ?X "project-a",
+  todo ?X "pending" _

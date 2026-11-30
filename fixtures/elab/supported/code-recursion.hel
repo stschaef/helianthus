@@ -1,0 +1,4 @@
+#let fib(n) = if n < 2 { n } else { fib(n - 1) + fib(n - 2) }
+#assert.eq(fib(15), 610)
+#let fact(n) = if n == 0 { 1 } else { n * fact(n - 1) }
+#assert.eq(fact(10), 3628800)

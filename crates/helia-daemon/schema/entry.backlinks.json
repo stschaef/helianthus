@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.backlinks",
+  "description": "IDs of the entries linking to (or citing) the entry, from the derived backlink relation, sorted.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id"],
+    "properties": { "id": { "$ref": "defs.json#/$defs/EntryId" } }
+  },
+  "result": { "type": "array", "items": { "type": "string" } }
+}

@@ -1,0 +1,8 @@
+#let found = none
+#for x in range(10) {
+  if calc.odd(x) { continue }
+  if x > 5 { found = x; break }
+}
+#assert.eq(found, 6)
+#let first-big(xs) = { for x in xs { if x > 2 { return x } }; none }
+#assert.eq(first-big((1, 5, 9)), 5)

@@ -1,0 +1,8 @@
+#let point = (x: 1, y: 2.0)
+#let px = point.x
+#let get-name(r) = r.name
+#let both(r) = (r.a, r.b)
+#let person = (name: "Ada", age: 36)
+#let name = get-name(person)
+#let merged = point + (z: 3)
+#let empty = (:)

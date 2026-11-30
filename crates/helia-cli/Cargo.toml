@@ -1,0 +1,37 @@
+[package]
+name = "helia-cli"
+description = "The `helia` command-line interface of the Helianthus compiler."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "helia"
+path = "src/main.rs"
+
+[dependencies]
+helia-core.workspace = true
+helia-build.workspace = true
+helia-daemon.workspace = true
+helia-lsp.workspace = true
+helia-extern.workspace = true
+helia-external.workspace = true
+helia-export.workspace = true
+helia-datalog.workspace = true
+helia-crypt.workspace = true
+helia-fmt.workspace = true
+helia-sync.workspace = true
+camino.workspace = true
+serde_json.workspace = true
+clap = { version = "4", features = ["derive"] }
+
+[dev-dependencies]
+helia-testing.workspace = true
+helia-store.workspace = true
+helia-external.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[[test]]
+name = "e2e"
+path = "tests/e2e/main.rs"

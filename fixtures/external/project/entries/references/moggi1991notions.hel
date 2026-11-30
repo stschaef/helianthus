@@ -1,0 +1,24 @@
+// Imported by `helia ref import` (item `moggi1991notions`) on 2026-09-24.
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Notions of Computation and Monads],
+  entry-type: "article",
+  author: ("Eugenio Moggi",),
+  year: 1991,
+  container: "Information and Computation",
+  pages: "55--92",
+  doi: "10.1016/0890-5401(91)90052-4",
+  bibtex: ```bibtex
+@article{moggi1991notions,
+author = {Moggi, Eugenio},
+doi = {10.1016/0890-5401(91)90052-4},
+journaltitle = {Information and Computation},
+number = {1},
+pages = {55–92},
+title = {Notions of Computation and Monads},
+volume = {93},
+year = {1991},
+}
+```.text,
+)

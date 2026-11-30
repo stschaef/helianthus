@@ -1,0 +1,3 @@
+#helia.meta(title: [An asset])
+
+#image("pic.svg", alt: "A picture")

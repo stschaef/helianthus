@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# helia-shell: run the bash script on stdin; its stdout is the extern's text.
+#
+# Used by the @base/shell extern. The script runs under `bash -euo pipefail`
+# in the current (scratch) directory.
+#
+# Environment:
+#   HELIA_FAKE_TOOLS=1   do not run the script; print `fake-shell <sha256-prefix>`.
+#   HELIA_BASH           bash command (default: bash)
+set -euo pipefail
+
+script=$(cat)
+
+if [[ "${HELIA_FAKE_TOOLS:-}" == 1 || ",${HELIA_FAKE_TOOLS:-}," == *",shell,"* ]]; then
+  printf 'fake-shell %s\n' "$(printf '%s' "$script" | sha256sum | cut -c1-16)"
+  exit 0
+fi
+
+bash_cmd=${HELIA_BASH:-bash}
+printf '%s\n' "$script" | "$bash_cmd" -euo pipefail -s

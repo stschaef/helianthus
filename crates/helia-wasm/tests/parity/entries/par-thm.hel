@@ -1,0 +1,5 @@
+#import "@base/theorem": theorem
+#show: theorem
+#helia.meta(title: [A theorem], tags: ("parity",))
+
+Every entry links back: see @par-home.

@@ -1,0 +1,12 @@
+// A kind with its own layout.
+#import "@base/note": page-layout
+#helia.meta(title: [The memo kind])
+
+#let memo-layout(entry, body) = page-layout(entry, body, extra: helia.group("memo", [Memo.]))
+
+#let memo = helia.kind(
+  name: "memo",
+  extends: "note",
+  fields: (to: (type: "string", optional: true)),
+  layout: memo-layout,
+)

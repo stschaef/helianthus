@@ -1,0 +1,27 @@
+// @base/video: an embedded YouTube or Vimeo player.
+//
+//   #import "@base/video": video
+//   #video("https://www.youtube.com/watch?v=U8MI2a_BHHo")
+//   #video("https://youtu.be/U8MI2a_BHHo", title: "LLL", start: 30)
+//
+// Raw iframes are stripped from notes, so embeds go through the
+// `base-video` widget, which accepts only YouTube (played from
+// youtube-nocookie.com) and Vimeo URLs. Without JavaScript, and in PDF,
+// the video is a link. The player folds like a section (`open: false`
+// starts it folded).
+#helia.meta(
+  title: [Video],
+  tags: ("base",),
+  widget: "base-video",
+  source: helia.asset("@base/video.js"),
+)
+
+#let video(url, title: none, start: none, open: true) = {
+  let props = (url: url)
+  if title != none { props.insert("title", title) }
+  if start != none { props.insert("start", start) }
+  let player = helia.widget("base-video", props, link(url)[#if title != none [#title] else [Watch the video] ↗])
+  // Folds like the page's other sections (`open: false` starts it folded).
+  helia.group("video-embed", player, collapsible: "true", open: if open { "true" } else { "false" },
+    summary: if title != none { title } else { "Video" })
+}

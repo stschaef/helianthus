@@ -1,0 +1,32 @@
+#helia.meta(
+  title: [Interactive demos],
+  author: "helia demos",
+  tags: ("demo",),
+)
+
+These pages are small, interactive lessons. Each explains an idea in prose and
+then hands it to you: edit the input and watch the machinery respond. They are
+also a showcase of what a helia page can hold: every demo is a *widget*, a
+script mounted inline and loaded only on the pages that use it.
+
+/ #helia.link("playground")[How to write a tree]: the helia playground. Write
+  entries in your browser, compiled live by the real helia front end
+  (WebAssembly), with guided lessons from metadata to queries.
+/ #helia.link("stlc")[The simply typed lambda calculus]: type a term, see its
+  syntax tree, build its typing derivation rule by rule, and animate its
+  reduction under three strategies.
+/ #helia.link("ll1")[LL(1) parsing]: edit a grammar, watch nullable, FIRST and
+  FOLLOW reach their fixpoints, find the conflicts in the parse table, and
+  step through a predictive parse.
+
+The STLC and LL(1) pages also come as slide decks
+(#helia.link("stlc-slides")[STLC], #helia.link("ll1-slides")[LL(1)]):
+the same ideas as animated scenes, one step per key press, ending on the live
+visualizer.
+
+== All demos
+
+#let _rows = helia.query("?X -: tag ?X \"demo\", not tag ?X \"widget\" order by ?X").filter(r => r.X != "index")
+#for r in _rows [
+  - #helia.link(r.X)
+]

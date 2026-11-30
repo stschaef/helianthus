@@ -1,0 +1,2 @@
+// span: state
+#let s = state("x", 0)

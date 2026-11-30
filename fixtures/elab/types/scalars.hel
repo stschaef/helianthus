@@ -1,0 +1,14 @@
+#let n = 1
+#let f = 2.5
+#let s = "text"
+#let b = true
+#let nothing = none
+#let a = auto
+#let l = <label>
+#let sum = 1 + 2
+#let ratio = 7 / 2
+#let mixed = 1 + 2.5
+#let cat = "a" + "b"
+#let cmp = 1 < 2
+#let d = datetime(year: 2026, month: 1, day: 1)
+#let t = type(1)

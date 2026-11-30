@@ -1,0 +1,5 @@
+\title{Fixture preamble}
+
+\def\fixture-preamble/diagrams{\startverb
+\usepackage{tikz-cd}
+\stopverb}

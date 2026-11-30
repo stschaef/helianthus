@@ -1,0 +1,108 @@
+#import "ll1-widget": ll1
+#helia.meta(
+  title: [LL(1) parsing],
+  author: "helia demos",
+  tags: ("demo", "parsing", "grammars"),
+)
+
+A parser turns a flat string of tokens into a tree. An *LL(1) parser* does it
+in the simplest way that could possibly work: it reads the input left to
+right (the first L), builds a leftmost derivation (the second L), and decides
+every step by looking at *one* token ahead (the 1). It needs no backtracking,
+runs in linear time, and is easy to write by hand; the price is that the
+grammar must be of a special shape. This page explains that shape, the sets
+that describe it, and the parsing loop, and then lets you watch all of it.
+
+= Predictive parsing <predictive>
+
+A context-free grammar is a set of productions $A -> alpha$, where $A$ is a
+*nonterminal* and $alpha$ a sequence of terminals and nonterminals (possibly
+empty, written $epsilon$). For arithmetic:
+
+```
+E  -> T E'
+E' -> + T E' | ε
+T  -> F T'
+T' -> * F T' | ε
+F  -> ( E ) | id
+```
+
+A predictive parser keeps a *stack* of grammar symbols, starting with the start
+symbol above the end marker $\$$. At each step it looks at the top of the
+stack and at the next input token $a$ (the *lookahead*):
+
+- if the top is a terminal equal to $a$, it *matches*: pop it and advance;
+- if the top is a nonterminal $A$, it *expands*: pop $A$ and push the body of
+  the production $M[A, a]$, rightmost symbol first, so the leftmost ends on top;
+- if both are $\$$, it *accepts*; anything else is a syntax error.
+
+Every expansion adds the children of one node to the parse tree, so the tree
+grows top-down and left to right as the stack is worked through.
+
+= Nullable, FIRST and FOLLOW <sets>
+
+The table $M$ is computed from three properties of the grammar:
+
+/ Nullable: $A$ is nullable if $A$ can derive the empty string.
+/ FIRST: $"FIRST"(alpha)$ is the set of terminals that can begin a string
+  derived from $alpha$.
+/ FOLLOW: $"FOLLOW"(A)$ is the set of terminals that can appear immediately
+  after $A$ in some sentential form ($\$$ follows the start symbol).
+
+Each is the *least fixpoint* of a set of inclusions: start with everything
+empty, apply the rules until nothing changes. For FIRST, a production
+$A -> X_1 X_2 dots X_n$ puts $"FIRST"(X_1)$ into $"FIRST"(A)$, and
+$"FIRST"(X_2)$ as well if $X_1$ is nullable, and so on. For FOLLOW, a
+production $B -> alpha A beta$ puts $"FIRST"(beta)$ into $"FOLLOW"(A)$, and
+$"FOLLOW"(B)$ as well when $beta$ is nullable. The sets only grow and are
+bounded, so the iteration terminates; the visualizer shows it round by round.
+
+The table then says: put $A -> alpha$ in $M[A, a]$ for every $a in "FIRST"(alpha)$,
+and, if $alpha$ is nullable, for every $a in "FOLLOW"(A)$. The grammar is
+*LL(1)* exactly when no cell receives two productions.
+
+= When a grammar is not LL(1) <conflicts>
+
+Two things go wrong in practice. *Left recursion*, $E -> E + T | T$: both
+alternatives begin with whatever begins $T$, so one token cannot choose
+between them (a FIRST/FIRST conflict), and a predictive parser would expand
+$E$ forever. The standard fix rewrites $A -> A alpha | beta$ into
+$A -> beta A'$ and $A' -> alpha A' | epsilon$, which is exactly how the
+arithmetic grammar above was obtained. *Common prefixes*, $A -> alpha beta_1 | alpha beta_2$,
+are fixed by *left factoring*: $A -> alpha A'$, $A' -> beta_1 | beta_2$.
+
+Some languages are not LL(1) under any rewriting. The *dangling else*,
+$S -> "if" c "then" S S'$ with $S' -> "else" S | epsilon$, is ambiguous: on
+the token $"else"$ the parser may either take it or end the inner statement (a
+FIRST/FOLLOW conflict). Parsers resolve it by always taking the $"else"$,
+attaching it to the nearest $"if"$, which is what the visualizer does when it
+meets a conflict: it picks the first production and says so.
+
+= Errors <errors>
+
+An empty cell $M[A, a]$ is a syntax error, and its row says what was
+expected: exactly the terminals with a non-empty cell. After reporting it, the
+parser recovers in *panic mode*: it skips input tokens until one can follow
+$A$, pops $A$, and carries on, so one run reports more than the first error.
+
+= Try it <try>
+
+Pick a grammar from _Examples_ or write your own, one rule per line. Then go
+through the three tabs in order: the sets and their fixpoint rounds (changed
+cells are highlighted), the table (conflicts in red, with an explanation), and
+the parse, where _Play_ animates the stack, the input tape and the growing
+tree. Change the input to `id + * id` to see an error and its recovery.
+
+#ll1(preset: 0)
+
+For a lecture, the same material is a slide deck with animated scenes:
+#helia.link("ll1-slides")[the fixpoints, the table and a parse, step by step].
+
+= Exercises <exercises>
+
++ Load the left-recursive grammar and remove the left recursion by hand, until
+  the table has no conflicts.
++ Extend the arithmetic grammar with subtraction and division. Why do they go
+  into $E'$ and $T'$, and not into new nonterminals?
++ In the JSON grammar, why does `Members` need the helper `MoreMem` instead of
+  `Members -> Pair , Members | Pair | ε`?

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "action.run",
+  "description": "Evaluate an action's run closure with the parameters (coerced to the declared types; strings are parsed) to concrete edits (set, create, append, ref.add; with bind/$name references), validate them all-or-nothing, and apply them (or only preview them with dry_run). Over HTTP, a run that writes is refused (-32001) without helia serve --allow-edit; an action with permission network also needs [actions] allow-network = true (-32001 otherwise); dry runs are always allowed. Unknown actions and bad parameters are -32602; an error in the closure is -32000. Conflicts and invalid edits are results (ok: false). Followed by a rebuild when files changed.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["name"],
+    "properties": {
+      "name": { "type": "string" },
+      "params": { "type": ["object", "null"] },
+      "dry_run": { "type": ["boolean", "null"] },
+      "force": { "type": ["boolean", "null"] }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["action", "entry", "permission", "edits", "ok", "dry_run", "force", "applied", "unchanged", "conflicts", "errors", "results", "paths"],
+    "additionalProperties": false,
+    "properties": {
+      "action": { "type": "string" },
+      "entry": { "type": "string" },
+      "permission": { "enum": ["create", "edit", "network"] },
+      "edits": { "type": "array", "items": { "type": "object", "required": ["op"] } },
+      "ok": { "type": "boolean" },
+      "dry_run": { "type": "boolean" },
+      "force": { "type": "boolean" },
+      "applied": { "type": "integer", "minimum": 0 },
+      "unchanged": { "type": "integer", "minimum": 0 },
+      "conflicts": { "type": "integer", "minimum": 0 },
+      "errors": { "type": "integer", "minimum": 0 },
+      "paths": { "type": "array", "items": { "type": "string" } },
+      "results": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["index", "op", "status"],
+          "additionalProperties": false,
+          "properties": {
+            "index": { "type": "integer", "minimum": 0 },
+            "op": { "type": "string" },
+            "status": { "enum": ["applied", "unchanged", "ok", "conflict", "error"] },
+            "id": { "type": "string" },
+            "field": { "type": "string" },
+            "path": { "type": "string" },
+            "message": { "type": "string" },
+            "expected": {},
+            "actual": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# agda-to-js: compile an Agda program to one JavaScript file, for the
+# `agda-js` runner of @base/runner (runs in the fx-runner widget's Worker).
+#
+# Input (stdin): the first line holds extra agda flags (may be empty); the
+# rest is the main module, which must define `main : IO ⊤`. Output: a
+# self-contained script. Agda's ES6 modules (`agda --js --js-es6`) are
+# wrapped into functions and linked by a tiny loader, so no bundler is
+# needed; loading the script runs `main`.
+#
+# Environment:
+#   FX_FAKE_TOOLS=1   do not run Agda; print a script that logs a fake line,
+#                     or fail when the module contains FAKE-TYPE-ERROR.
+#   FX_AGDA           agda command (default: agda)
+set -euo pipefail
+
+IFS= read -r flags || true
+code=$(cat)
+name=$(printf '%s\n' "$code" | sed -nE 's/^module[[:space:]]+([^[:space:]]+).*/\1/p' | head -n1)
+if [[ -z "$name" ]]; then
+  echo "agda-to-js: the program has no top-level 'module NAME where' line" >&2
+  exit 1
+fi
+
+if [[ "${FX_FAKE_TOOLS:-}" == 1 ]]; then
+  if [[ "$code" == *FAKE-TYPE-ERROR* ]]; then
+    echo "agda-to-js (fake): $name.agda: type error" >&2
+    exit 1
+  fi
+  printf 'console.log("fake-agda-js: %s %s");\n' "$name" "$(printf '%s' "$code" | sha256sum | cut -c1-16)"
+  exit 0
+fi
+
+agda_cmd=${FX_AGDA:-agda}
+if ! command -v "$agda_cmd" >/dev/null 2>&1; then
+  echo "agda-to-js: '$agda_cmd' not found on PATH" >&2
+  exit 127
+fi
+
+# Resolved (macOS /tmp -> /private/tmp): Agda reports real paths, and the
+# scratch prefix is stripped from its messages textually.
+work=$(cd "$(mktemp -d)" && pwd -P)
+trap 'rm -rf "$work"' EXIT
+file="$work/src/${name//.//}.agda"
+mkdir -p "$(dirname "$file")"
+printf '%s\n' "$code" > "$file"
+# shellcheck disable=SC2086
+if ! out=$(cd "$work/src" && "$agda_cmd" $flags --js --js-es6 --compile-dir="$work/out" "${name//.//}.agda" 2>&1); then
+  out=${out//"$work/src/"/}
+  printf '%s\n' "$out" >&2
+  exit 1
+fi
+
+printf '(() => {\n"use strict";\nconst __fx_mods = {}, __fx_cache = {};\n'
+printf 'const __fx_req = (n) => { if (!(n in __fx_cache)) { __fx_cache[n] = {}; __fx_cache[n] = __fx_mods[n](); } return __fx_cache[n]; };\n'
+for f in "$work"/out/*.mjs; do
+  m=$(basename "$f" .mjs)
+  printf '__fx_mods[%s] = function () {\n' "\"$m\""
+  sed -E \
+    -e 's/^import[[:space:]]+([A-Za-z0-9_$]+)[[:space:]]+from[[:space:]]+"\.\/(.+)\.mjs";[[:space:]]*$/const \1 = __fx_req("\2");/' \
+    -e 's/^;?[[:space:]]*export default exports;[[:space:]]*$/return exports;/' \
+    "$f"
+  printf '\n};\n'
+done
+printf '__fx_req("jAgda.%s");\n})();\n' "$name"

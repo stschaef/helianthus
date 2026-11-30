@@ -1,0 +1,42 @@
+---
+source: crates/helia-scene/tests/build.rs
+expression: deck
+---
+<div class="helia-widget" data-props="{&quot;mode&quot;:&quot;page&quot;,&quot;engine&quot;:&quot;helia&quot;,&quot;theme&quot;:&quot;helia&quot;,&quot;transition&quot;:&quot;fade&quot;,&quot;aspect&quot;:1.7777777777777777,&quot;controls&quot;:true,&quot;progress&quot;:true,&quot;slide-number&quot;:true,&quot;vim&quot;:true}" data-widget="helia-slides"><div class="helia-reveal reveal">
+<div class="helia-slides slides">
+<section class="helia-slide title-slide">
+<h2 class="helia-heading">A small deck</h2>
+<div class="helia-subtitle">Testing</div>
+<div class="helia-authors">Tester</div>
+<div class="helia-date">2026-09-24</div>
+</section>
+<section class="helia-slide stack">
+<section class="helia-slide">
+<h2 class="helia-heading">First</h2>
+<ul>
+<li>one</li>
+</ul>
+<div class="helia-fragment fragment fade-in">
+<ul>
+<li>two</li>
+</ul>
+</div>
+<aside class="helia-notes notes">Say hello.</aside>
+</section>
+<section class="helia-slide">
+<h2 class="helia-heading">Sub</h2>
+<div class="helia-fragment fragment fade-up">Appears.</div>
+</section>
+</section>
+<section class="helia-slide">
+<h2 class="helia-heading">Second</h2>
+<div class="helia-columns" data-count="2">
+<div class="helia-column">Left</div>
+<div class="helia-column">Right</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>

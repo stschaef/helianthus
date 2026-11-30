@@ -1,0 +1,9 @@
+---
+source: crates/helia-render/tests/elements.rs
+expression: normalize_html(&r.body_html)
+---
+<p>a<sup class="helia-footnote-ref" id="fnref-1"><a href="#fn-1" role="doc-noteref">1</a></sup><sup class="helia-footnote-ref" id="fnref-2"><a href="#fn-2" role="doc-noteref">2</a></sup></p>
+<section aria-label="Footnotes" class="helia-footnotes">
+<div class="helia-footnote" id="fn-1" role="doc-footnote"><a aria-label="Back to reference 1" class="helia-footnote-back" href="#fnref-1">1</a> <div class="helia-footnote-body">first</div></div>
+<div class="helia-footnote" id="fn-2" role="doc-footnote"><a aria-label="Back to reference 2" class="helia-footnote-back" href="#fnref-2">2</a> <div class="helia-footnote-body">second</div></div>
+</section>

@@ -1,0 +1,11 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% A kind filter (through is-kind) joined with a tag.\n?X -:\n  is-kind ?X \"reference\",\n  tag ?X \"conference\"\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+-------
+@ref-03
+@ref-05
+@ref-06
+(3 rows)

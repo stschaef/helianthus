@@ -1,0 +1,2 @@
+// span: datetime.today()
+#let d = datetime.today()

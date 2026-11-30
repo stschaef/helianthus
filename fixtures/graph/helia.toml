@@ -1,0 +1,12 @@
+# The graph view (docs/manual/widgets.md "Graph view") over
+# the synthetic 700-entry project: entries of fixtures/synthetic-700 plus a
+# page mounting @base/graph and one entry with the neighbourhood panel.
+[project]
+entries = ["../synthetic-700/project/entries", "entries"]
+store = ".store"
+id-prefix = "syn"
+default-visibility = "public"
+
+
+[widgets]
+inline-props-limit = 8192

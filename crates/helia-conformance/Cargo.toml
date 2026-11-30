@@ -1,0 +1,27 @@
+[package]
+name = "helia-conformance"
+description = "Conformance test suite for the Helianthus compiler (black-box)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[dependencies]
+helia-core.workspace = true
+helia-build.workspace = true
+helia-daemon.workspace = true
+helia-testing.workspace = true
+camino.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+# Text/link extraction for PDF export tests (already in Cargo.lock via helia-pdf).
+lopdf = "0.45"
+
+# All integration tests build into one binary (tests/it.rs) to keep the
+# build cache small; each former tests/<name>.rs is the module `<name>`.
+[[test]]
+name = "it"
+path = "tests/it.rs"

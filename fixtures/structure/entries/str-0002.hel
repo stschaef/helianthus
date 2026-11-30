@@ -1,0 +1,3 @@
+#helia.meta(title: [Linker])
+
+Cross-entry links: @str-0001:proof and @str-0001:setup and #helia.link("str-0001:main")[main].

@@ -1,0 +1,14 @@
+#helia.meta(title: [Typed links])
+
+= Papers
+Monads: #link("doi:10.1016/0890-5401(91)90052-4"). Unknown DOI: #link("doi:10.9999/NOPE")[a paper].
+Preprint #link("arxiv:1501.00001v2") and #link("arxiv:2101.99999").
+
+= Elsewhere
+#link("isbn:978-0-262-51087-5"), #link("file:draft.txt")[the draft], #link("agda:Data.Nat.Base#1234"),
+#link("github:typst/typst#1"), #helia.link("nlab:adjoint functor"), #link("wiki:Monad (category theory)"),
+#link("mailto:someone@example.org"), #link("lean:Nat.succ"), #link("ticket:lk-0002"), #link("ticket:42"),
+#link("https://example.org")[plain].
+
+#import "@base/links": github
+#github.link("typst/typst")[the repo]

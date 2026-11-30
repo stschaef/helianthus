@@ -1,0 +1,6 @@
+#import "inc-macros": greet
+#helia.meta(title: [Note 4])
+
+#greet("reader 4")
+
+Some prose for note 4.

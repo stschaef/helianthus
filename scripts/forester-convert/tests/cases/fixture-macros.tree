@@ -1,0 +1,24 @@
+\title{Fixture macros}
+\import{fixture-preamble}
+
+\def\prn[x]{#{\mathopen{}\left(\x\right)\mathclose{}}}
+\def\cat[a]{#{\mathbf{\a}}}
+\def\lto[a][b]{#{{\a} \multimap_L {\b}}}
+\def\Hom[c][x][y]{#{\mathbf{hom}_{\c}\prn{\x,\y}}}
+\def\N{#{\mathbb{N}}}
+\def\inv{^{-1}}
+\def\citek[uid]{\let\escape[x]{\x}[\escape{[\uid]}](\uid)}
+\def\mark[body]{\<html:mark>{\body}}
+\def\proof[body]{
+ \scope{
+   \put\transclude/toc{false}
+   \subtree{
+     \taxon{proof}
+     \body
+   }
+ }
+}
+\def\tikzfig[body]{\figure{\tex{\fixture-preamble/diagrams}{\body}}}
+\def\deplambek{Dependent Lambek Calculus}
+
+\p{Macros shared by the fixtures.}

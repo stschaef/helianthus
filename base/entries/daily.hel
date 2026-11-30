@@ -1,0 +1,84 @@
+// @base/daily: one entry per day.
+//
+// A daily's `date` is required. Its page lists, after the body:
+// - the open todos due that day (`todo(X, S, D)` with D the daily's date),
+// - the other entries dated that day,
+// - links to the previous and next daily.
+// Relation: `daily(entry, date)`.
+#import "@base/note": page-layout, q, fmt-date
+#helia.meta(title: [The daily kind], tags: ("base",))
+
+/// Previous and next entries of `kind` by date, relative to `entry`.
+#let date-nav(entry, kind) = {
+  let me = q(entry.id)
+  let prev = helia.query(
+    "?X, ?D -: date " + me + " ?E, kind ?X " + q(kind) + ", date ?X ?D, ?D < ?E\norder by ?D desc\nlimit 1",
+  )
+  let next = helia.query(
+    "?X, ?D -: date " + me + " ?E, kind ?X " + q(kind) + ", date ?X ?D, ?D > ?E\norder by ?D\nlimit 1",
+  )
+  if prev.len() > 0 or next.len() > 0 {
+    helia.group("date-nav", {
+      if prev.len() > 0 { helia.span("prev", [← #helia.link(prev.first().X)]) }
+      [ ]
+      if next.len() > 0 { helia.span("next", [#helia.link(next.first().X) →]) }
+    })
+  }
+}
+
+/// Open todos due on this entry's date.
+#let due-today(entry) = {
+  let rows = helia.query(
+    "closed ?X <- todo ?X \"done\" ?Any\n"
+      + "closed ?X <- todo ?X \"cancelled\" ?Any\n"
+      + "?X, ?S -: date " + q(entry.id) + " ?D, todo ?X ?S ?Due, days-between ?D ?Due = 0, not closed ?X, not unlisted ?X\n"
+      + "order by ?X",
+  )
+  if rows.len() > 0 {
+    helia.group("due-today", {
+      [== Due today]
+      list(..rows.map(r => [#helia.span("status", [#r.S], status: r.S) #helia.link(r.X)]))
+    })
+  }
+}
+
+/// Other entries dated the same day (dates may carry a time of day).
+#let dated-today(entry) = {
+  let me = q(entry.id)
+  let rows = helia.query(
+    "?X -: date " + me + " ?D, date ?X ?E, days-between ?D ?E = 0, ?X != " + me + ", not unlisted ?X\norder by ?X",
+  )
+  if rows.len() > 0 {
+    helia.group("dated-today", {
+      [== Written this day]
+      list(..rows.map(r => helia.link(r.X)))
+    })
+  }
+}
+
+#let daily-layout(entry, body) = page-layout(entry, body, after: {
+  due-today(entry)
+  dated-today(entry)
+  date-nav(entry, "daily")
+})
+
+#let daily = helia.kind(
+  name: "daily",
+  extends: "note",
+  fields: (
+    date: (type: "date"),
+  ),
+  relations: (
+    daily: ("date",),
+  ),
+  layout: daily-layout,
+  skeletons: (
+    default: ```
+      #import "@base/daily": daily
+      #show: daily
+      #helia.meta(title: [$DATE], date: "$DATE", author: "$AUTHOR")
+
+      $CURSOR
+      ```,
+  ),
+)

@@ -1,0 +1,49 @@
+// Every block and inline element, in one note.
+#set heading(numbering: "1.")
+#helia.meta(
+  title: [Every element],
+  author: "helia",
+  date: "2026-09-24",
+  tags: ("fixture", "elements"),
+  visibility: "public",
+)
+
+= Headings and paragraphs <intro>
+
+A paragraph with _emphasis_, *strong*, `raw span`, a #link("https://typst.app")[link],
+an entry link @min-0002, a labelled reference @intro, a line break \
+and inline math $a^2 + b^2 = c^2$ and a footnote.#footnote[The footnote body.]
+
+$ sum_(i=1)^n i = (n(n+1))/2 $
+
+== Lists
+
+- first bullet
+- second bullet
+  - nested bullet
+
++ first enumerated
++ second enumerated
+
+/ Term: its description.
+/ Other: another description.
+
+== Code and quotes
+
+```python
+def hello():
+    return "world"
+```
+
+#quote(block: true, attribution: [Someone])[A block quotation.]
+
+#figure(
+  table(columns: 2, [*A*], [*B*], [1], [2]),
+  caption: [A small table.],
+)
+
+#image("diagram.svg", alt: "A diagram")
+
+#helia.html("aside", (class: "note"), [Raw HTML aside.])
+
+Escapes: \#, \$, \*. // a comment

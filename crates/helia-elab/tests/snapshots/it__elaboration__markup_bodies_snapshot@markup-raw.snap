@@ -1,0 +1,37 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "Inline ",
+                ),
+                RawSpan {
+                    lang: None,
+                    text: "raw",
+                },
+                Text(
+                    " and ",
+                ),
+                RawSpan {
+                    lang: Some(
+                        "rust",
+                    ),
+                    text: "fn inline()",
+                },
+                Text(
+                    " with a language.",
+                ),
+            ],
+        ),
+        Raw {
+            lang: Some(
+                "python",
+            ),
+            text: "def block():\n    return 1",
+        },
+    ],
+)

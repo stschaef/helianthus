@@ -1,0 +1,19 @@
+#helia.meta(title: [Project link types])
+
+/// `lean:Nat.succ`: Mathlib documentation search.
+#let lean = helia.link-type(
+  name: "lean",
+  url: "https://leanprover-community.github.io/mathlib4_docs/find/?pattern={}",
+  badge: "Lean",
+  title: t => raw(t),
+  style: (accent: "#5a3fa0", class: "lean-link"),
+  description: "Mathlib 4 declarations.",
+)
+
+/// `doi:` overridden? No: the first entry of `[links] types` declaring a
+/// scheme wins, so this project's `ticket:` is new and `doi:` stays base.
+#let ticket = helia.link-type(
+  name: "ticket",
+  url: t => if t.starts-with("lk-") { (entry: t) } else { "https://tracker.example/" + t },
+  badge: "#",
+)

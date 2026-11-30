@@ -1,0 +1,36 @@
+// @base/relations: the queries kinds ask of the fact database, by name.
+//
+//   #import "@base/relations": related, related-to, works-by, quote
+//   related("phd-advisor", "alice")      // the entries alice names as advisor
+//   related-to("phd-advisor", "bob")     // the entries naming bob as advisor
+//   works-by("bob", ("reference",))      // bob's works of those kinds, newest first
+//   works-by("bob", (talk: "speaker"))   // .. naming bob in another relation
+//
+// A kind's `relations:` (@base/note, `helia.kind`) turns fields into
+// relations `rel(entry, value)`; these read them in either direction, so an
+// inverse (students, citing works) is never kept by hand.
+#helia.meta(title: [Relations], tags: ("base",))
+
+/// A string as a Datalog constant.
+#let quote(s) = "\"" + str(s).replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
+/// The values `rel(id, ?)` relates `id` to (empty values dropped), without duplicates.
+#let related(rel, id) = {
+  helia.query("?X -: " + rel + " " + quote(id) + " ?X, ?X != \"\"").map(r => r.X).dedup()
+}
+
+/// The entries `rel(?, id)` relates to `id`: the inverse of `related`.
+#let related-to(rel, id) = helia.query("?X -: " + rel + " ?X " + quote(id)).map(r => r.X).dedup()
+
+/// The listed entries of any of `kinds` (a kind or one extending it) that `id`
+/// is an author of, newest first. `kinds` may instead be a dictionary from kind
+/// to the relation naming the person: `(talk: "speaker", video: "author")`.
+#let works-by(id, kinds) = {
+  let by = if type(kinds) == dictionary { kinds } else { kinds.map(k => (k, "author")).to-dict() }
+  let rules = by.pairs().map(((k, rel)) => {
+    "work ?X <- is-kind ?X " + quote(k) + ", " + rel + " ?X " + quote(id)
+  }).join("\n")
+  let query = "?X, ?D -: work ?X, not unlisted ?X, sort-date ?X ?D\norder by ?D desc"
+  let rows = helia.query(rules + "\n" + query)
+  rows.map(r => r.X).dedup()
+}

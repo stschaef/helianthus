@@ -1,0 +1,16 @@
+# Actions (docs/manual/actions.md): actions declared in entries, run by the
+# CLI, the daemon and `helia apply`. Tests copy this project and toggle
+# `[actions] allow-network` / `[references] contact-email`.
+[project]
+entries = ["entries"]
+store = ".store"
+id-prefix = "ac"
+default-visibility = "public"
+author = "helia"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+
+[build]
+default-profile = "public"

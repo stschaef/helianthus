@@ -1,0 +1,15 @@
+#import "@base/note": page-layout
+#helia.meta(title: [Parity macros], tags: ("parity",))
+
+/// Greets.
+#let greet(name) = [Hello, #name!]
+
+#let box(body, title: [Note]) = helia.group("box", [*#title.* #body], kind: "note")
+
+#let recipe = helia.kind(
+  name: "recipe",
+  fields: (servings: (type: "number"), steps: (type: "list", default: ())),
+  relations: (serves: ("servings",)),
+  layout: (entry, body) => page-layout(entry, body, extra: [Serves #entry.meta.servings.]),
+  transcluded: (entry, body) => helia.group("card", body),
+)

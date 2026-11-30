@@ -1,0 +1,275 @@
+# Math translation corpus (T9). One formula per line: TeX <TAB> expected typst,
+# or TeX <TAB> !katex <reason> for formulas that fall back to the katex extern.
+# The first block is taken from the public trees of the author's forest (TeX
+# after Forester macro expansion); the second is hand-written.
+ [0] \colonequals  \bot  	[ 0 ] ≔ ⊥
+{A}^{*}	A^*
+A \And  A	A \& A
+A \And  A \cong  A	A \& A ≅ A
+A \colonequals  \textstyle \mathchoice {\textstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}{\textstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}{\scriptstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}{\scriptscriptstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}. \top 	A ≔ inline(inline(scripts(⊕)_(lr(( n \: bb(N) )))) . ⊤)
+{A}^{*} \cong  \mu  x . \epsilon  \oplus  {\mathopen {}\left (x \otimes  A\right )\mathclose {}}	A^* ≅ mu x . ϵ ⊕ lr(( x ⊗ A ))
+{A}^{*} \cong  \textstyle \mathchoice {\textstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}{\textstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}{\scriptstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}{\scriptscriptstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}. \textrm {char}^{\otimes  n}	A^* ≅ inline(inline(scripts(⊕)_(lr(( n \: bb(N) )))) . "char"^(⊗ n))
+A \hookrightarrow  \mathsf {Fin}	A ↪ sans("Fin")
+a \in  Typ	a ∈ T y p
+[ \alpha  : a ]	[ alpha : a ]
+\alpha 	alpha
+\alpha  \beta 	alpha beta
+\And 	\&
+A \otimes  B	A ⊗ B
+b \in  B	b ∈ B
+\bot 	⊥
+b \to  c \times  d	b -> c × d
+\chi _{A}	chi_A
+\chi _{A} : X \to  \mathsf {bool}	chi_A : X -> sans("bool")
+ c \not  \in  \mathsf {First}(A) := A \And  (\texttt {"}c\texttt {"} \otimes  \top ) \vdash  \bot 	c ∉ sans("First") ( A ) ≔ A \& ( mono("\"") c mono("\"") ⊗ ⊤ ) ⊢ ⊥
+ c \not  \in  \mathsf {FLast}(A) := A \And  (A \otimes  \texttt {"}c\texttt {"} \otimes  \top ) \vdash  \bot 	c ∉ sans("FLast") ( A ) ≔ A \& ( A ⊗ mono("\"") c mono("\"") ⊗ ⊤ ) ⊢ ⊥
+C\times  C\xrightarrow {\otimes }C	C × C limits(⟶)^⊗ C
+c \times  d	c × d
+C[X \otimes  Y , Z] \cong  C[ X , [Y , Z]]	C [ X ⊗ Y , Z ] ≅ C [ X , [ Y , Z ] ]
+\Delta  : A \vdash  A \And  A	Delta : A ⊢ A \& A
+\Delta (\mathbb {N})	Delta ( bb(N) )
+\Delta (X)c \colonequals  X	Delta ( X ) c ≔ X
+\Delta (X) : C^{op} \to  \mathbf {Set}	Delta ( X ) : C^(o p) -> bold("Set")
+( \dots  ((x_1 x_2) x_3) \dots  x_n) \to  y	( … ( ( x_1 x_2 ) x_3 ) … x_n ) -> y
+! : d \to  \top 	! : d -> ⊤
+D(X) = 2 \times  X^{\mathcal {A}}	D ( X ) = 2 × X^(cal(A))
+e , e' : A \vdash  B	e , e' : A ⊢ B
+e = e'	e = e'
+\epsilon 	ϵ
+f_1 : b \to  c	f_1 : b -> c
+f_2 : b \to  d	f_2 : b -> d
+f : A \hookrightarrow  C	f : A ↪ C
+f : b \to  c	f : b -> c
+f : b \to  p	f : b -> p
+F : C \to  S	F : C -> S
+F : D \to  C	F : D -> C
+f, g : A \to  B	f , g : A -> B
+f , g : c \to  d	f , g : c -> d
+\forall  x \in  D . N(x) \in  A	∀ x ∈ D . N ( x ) ∈ A
+f \otimes  g : A \otimes  B \to  C \otimes  D	f ⊗ g : A ⊗ B -> C ⊗ D
+g : B \hookrightarrow  D	g : B ↪ D
+g \to  \Omega 	g -> Omega
+I\in  C	I ∈ C
+I, {} \multimap _L {}, {} \multimap _R {}	I , scripts(⊸)_L , scripts(⊸)_R
+I\otimes  x \xrightarrow {\lambda _{x}}x	I ⊗ x limits(⟶)^(lambda_x) x
+I \subset  K[x_{0}, \dots , x_{n}]	I ⊂ K [ x_0 , … , x_n ]
+\kappa 	kappa
+K[x_{0}, \dots , x_{n}]	K [ x_0 , … , x_n ]
+\mathbb {N}	bb(N)
+\mathbb {N} \times  \mathbb {N}	bb(N) × bb(N)
+\mathbf {Set}	bold("Set")
+\mathcal {A}	cal(A)
+\mathcal {C}	cal(C)
+ {\mathopen {}\left \lvert (A \otimes  B) w\right \rvert \mathclose {}} \leq  \Sigma _{w_{1} \texttt { ++ } w_{2} = w} {\mathopen {}\left \lvert A w_{1}\right \rvert \mathclose {}} {\mathopen {}\left \lvert B w_{2}\right \rvert \mathclose {}}  	lr(| ( A ⊗ B ) w |) ≤ Sigma_(w_1 mono(" ++ ") w_2 = w) lr(| A w_1 |) lr(| B w_2 |)
+{\mathopen {}\left (x\otimes  y\right )\mathclose {}}\otimes  z \xrightarrow {\alpha _{x,y,z}} x\otimes {\mathopen {}\left (y\otimes  z\right )\mathclose {}}	lr(( x ⊗ y )) ⊗ z limits(⟶)^(alpha_(x \, y \, z)) x ⊗ lr(( y ⊗ z ))
+\mathrm {sup}{\mathopen {}\left (x\right )\mathclose {}}_{n \geq  0} = x {y}^{*} z	"sup" lr(( x ))_(n ≥ 0) = x y^* z
+\mathsf {bool}	sans("bool")
+\mathsf {eq}_{f,g} \colonequals  \mathchoice {\textstyle \sum _{{\mathopen {}\left (a : A\right )\mathclose {}}}}{\textstyle \sum _{{\mathopen {}\left (a : A\right )\mathclose {}}}}{\scriptstyle \sum _{{\mathopen {}\left (a : A\right )\mathclose {}}}}{\scriptscriptstyle \sum _{{\mathopen {}\left (a : A\right )\mathclose {}}}}{{\mathopen {}\left (f(a) = g(a)\right )\mathclose {}}}	sans("eq")_(f , g) ≔ inline(∑_(lr(( a \: A )))) lr(( f ( a ) = g ( a ) ))
+\mathsf {eq}	sans("eq")
+\mathsf {Fin} \colonequals  \textstyle \mathchoice {\textstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}{\textstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}{\scriptstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}{\scriptscriptstyle \oplus _{{\mathopen {}\left (n : \mathbb {N}\right )\mathclose {}}}}. [n]	sans("Fin") ≔ inline(inline(scripts(⊕)_(lr(( n \: bb(N) )))) . [ n ])
+\mathsf {Fin} \otimes  \mathsf {Fin}	sans("Fin") ⊗ sans("Fin")
+\mathsf {Fin}	sans("Fin")
+ \mathsf {First}(A) = \{ c ~|~ \exists  w . cw \in  L(A) \}	sans("First") ( A ) = { c space | space ∃ w . c w ∈ L ( A ) }
+\mathsf {First}(\cdot )	sans("First") ( ⋅ )
+\mathsf {First}(r) \cap  \mathsf {First}(r') = \emptyset 	sans("First") ( r ) ∩ sans("First") ( r' ) = ∅
+\mathsf {First}(r)	sans("First") ( r )
+\mathsf {FLast}(A) \cap  \mathsf {First}(B) = \emptyset 	sans("FLast") ( A ) ∩ sans("First") ( B ) = ∅
+ \mathsf {FLast}(A) = \{ c ~|~ \exists  w , w_A . w_A \in  L(A) \land  w_Acw \in  L(A) \}	sans("FLast") ( A ) = { c space | space ∃ w , w_A . w_A ∈ L ( A ) ∧ w_A c w ∈ L ( A ) }
+\mathsf {FLast}(A)	sans("FLast") ( A )
+\mathsf {FLast}(\cdot )	sans("FLast") ( ⋅ )
+\mathsf {FLast}(r) \cap  \mathsf {First}(r') = \emptyset 	sans("FLast") ( r ) ∩ sans("First") ( r' ) = ∅
+\mathsf {FLast}(r) \cap  \mathsf {First}(r) = \emptyset 	sans("FLast") ( r ) ∩ sans("First") ( r ) = ∅
+\mathsf {FLast}(r)	sans("FLast") ( r )
+\mathsf {log(S)}	sans("log" ( "S" ))
+\mathsf {Null}(\cdot )	sans("Null") ( ⋅ )
+ [\mathsf {suc}(n)] \colonequals  \top  \oplus  [ n ]	[ sans("suc") ( n ) ] ≔ ⊤ ⊕ [ n ]
+ [\mathsf {suc}(n)] \colonequals  \top  \oplus  [n] 	[ sans("suc") ( n ) ] ≔ ⊤ ⊕ [ n ]
+\mathsf {true} , \mathsf {false} : \top  \to  \Omega 	sans("true") , sans("false") : ⊤ -> Omega
+\mathsf {true}	sans("true")
+\mu  (\alpha  : a) : C[ 1 , \omega  (\alpha ) ]	mu ( alpha : a ) : C [ 1 , omega ( alpha ) ]
+\mu  x . \epsilon  \oplus  {\mathopen {}\left (A \otimes  x\right )\mathclose {}}	mu x . ϵ ⊕ lr(( A ⊗ x ))
+n + 1	n + 1
+ \neg  \mathsf {Null}(A) := A \And  \epsilon  \vdash  \bot 	¬ sans("Null") ( A ) ≔ A \& ϵ ⊢ ⊥
+\neg  (\mathsf {Null}(r) \land  \mathsf {Null}(r'))	¬ ( sans("Null") ( r ) ∧ sans("Null") ( r' ) )
+\neg  \mathsf {Null}(r)	¬ sans("Null") ( r )
+n : \mathbb {N}	n : bb(N)
+ [n^{m}] \cong  [m] \to  [n] 	[ n^m ] ≅ [ m ] -> [ n ]
+ [n + m] \cong  [n] \oplus  [m] 	[ n + m ] ≅ [ n ] ⊕ [ m ]
+ [nm] \cong  [n] \times  [m] 	[ n m ] ≅ [ n ] × [ m ]
+(N, z , s)	( N , z , s )
+\omega  (b)	omega ( b )
+\Omega 	Omega
+\oplus 	⊕
+\otimes 	⊗
+- \otimes  Y : C \to  C	- ⊗ Y : C -> C
+P \cong  よ c	P ≅ よ c
+p : c \to  \Omega 	p : c -> Omega
+(Pf)(x)	( P f ) ( x )
+\phi  : d \hookrightarrow  c	ϕ : d ↪ c
+\pi _{1} : A \And  A \vdash  A	pi_1 : A \& A ⊢ A
+\pi _1	pi_1
+\pi _{2} : A \And  A \vdash  A	pi_2 : A \& A ⊢ A
+\pi _2	pi_2
+\pi  \circ  f = \pi  \circ  g	pi ∘ f = pi ∘ g
+\pi  : \mathsf {eq} \to  c	pi : sans("eq") -> c
+p_{\phi } \circ  \phi  = \mathsf {true} \circ  !_{d}	p_ϕ ∘ ϕ = sans("true") ∘ scripts(!)_d
+p_{\phi } : c \to  \Omega 	p_ϕ : c -> Omega
+P, Q \to  xy	P , Q -> x y
+p \to  c	p -> c
+p \to  d	p -> d
+p : \top  \to  N	p : ⊤ -> N
+P \to  x	P -> x
+Q \to  y	Q -> y
+r \oplus  r'	r ⊕ r'
+r \otimes  r'	r ⊗ r'
+{r}^{*}	r^*
+[s \circ  n] = \top  \oplus  [n]	[ s ∘ n ] = ⊤ ⊕ [ n ]
+\Sigma 	Sigma
+S^{n} I	S^n I
+S^{t} I \colonequals  e^{t \mathsf {log(S)}}	S^t I ≔ e^(t sans("log" ( "S" )))
+S^{t} I	S^t I
+S^{T}	S^T
+\texttt {"}c\texttt {"}	mono("\"") c mono("\"")
+\top 	⊤
+\top  \oplus  A	⊤ ⊕ A
+T \to  x	T -> x
+T \to  x/y	T -> x \/ y
+T \to  y \backslash  x	T -> y ⧵ x
+T \to  y	T -> y
+T , y \to  x	T , y -> x
+U , T , V \to  y	U , T , V -> y
+U , T, y \backslash  x , V \to  z	U , T , y ⧵ x , V -> z
+U , x , V \to  y	U , x , V -> y
+U, x , V \to  z	U , x , V -> z
+U , x/y , T , V \to  z	U , x \/ y , T , V -> z
+U , x , y , V \to  z	U , x , y , V -> z
+U , xy , V \to  z	U , x y , V -> z
+w : \mathrm {String}	w : "String"
+x_{0}, \dots , x_{n}	x_0 , … , x_n
+x_{1}, \dots , x_{n}	x_1 , … , x_n
+x_{1,j}, \dots , x_{n,j}	x_(1 , j) , … , x_(n , j)
+x_1 , x_2 , \dots  , x_n \to  y	x_1 , x_2 , … , x_n -> y
+X \cong  X \times  X	X ≅ X × X
+x_{i,j}	x_(i , j)
+x \in  P c	x ∈ P c
+x \in  (よ c \times  よ d) p	x ∈ ( よ c × よ d ) p
+x_{i}	x_i
+X^{\mathcal {A}}	X^(cal(A))
+x\otimes  I \xrightarrow {\rho _{x}}x	x ⊗ I limits(⟶)^(rho_x) x
+x \to  x	x -> x
+x \to  y	x -> y
+x \to  z	x -> z
+x \to  z/y	x -> z \/ y
+x : X	x : X
+xy \to  z	x y -> z
+(xy) z \to  x (yz)	( x y ) z -> x ( y z )
+x (y z) \to  (xy) z	x ( y z ) -> ( x y ) z
+x,y,z	x , y , z
+X,Y,Z	X , Y , Z
+Y \in  C	Y ∈ C
+{Y} \multimap _L {-}  : C \to  C 	Y scripts(⊸)_L - : C -> C
+{Y} \multimap _R {-}	Y scripts(⊸)_R -
+Y \otimes  -	Y ⊗ -
+y \to  x \backslash  z	y -> x ⧵ z
+y \to  z	y -> z
+y , T \to  x	y , T -> x
+[z] = \bot 	[ z ] = ⊥
+(z,s)	( z , s )
+(よ c \times  よ d) p \cong  (よ c p) \times  (よ d p)	( よ c × よ d ) p ≅ ( よ c p ) × ( よ d p )
+(よ c) \times  (よ d)	( よ c ) × ( よ d )
+よ c \times  よ d	よ c × よ d
+\frac{1}{2} + \dfrac{a+b}{c}	frac(1, 2) + display(frac(a + b, c))
+\sqrt{x^2 + y^2}	sqrt(x^2 + y^2)
+\sqrt[3]{x}	root(3, x)
+\binom{n}{k}	binom(n, k)
+\sum_{i=1}^{\infty} \frac{1}{i^2} = \frac{\pi^2}{6}	∑_(i = 1)^∞ frac(1, i^2) = frac(pi^2, 6)
+\prod_{i \in I} A_i	∏_(i ∈ I) A_i
+\int_0^1 f(x)\,dx	∫_0^1 f ( x ) thin d x
+\oint_{\partial D} \omega	∮_(∂ D) omega
+\bigcup_{n} U_n \cap \bigcap_{m} V_m	⋃_n U_n ∩ ⋂_m V_m
+\bigoplus_{i} M_i \otimes \bigotimes_j N_j	⨁_i M_i ⊗ ⨂_j N_j
+\lim_{n \to \infty} a_n	lim_(n -> ∞) a_n
+\limsup_{n} x_n \leq \sup_{k} y_k	limsup_n x_n ≤ sup_k y_k
+\log n + \ln x + \exp(y)	log n + ln x + exp ( y )
+\sin \theta \cos \phi	sin theta cos ϕ
+\operatorname{colim}_{i} F(i)	op("colim")_i F ( i )
+\operatorname*{argmax}_{x} f(x)	op("argmax", limits: #true)_x f ( x )
+\mathbb{R}^n \times \mathbb{Z}	bb(R)^n × bb(Z)
+\mathcal{C}(A, B)	cal(C) ( A , B )
+\mathfrak{g} \subseteq \mathfrak{h}	frak(g) ⊆ frak(h)
+\mathsf{Set}^{\mathcal{C}^{op}}	sans("Set")^(cal(C)^(o p))
+\mathrm{id}_A	"id"_A
+\mathrm{d}x	upright(d) x
+\mathit{fin}	italic("fin")
+\mathtt{nil}	mono("nil")
+\boldsymbol{\alpha}	bold(alpha)
+\text{if } x > 0	"if " x > 0
+\textbf{Theorem}	bold("Theorem")
+\hat{f} \circ \bar{g} \circ \tilde{h}	hat(f) ∘ macron(g) ∘ tilde(h)
+\overline{A \cup B} = \overline{A} \cap \overline{B}	overline(A ∪ B) = overline(A) ∩ overline(B)
+\vec{v} \cdot \dot{x}	arrow(v) ⋅ dot(x)
+\left\langle x, y \right\rangle	lr(⟨ x \, y ⟩)
+\left\lvert x \right\rvert + \left\| y \right\|	lr(| x |) + lr(‖ y ‖)
+\left\lfloor x \right\rfloor \leq \left\lceil x \right\rceil	lr(⌊ x ⌋) ≤ lr(⌈ x ⌉)
+\left[ 0, 1 \right)	lr([ 0 \, 1 ))
+\left. \frac{df}{dx} \right|_{x=0}	attach(frac(d f, d x) |, b: x = 0)
+\big( a \big) \Big[ b \Big]	( a ) [ b ]
+x \mapsto x^2	x |-> x^2
+A \hookrightarrow B \twoheadrightarrow C	A ↪ B ↠ C
+f \colon A \to B	f : A -> B
+A \xrightarrow{f} B \xleftarrow{g} C	A limits(⟶)^f B limits(⟵)^g C
+X \xrightarrow[\sim]{p} Y	X limits(⟶)_∼^p Y
+\overset{\mathrm{def}}{=}	limits(=)^("def")
+\underset{x}{\operatorname{min}}	limits(op("min"))_x
+a \not\in B, \; c \not= d	a ∉ B , thick c ≠ d
+\neg (p \land q) \iff \neg p \lor \neg q	¬ ( p ∧ q ) ⟺ ¬ p ∨ ¬ q
+\forall x. \exists y. x < y	∀ x . ∃ y . x < y
+\Gamma, x : A \vdash t : B	Gamma , x : A ⊢ t : B
+\Gamma \vDash \phi	Gamma ⊨ ϕ
+\llbracket A \rrbracket	⟦ A ⟧
+a \equiv b \pmod{n}	a ≡ b quad ("mod" thin n)
+f'(x) + f''(x)	f' ( x ) + f'' ( x )
+x_{i}^{2} + x^{2}_{i}	x_i^2 + x_i^2
+{A \otimes B}^{\ast}	attach(A ⊗ B, t: ∗)
+e^{-x^2/2}	e^(- x^2 \/ 2)
+10^{-3} \approx 0.001	10^(- 3) ≈ 0.001
+a_1, a_2, \ldots, a_n	a_1 , a_2 , … , a_n
+a_1 + \cdots + a_n	a_1 + ⋯ + a_n
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}	mat(a, b; c, d)
+\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}	mat(delim: "[", 1, 0; 0, 1)
+\begin{matrix} x & y \end{matrix}	mat(delim: #none, x, y)
+\begin{cases} 0 & x < 0 \\ 1 & x \geq 0 \end{cases}	cases(0 & x < 0, 1 & x ≥ 0)
+\begin{aligned} f(x) &= (x+1)^2 \\ &= x^2 + 2x + 1 \end{aligned}	f ( x ) & = ( x + 1 )^2 \  & = x^2 + 2 x + 1
+\begin{array}{cc} a & b \\ c & d \end{array}	mat(delim: #none, a, b; c, d)
+\alpha \beta \gamma \delta \epsilon \varepsilon \phi \varphi	alpha beta gamma delta ϵ epsilon ϕ phi
+\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Phi \Psi \Omega	Gamma Delta Theta Lambda Xi Pi Sigma Phi Psi Omega
+a \quad b \qquad c \, d \; e \: f \! g	a quad b wide c thin d thick e med f g
+a ~ b	a space b
+x = y \quad \text{and} \quad y = z	x = y quad "and" quad y = z
+\{ x \mid x > 0 \}	{ x ∣ x > 0 }
+\#A = |A|	\# A = | A |
+50\% \text{ off}	50 % " off"
+a/b	a \/ b
+\displaystyle \sum_{i} x_i	display(∑_i x_i)
+\textstyle \int f	inline(∫ f)
+{}^{t}A	""^t A
+\stackrel{?}{=}	limits(=)^?
+\ulcorner \lrcorner	⌜ ⌟
+X \times_{Z} Y	X scripts(×)_Z Y
+A \multimap B	A ⊸ B
+\substack{i < n \\ j < m}	i < n \ j < m
+x \in \mathbb{N}	x ∈ bb(N)
+\mathbf{Set} \to \mathbf{Cat}	bold("Set") -> bold("Cat")
+\cong \simeq \sim \approx	≅ ≃ ∼ ≈
+\begin{tikzcd} A \arrow[r] & B \end{tikzcd}	!katex unsupported environment `tikzcd`
+\color{red} x	!katex unknown command \color
+\textcolor{blue}{y}	!katex unknown command \textcolor
+\newcommand{\foo}{x}	!katex unknown command \newcommand
+\unknownmacro{x}	!katex unknown command \unknownmacro
+\begin{align} a &= b \end{align}	a & = b
+\hspace{1em} x	!katex unknown command \hspace
+\href{http://x}{y}	!katex unknown command \href
+x \\ y	x \ y
+\label{eq:1} x = 1	x = 1
+\cancel{x}	cancel(x)
+\underbrace{a + b}_{n}	underbrace(a + b, n)

@@ -1,0 +1,14 @@
+# Typed links (docs/manual/links.md): the base link types of @base/links
+# plus a project-local `lean:` type, registered through [links] types.
+[project]
+entries = ["entries"]
+assets = ["assets"]
+id-prefix = "lk"
+default-visibility = "public"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+
+[links]
+types = ["my-links", "@base/links"]

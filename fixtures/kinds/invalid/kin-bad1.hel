@@ -1,0 +1,4 @@
+// Expected: E-SCHEMA (required field `deadline` of conference-paper missing).
+#import "kin-0002": conference-paper
+#show: conference-paper
+#helia.meta(title: [No deadline], venue: "ICFP")

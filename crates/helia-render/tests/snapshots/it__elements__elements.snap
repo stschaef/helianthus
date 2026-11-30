@@ -1,0 +1,274 @@
+---
+source: crates/helia-render/tests/elements.rs
+expression: out
+---
+=== paragraph
+<p>Hello, world &amp; friends &lt;3</p>
+=== heading
+<section class="helia-heading-section" data-level="1">
+<details open>
+<summary class="helia-heading-summary"><h2 class="helia-heading">Intro</h2>
+</summary>
+<div class="helia-heading-body">
+<section class="helia-heading-section" data-level="2">
+<details open>
+<summary class="helia-heading-summary"><h3 class="helia-heading">Details</h3>
+</summary>
+<div class="helia-heading-body">
+<section class="helia-heading-section" data-level="3">
+<details open>
+<summary class="helia-heading-summary"><h4 class="helia-heading">Deep</h4>
+</summary>
+<div class="helia-heading-body">
+</div>
+</details>
+</section>
+</div>
+</details>
+</section>
+</div>
+</details>
+</section>
+=== heading-numbered
+<section class="helia-heading-section" data-level="1">
+<details open>
+<summary class="helia-heading-summary"><h2 class="helia-heading"><span class="helia-number">1</span> One</h2>
+</summary>
+<div class="helia-heading-body">
+<section class="helia-heading-section" data-level="2">
+<details open>
+<summary class="helia-heading-summary"><h3 class="helia-heading"><span class="helia-number">1.1</span> One.one</h3>
+</summary>
+<div class="helia-heading-body">
+</div>
+</details>
+</section>
+</div>
+</details>
+</section>
+<section class="helia-heading-section" data-level="1">
+<details open>
+<summary class="helia-heading-summary"><h2 class="helia-heading"><span class="helia-number">2</span> Two</h2>
+</summary>
+<div class="helia-heading-body">
+</div>
+</details>
+</section>
+=== heading-labelled
+<section class="helia-heading-section" data-level="1">
+<details open>
+<summary class="helia-heading-summary"><h2 class="helia-heading" id="intro">Intro</h2>
+</summary>
+<div class="helia-heading-body">
+</div>
+</details>
+</section>
+=== list-tight
+<ul>
+<li>a</li>
+<li>b</li>
+</ul>
+=== list-loose
+<ul data-marker="-">
+<li><p>a</p>
+</li>
+<li><p>b</p>
+<p>c</p>
+</li>
+</ul>
+=== enum
+<ol start="3" type="a">
+<li>x</li>
+<li value="7">y</li>
+</ol>
+=== terms
+<dl class="helia-terms">
+<dt>Term</dt><dd>Its description.</dd>
+</dl>
+=== quote
+<blockquote>
+To be.</blockquote>
+=== quote-attributed
+<figure class="helia-quote"><blockquote>
+To be.</blockquote><figcaption class="helia-attribution">— Hamlet</figcaption></figure>
+=== raw
+<details class="helia-code" open><summary class="helia-code-summary"><span class="helia-code-lang">rust</span> · <span class="helia-code-lines">1 line</span></summary><pre class="helia-raw"><code class="language-rust"><span class="hl hl-rust">fn main() { 1 &lt; 2 }</span></code></pre></details>
+=== raw-nolang
+<details class="helia-code" open><summary class="helia-code-summary"><span class="helia-code-lang">text</span> · <span class="helia-code-lines">2 lines</span></summary><pre class="helia-raw"><code>&lt;b&gt;not bold&lt;/b&gt;
+indented</code></pre></details>
+=== math-display
+<div aria-label="sum_(i=0)^n i" class="helia-math helia-math-display" role="math"><svg class="typst" viewBox="0 0 30 10"><path d="M0 0L1 1" /></svg></div>
+=== math-pending
+<div class="helia-math helia-math-display helia-pending"><code>a &lt;b</code></div>
+=== figure
+<figure class="helia-figure" data-kind="image">
+<div class="helia-image"><img alt="A cat" loading="lazy" src="/assets/387bb2f41ae8.png"></div>
+<figcaption><span class="helia-figure-number">Figure 1</span>: A cat.</figcaption>
+</figure>
+=== table
+<div class="helia-table"><table>
+<thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td></tr>
+</tbody></table></div>
+=== transclude-unexpanded
+<div class="helia-transclude helia-pending" data-entry="target"><a class="helia-entry-link" data-entry="target" href="/target.html">Target entry</a></div>
+=== transcluded
+<section class="helia-transclusion" data-depth="1" data-entry="target">
+<details open>
+<summary class="helia-transclusion-summary"><h2 class="helia-transclusion-title" id="target"><span class="helia-number">1</span> <span class="helia-title">Target entry</span>&nbsp;<a class="helia-slug" href="/target.html">target</a></h2></summary>
+<div class="helia-transclusion-body">
+<p>child body</p>
+</div>
+</details>
+</section>
+=== widget
+<div class="helia-widget" data-props="{&quot;size&quot;:12,&quot;label&quot;:&quot;it&#39;s &lt;ok&gt;&quot;}" data-widget="tetris">fallback</div>
+=== html-block
+<div class="box" data-x="1">inside</div>
+=== pdf
+<div class="helia-pdf"><object aria-label="paper.pdf" data="/assets/e59341911ec8.pdf#page=2" type="application/pdf"><a href="/assets/e59341911ec8.pdf">paper.pdf</a></object></div>
+=== image-block
+<div class="helia-image"><img alt="" loading="lazy" src="https://example.org/a.png"></div>
+=== footnote-def
+<div class="helia-footnote" id="fn-1" role="doc-footnote"><a aria-label="Back to reference 1" class="helia-footnote-back" href="#fnref-1">1</a> <div class="helia-footnote-body">A note.</div></div>
+=== group-header
+<header class="helia-header extra" data-kind="todo" title="T &quot;q&quot;">
+<p>header content</p>
+</header>
+=== group-meta
+<div class="helia-meta">2026-09-24 · Steven</div>
+=== sections-nested
+<p>lead</p>
+<section class="helia-heading-section" data-level="1">
+<details open>
+<summary class="helia-heading-summary"><h2 class="helia-heading">One</h2>
+</summary>
+<div class="helia-heading-body">
+<p>one body</p>
+<section class="helia-heading-section" data-level="2">
+<details open>
+<summary class="helia-heading-summary"><h3 class="helia-heading">One.one</h3>
+</summary>
+<div class="helia-heading-body">
+<p>deeper</p>
+</div>
+</details>
+</section>
+</div>
+</details>
+</section>
+<section class="helia-heading-section" data-level="1">
+<details open>
+<summary class="helia-heading-summary"><h2 class="helia-heading" id="two">Two</h2>
+</summary>
+<div class="helia-heading-body">
+<p>two body</p>
+</div>
+</details>
+</section>
+=== group-collapsible-heading
+<div class="helia-references helia-collapsible">
+<details open>
+<summary class="helia-group-summary"><h2 class="helia-heading">References</h2>
+</summary>
+<div class="helia-group-body">
+<p>[1] Knuth.</p>
+</div>
+</details>
+</div>
+=== group-collapsible-summary
+<div class="helia-definitions helia-collapsible">
+<details>
+<summary class="helia-group-summary"><span class="helia-group-title">Definitions (2)</span></summary>
+<div class="helia-group-body">
+<p>greet, recipe</p>
+</div>
+</details>
+</div>
+=== transcluded-env
+<section class="helia-transclusion" data-depth="1" data-entry="kleene">
+<details open>
+<summary class="helia-transclusion-summary"><h2 class="helia-transclusion-title" id="kleene"><span class="helia-env-label">Theorem 1.</span> <span class="helia-title">Kleene</span>&nbsp;<a class="helia-slug" href="/kleene.html">kleene</a></h2></summary>
+<div class="helia-transclusion-body">
+<div class="helia-env" data-label="Theorem" data-numbered="true">
+<p>Regular iff finite.</p>
+</div>
+</div>
+</details>
+</section>
+=== rule
+<hr>
+=== error-block
+<div class="helia-error" data-code="E-RUNTIME"><span class="helia-error-code">E-RUNTIME</span> boom &lt;here&gt;</div>
+=== island-svg
+<div class="helia-island helia-svg" data-extern="tikz"><svg viewBox="0 0 5 5"><circle cx="2" cy="2" r="1"></circle></svg></div>
+=== island-html
+<div class="helia-island helia-html" data-extern="mermaid"><div class="m"><b>bold</b></div></div>
+=== island-text
+<pre class="helia-island helia-text" data-extern="echo">a &lt; b &amp; c</pre>
+=== island-json
+<pre class="helia-island helia-json" data-extern="data"><code class="language-json">{
+"k": 1,
+"v": [
+true
+]
+}</code></pre>
+=== island-png
+<div class="helia-island helia-png" data-extern="plot"><img alt="plot" src="data:image/png;base64,iVBORw=="></div>
+=== island-asset-img
+<div class="helia-island helia-asset" data-extern="render"><img alt="render" loading="lazy" src="/assets/59e61bd22a87.svg"></div>
+=== island-asset-file
+<div class="helia-island helia-asset" data-extern="render"><a href="/assets/dfc326f7bc2c.csv">data.csv</a></div>
+=== island-error
+<div class="helia-island helia-error" data-code="E-EXTERN" data-extern="broken"><span class="helia-error-code">broken</span> exit status 1</div>
+=== island-pending
+<div class="helia-island helia-pending" data-extern="slow" data-key="3b21fa02a6b72cdd871fff26318a1f6f405e39865da8a54717904e7ace2b00be">rendering slow…</div>
+=== text
+<p>a &amp; b &lt; c &gt; d "e"</p>
+=== emph-strong
+<p><em>em</em> <strong>strong</strong></p>
+=== raw-span
+<p><code class="helia-raw-inline">x &lt; y</code> <code class="helia-raw-inline language-py"><span class="hl hl-py">f()</span></code></p>
+=== link
+<p><a class="helia-link helia-external" href="https://example.org/?a=1&amp;b=2">example</a></p>
+=== link-empty-body
+<p><a class="helia-link" href="/local.html">/local.html</a></p>
+=== link-unsafe
+<p><span class="helia-link helia-unsafe">click</span></p>
+=== entry-link
+<p><a class="helia-entry-link" data-entry="target" href="/target.html">see this</a></p>
+=== entry-link-title
+<p><a class="helia-entry-link" data-entry="target" href="/target.html#sec">Target entry</a></p>
+=== entry-link-untitled
+<p><a class="helia-entry-link" data-entry="nobody" href="/nobody.html">nobody</a></p>
+=== entry-link-hidden
+<p><span class="helia-entry-link helia-unavailable"></span></p>
+=== label-ref
+<p><a class="helia-label-ref" href="#intro">intro</a> <a class="helia-label-ref" href="#intro">Section 1</a></p>
+=== cite
+<p><cite class="helia-cite" data-entry="ref-knuth"><a href="/ref-knuth.html">[1, p. 3]</a></cite></p>
+=== cite-fallback
+<p><cite class="helia-cite" data-entry="ref-knuth"><a href="/ref-knuth.html">[ref-knuth, ch. 2]</a></cite> <cite class="helia-cite" data-entry="hidden">[hidden]</cite></p>
+=== math-inline
+<p>Let <span aria-label="x^2" class="helia-math helia-math-inline" role="math"><svg class="typst" viewBox="0 0 10 10"><path d="M0 0" fill="#000000" /></svg></span>.</p>
+=== math-error
+<p><span class="helia-math helia-math-inline helia-error" data-code="E-TYPST" title="unclosed delimiter"><code>bad(</code></span></p>
+=== island-inline
+<p><span class="helia-island helia-text" data-extern="echo">a &lt; b &amp; c</span></p>
+=== widget-inline
+<p><span class="helia-widget" data-props="null" data-widget="counter">0</span></p>
+=== footnote-uncollected
+<p>a<span class="helia-footnote-inline">note</span></p>
+=== footnote-ref
+<p>a<sup class="helia-footnote-ref" id="fnref-1"><a href="#fn-1" role="doc-noteref">1</a></sup></p>
+=== image-inline
+<p><img alt="icon" class="helia-image" loading="lazy" src="/assets/93e272c093e6.png"></p>
+=== html-inline
+<p><abbr title="HyperText">HTML</abbr></p>
+=== span
+<p><span class="helia-tag" data-value="math">math</span></p>
+=== break
+<p>a<br>b</p>
+=== error-inline
+<p><span class="helia-error" data-code="E-TYPE"><span class="helia-error-code">E-TYPE</span> expected content</span></p>

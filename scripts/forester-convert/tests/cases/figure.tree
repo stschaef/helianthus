@@ -1,0 +1,6 @@
+\title{Figures}
+\import{fixture-macros}
+
+\tikzfig{\startverb
+\begin{tikzcd} A \arrow[r] & B \end{tikzcd}
+\stopverb}

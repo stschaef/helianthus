@@ -1,0 +1,137 @@
+// Definitions: a kind, a macro, an extern.
+#import "@base/note": page-layout
+#helia.meta(title: [Macros for the minimal fixture], visibility: "public")
+
+#let greet(name) = [Hello, #name!]
+
+#let _private-helper(x) = x + 1
+
+/// Minutes as "45 min", "1 h", "1 h 20 min".
+#let fmt-minutes(m) = {
+  let h = int(m / 60)
+  let r = calc.rem(m, 60)
+  if h == 0 { str(m) + " min" } else if r == 0 { str(h) + " h" } else { str(h) + " h " + str(r) + " min" }
+}
+
+/// One ingredient: a dictionary `(qty: "200 g", item: "flour", note: "sifted")`
+/// (`qty` and `note` optional) or a plain string.
+#let ingredient-line(i) = if type(i) == dictionary {
+  let qty = i.at("qty", default: none)
+  let note = i.at("note", default: none)
+  if qty != none { helia.span("recipe-qty", [#qty]) }
+  [ ]
+  helia.span("recipe-item", [#i.item])
+  if note != none { helia.span("recipe-note", [, #note]) }
+} else {
+  helia.span("recipe-item", [#i])
+}
+
+/// Prep, cook, total time and servings as a row of facts.
+#let recipe-facts(entry, compact: false) = {
+  let m = entry.meta
+  let fact(label, value) = helia.span("recipe-fact", {
+    helia.span("recipe-fact-label", label)
+    [ ]
+    helia.span("recipe-fact-value", value)
+  })
+  let items = ()
+  if m.prep > 0 { items.push(fact([Prep], fmt-minutes(m.prep))) }
+  if m.cook > 0 { items.push(fact([Cook], fmt-minutes(m.cook))) }
+  if m.prep > 0 and m.cook > 0 { items.push(fact([Total], fmt-minutes(m.prep + m.cook))) }
+  items.push(fact([Serves], str(m.servings)))
+  let cuisine = m.at("cuisine", default: none)
+  if cuisine != none and not compact { items.push(fact([Cuisine], cuisine)) }
+  helia.group("recipe-facts", items.join([ ]), compact: compact)
+}
+
+/// The ingredient list, as a list of lines.
+#let ingredient-list(entry) = list(..entry.meta.ingredients.map(ingredient-line))
+
+#let recipe-layout(entry, body) = {
+  let m = entry.meta
+  let src = m.at("source", default: none)
+  page-layout(
+    entry,
+    helia.group("recipe", {
+      helia.group("recipe-ingredients", {
+        [= Ingredients]
+        helia.span("recipe-yield", [For #m.servings servings])
+        ingredient-list(entry)
+      }, collapsible: "true")
+      helia.group("recipe-method", {
+        [= Method]
+        body
+      })
+    }),
+    extra: {
+      recipe-facts(entry)
+      if src != none { helia.group("recipe-source", [Adapted from #src.]) }
+    },
+  )
+}
+
+/// The method alone: the body up to its first heading (notes and the rest
+/// follow a heading by convention).
+#let method-of(body) = {
+  let kids = body.fields().at("children", default: none)
+  if kids == none { return body }
+  let out = ()
+  for c in kids {
+    if c.func() == heading { break }
+    out.push(c)
+  }
+  out.join()
+}
+
+/// Inside another entry: a compact card (the backend prints the title) with
+/// the times, the ingredients and the method; notes stay on the page.
+#let recipe-card(entry, body) = helia.group("recipe-card", {
+  recipe-facts(entry, compact: true)
+  helia.group("recipe-card-cols", {
+    helia.group("recipe-ingredients", {
+      helia.span("recipe-label", [Ingredients])
+      ingredient-list(entry)
+    })
+    helia.group("recipe-method", {
+      helia.span("recipe-label", [Method])
+      method-of(body)
+    })
+  })
+}, entry: entry.id, kind: entry.kind)
+
+#let recipe = helia.kind(
+  name: "recipe",
+  extends: "note",
+  fields: (
+    servings: (type: "number"),
+    prep: (type: "number", default: 0),
+    cook: (type: "number", default: 0),
+    ingredients: (type: "list", default: ()),
+    cuisine: (type: "string", optional: true),
+    source: (type: "string", optional: true),
+  ),
+  relations: (
+    serves: ("servings",),
+    // One fact per ingredient: `field.key` projects `item` from each element.
+    ingredient: ("ingredients.item",),
+  ),
+  layout: recipe-layout,
+  transcluded: recipe-card,
+  skeletons: (
+    default: "#import \"min-0003\": recipe\n#show: recipe\n#helia.meta(\n  title: [$TITLE],\n  servings: 2,\n  prep: 10,\n  cook: 20,\n  ingredients: ((qty: \"\", item: \"\"),),\n)\n\n+ $CURSOR\n",
+  ),
+)
+
+#let fakesvg = helia.extern(
+  name: "fakesvg",
+  args: (src: "string"),
+  returns: "svg",
+  run: (
+    command: ("fake-extern", "svg"),
+    stdin: (src) => src,
+    stdout: "svg",
+    timeout: 10,
+    network: false,
+  ),
+  version: "fake-1",
+)

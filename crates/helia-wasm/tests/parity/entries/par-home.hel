@@ -1,0 +1,44 @@
+#import "par-macros": greet, box, recipe
+#set heading(numbering: "1.")
+#helia.meta(title: [Parity home], author: "helia", date: "2026-09-24", tags: ("parity", "home"))
+
+= Introduction <intro>
+
+#greet("reader") A paragraph with _emphasis_, *strong*, `raw`, a
+#link("https://typst.app")[link], an entry link @par-thm, a reference to
+@intro, and a footnote.#footnote[The footnote.]
+
+== Lists
+
+- one
+- two
+  - nested
+
++ first
++ second
+
+/ Term: description.
+
+#box(title: [Careful])[Boxes are macros.]
+
+```typ
+#let x = (1, 2).map(n => n * 2)
+```
+
+#quote(block: true, attribution: [Someone])[A quotation.]
+
+#table(columns: 2, [*A*], [*B*], [1], [2])
+
+= Transclusions
+
+#helia.transclude("par-thm")
+
+#helia.transclude("par-pancakes", expanded: false)
+
+= Index
+
+#for r in helia.query("?X -: tag ?X \"parity\" order by ?X") [
+  - #helia.link(r.X)
+]
+
+Serves: #helia.query("?X, ?N -: serves ?X ?N").map(r => r.X + " " + str(r.N)).join(", ")

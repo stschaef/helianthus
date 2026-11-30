@@ -1,0 +1,23 @@
+\title{Subtrees}
+\author{stevenschaefer}
+\date{2024-01-01}
+\import{fixture-macros}
+
+\subtree[subtree-named]{
+  \title{A named subtree}
+  \tag{inner}
+  \p{Inside with a [link](markup).}
+}
+
+\subtree{
+  \title{An anonymous subtree}
+  \p{Anonymous body.}
+  \subtree{
+    \title{Nested anonymous}
+    \p{Deep.}
+  }
+}
+
+\proof{
+  \p{By a macro that creates a subtree.}
+}

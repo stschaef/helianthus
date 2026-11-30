@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "query.run",
+  "description": "Run a Datalog program (with the base/rules.dl prelude). With profile, only facts that profile publishes are visible (over HTTP the served profile is the default). format text returns the CLI's table as a string.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["program"],
+    "properties": {
+      "program": { "type": "string" },
+      "shape": {
+        "anyOf": [
+          { "type": ["object", "null"], "additionalProperties": { "enum": ["entry-ref", "string", "number", "date", "content", "any"] } },
+          { "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2 } }
+        ]
+      },
+      "profile": { "$ref": "defs.json#/$defs/Profile" },
+      "format": { "enum": ["json", "text", null] }
+    }
+  },
+  "result": {
+    "oneOf": [
+      {
+        "type": "array",
+        "description": "Rows as objects keyed by column (variable name without ?).",
+        "items": { "type": "object", "additionalProperties": { "$ref": "defs.json#/$defs/TermJson" } }
+      },
+      { "type": "string", "description": "format: text" }
+    ]
+  }
+}

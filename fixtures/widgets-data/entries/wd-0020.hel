@@ -1,0 +1,5 @@
+#import "@base/todo": todo
+#show: todo
+#helia.meta(title: [Write the minimality proof], status: "pending", due: "2026-09-20", priority: "high", tags: ("math",))
+
+Body of wd-0020.

@@ -1,0 +1,185 @@
+// @base/todo: tasks with a status, dates, a repeater, an effort estimate,
+// dependencies and a completion log (docs/manual/tasks.md).
+//
+//   #helia.meta(
+//     title: [Water the plants],
+//     status: "pending",           // pending | in-progress | done | cancelled
+//     scheduled: "2026-09-25",     // when to start (date or datetime)
+//     deadline: "2026-09-27",      // when it is due; `due:` is an alias
+//     repeat: ".+3d",              // org repeaters: +1w, ++1m, .+1d (habits: .+2d/4d)
+//     habit: true,                 // show a consistency graph of the log
+//     effort: "30m",               // 1h30m, 90m, 1:30, or minutes
+//     blocked-by: ("abc-0012",),   // todos that must be done first
+//     priority: "high",            // low | medium | high
+//     log: ("2026-09-22T08:10",),  // completions (written by helia)
+//   )
+//
+// The kind projects `status` and `due` into `todo(entry, status, due)` (a
+// missing `due` is the deadline, or the empty string). helia-build derives
+// `scheduled`, `deadline`, `repeat`, `habit`, `effort`, `blocks` and
+// `done-on` facts, and base/rules.dl defines `actionable`, `blocked`,
+// `overdue`, `due-today` and `due-this-week`:
+//
+//   ?X -: actionable ?X, due-this-week ?X
+//
+// Editors cycle `status` through `entry.set ID status VALUE`; the enum order
+// below is the cycle order. Setting a repeating todo to `done` (helia set,
+// entry.set, Emacs, the agenda widget's edits) advances its dates and
+// appends to `log:` instead.
+#import "@base/note": page-layout, fmt-date, q
+#helia.meta(title: [The todo kind], tags: ("base",))
+
+/// Status marks, one per enum value.
+#let status-mark = (
+  "pending": "☐",
+  "in-progress": "◐",
+  "done": "☑",
+  "cancelled": "☒",
+)
+
+/// Whether a still-open todo is past its due date. Reads the build date, so
+/// only open todos with a due date become date-dependent.
+#let overdue(status, due) = {
+  if due == none or due == "" or status == "done" or status == "cancelled" {
+    false
+  } else if type(due) == datetime {
+    due < helia.date.today()
+  } else {
+    false
+  }
+}
+
+/// Days of the habit consistency graph.
+#let habit-days = 21
+
+/// A strip of `habit-days` cells, oldest first, one per day up to today:
+/// filled when the log has a completion that day (from `done-on` facts).
+#let habit-graph(id) = {
+  let rows = helia.query(
+    "?N -: done-on " + q(id) + " ?D, ?N = days-between ?D today, ?N >= 0, ?N < " + str(habit-days),
+  )
+  let done = rows.map(r => r.at("N", default: -1))
+  let cells = range(habit-days - 1, -1, step: -1).map(n => {
+    let hit = n in done
+    helia.span("habit-day", if hit { "●" } else { "·" }, done: if hit { "true" } else { "false" }, ago: str(n))
+  })
+  helia.group("habit-graph", [#cells.join()  #done.len()/#habit-days days], days: str(habit-days))
+}
+
+/// Minutes as `1h30m`.
+#let fmt-minutes(m) = {
+  let h = calc.floor(m / 60)
+  let r = m - h * 60
+  if h == 0 { str(r) + "m" } else if r == 0 { str(h) + "h" } else { str(h) + "h" + str(r) + "m" }
+}
+
+/// The status line: mark, status, dates, repeater, effort, priority, then
+/// blockers, clocked time and the habit graph.
+#let status-line(entry) = {
+  let m = entry.meta
+  let status = m.at("status", default: "pending")
+  let due = m.at("deadline", default: none)
+  if due == none or due == "" { due = m.at("due", default: none) }
+  let scheduled = m.at("scheduled", default: none)
+  let repeat = m.at("repeat", default: none)
+  let effort = m.at("effort", default: none)
+  let priority = m.at("priority", default: none)
+  let blockers = m.at("blocked-by", default: ())
+  let items = (
+    helia.span("status", [#status-mark.at(status, default: "?") #status], status: status),
+  )
+  if scheduled != none and scheduled != "" {
+    items.push(helia.span("scheduled", [scheduled #fmt-date(scheduled)]))
+  }
+  if due != none and due != "" {
+    let late = overdue(status, due)
+    items.push(helia.span("due", [due #fmt-date(due)], overdue: if late { "true" } else { "false" }))
+  }
+  if repeat != none { items.push(helia.span("repeat", [repeats #raw(str(repeat))], repeat: str(repeat))) }
+  if effort != none { items.push(helia.span("effort", [effort #effort])) }
+  if priority != none { items.push(helia.span("priority", [#priority priority], priority: priority)) }
+  let extra = ()
+  if type(blockers) == array and blockers.len() > 0 {
+    let states = (:)
+    for r in helia.query("?B, ?S -: blocks ?B " + q(entry.id) + ", todo ?B ?S ?Due") {
+      states.insert(str(r.at("B", default: "")), r.at("S", default: ""))
+    }
+    let open = blockers.filter(b => states.at(b, default: "") not in ("done", "cancelled"))
+    extra.push(helia.span(
+      "blocked-by",
+      [#if open.len() > 0 [blocked by] else [was blocked by] #blockers.map(b => [#helia.link(b) (#states.at(b, default: "?"))]).join([, ])],
+      blocked: if open.len() > 0 { "true" } else { "false" },
+    ))
+  }
+  let clocked = helia.query("?S, ?M -: clock " + q(entry.id) + " ?S ?E ?M")
+  if clocked.len() > 0 and m.at("clock", default: none) != none {
+    let total = clocked.map(r => r.at("M", default: 0)).filter(x => type(x) == int).sum(default: 0)
+    extra.push(helia.span("clocked", [clocked #fmt-minutes(total)], minutes: str(total)))
+  }
+  let line = helia.group("todo-status", items.join([ · ]) + if extra.len() > 0 { [ · ] + extra.join([ · ]) }, status: status)
+  if m.at("habit", default: false) == true { line + habit-graph(entry.id) } else { line }
+}
+
+#let todo-layout(entry, body) = page-layout(entry, body, extra: status-line(entry))
+
+/// Transcluded (e.g. in a daily or a project page): the status line, then
+/// the body.
+#let todo-transcluded(entry, body) = helia.group(
+  "todo",
+  status-line(entry) + body,
+  entry: entry.id,
+  status: entry.meta.at("status", default: "pending"),
+)
+
+#let todo = helia.kind(
+  name: "todo",
+  extends: "note",
+  fields: (
+    status: (enum: ("pending", "in-progress", "done", "cancelled"), default: "pending"),
+    due: (type: "date", optional: true),
+    deadline: (type: "date", optional: true),
+    scheduled: (type: "date", optional: true),
+    repeat: (type: "string", optional: true),
+    habit: (type: "boolean", optional: true),
+    effort: (type: "any", optional: true),
+    blocked-by: (type: "list", of: "string", optional: true),
+    priority: (enum: ("low", "medium", "high"), optional: true),
+    log: (type: "list", of: "date", optional: true),
+    clock: (type: "list", optional: true),
+  ),
+  relations: (
+    todo: ("status", "due"),          // emits todo(entry, status, due)
+  ),
+  layout: todo-layout,
+  transcluded: todo-transcluded,
+  skeletons: (
+    default: ```
+      #import "@base/todo": todo
+      #show: todo
+      #helia.meta(title: [$TITLE], status: "pending")
+
+      $CURSOR
+      ```,
+    with-due: ```
+      #import "@base/todo": todo
+      #show: todo
+      #helia.meta(title: [$TITLE], status: "pending", due: "$DATE")
+
+      $CURSOR
+      ```,
+    scheduled: ```
+      #import "@base/todo": todo
+      #show: todo
+      #helia.meta(title: [$TITLE], status: "pending", scheduled: "$DATE")
+
+      $CURSOR
+      ```,
+    habit: ```
+      #import "@base/todo": todo
+      #show: todo
+      #helia.meta(title: [$TITLE], status: "pending", scheduled: "$DATE", repeat: ".+1d", habit: true)
+
+      $CURSOR
+      ```,
+  ),
+)

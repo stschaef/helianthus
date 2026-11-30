@@ -1,0 +1,10 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% Rules, date arithmetic and negation: open todos past their due date that\n% are not flagged.\nopen ?X <- todo ?X \"pending\" _\nopen ?X <- todo ?X \"in-progress\" _\n\n?X, ?Due -:\n  open ?X,\n  todo ?X _ ?Due,\n  days-between ?Due today > 0,\n  not tag ?X \"flagged\"\norder by ?Due, ?X\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X       | ?Due
+---------+-----------
+@ex-0008 | 2026-09-20
+@ex-0012 | 2026-09-20
+(2 rows)

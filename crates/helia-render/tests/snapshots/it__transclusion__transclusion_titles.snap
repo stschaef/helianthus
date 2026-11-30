@@ -1,0 +1,17 @@
+---
+source: crates/helia-render/tests/transclusion.rs
+expression: normalize_html(&r.body_html)
+---
+<section class="helia-transclusion" data-depth="1" data-entry="c" id="c">
+<div class="helia-transclusion-body">
+<p>c body</p>
+</div>
+</section>
+<section class="helia-transclusion" data-depth="1" data-entry="d">
+<details open>
+<summary class="helia-transclusion-summary"><h2 class="helia-transclusion-title" id="d"><span class="helia-number">1</span> <span class="helia-title">Custom</span>&nbsp;<a class="helia-slug" href="/d.html">d</a></h2></summary>
+<div class="helia-transclusion-body">
+<p>d body</p>
+</div>
+</details>
+</section>

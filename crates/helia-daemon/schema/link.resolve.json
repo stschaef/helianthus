@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "link.resolve",
+  "description": "Resolve a link target as the compiler would: id, id:label, :label (relative to from), with optional @ or <...> decoration.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["text"],
+    "properties": { "text": { "type": "string" }, "from": { "type": ["string", "null"] } }
+  },
+  "result": {
+    "type": "object",
+    "required": ["id", "label", "exists", "label_exists", "title", "kind", "path", "href"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string" },
+      "label": { "type": ["string", "null"] },
+      "exists": { "type": "boolean" },
+      "label_exists": { "type": "boolean" },
+      "title": { "type": ["string", "null"] },
+      "kind": { "type": ["string", "null"] },
+      "path": { "type": ["string", "null"] },
+      "href": { "type": ["string", "null"] }
+    }
+  }
+}

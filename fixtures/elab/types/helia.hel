@@ -1,0 +1,13 @@
+#let rows = helia.query("?X ?T -: title ?X ?T", (X: "entry-ref", T: "content"))
+#let untyped = helia.query("?X -: entry ?X")
+#let links = helia.backlinks()
+#let me = helia.self
+#let my-id = helia.self.id
+#let target = helia.target
+#let today = helia.date.today()
+#let asset = helia.asset("pic.svg")
+#let link = helia.link("other")
+#let layout(entry, body) = helia.group("page", body, id: entry.id)
+#let kind = helia.kind(name: "k", layout: layout)
+#let echo = helia.extern(name: "echo", args: (src: "string"), returns: "text", run: (command: "cat"))
+#let echoed = echo("x")

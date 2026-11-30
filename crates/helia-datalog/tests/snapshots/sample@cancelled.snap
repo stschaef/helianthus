@@ -1,0 +1,10 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% Todos with one status, any due date.\n?X -: todo ?X \"cancelled\" _\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+--------
+@ex-0007
+@ex-0009
+(2 rows)

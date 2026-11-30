@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.render",
+  "description": "Body HTML of the entry for previews (transclusions expanded, pending externs as placeholders), rendered even if the profile would not publish it.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["id"],
+    "properties": { "id": { "$ref": "defs.json#/$defs/EntryId" }, "profile": { "$ref": "defs.json#/$defs/Profile" } }
+  },
+  "result": {
+    "type": "object",
+    "required": ["html"],
+    "additionalProperties": false,
+    "properties": { "html": { "type": "string" } }
+  }
+}

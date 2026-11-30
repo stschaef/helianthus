@@ -1,0 +1,35 @@
+[package]
+name = "helia-lsp"
+description = "The language server of the Helianthus compiler: diagnostics, navigation, hover, completion, symbols and code actions over LSP (stdio)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+autotests = false
+
+[features]
+default = ["daemon"]
+# Talk to a running `helia daemon` over its Unix socket when one is live.
+daemon = ["dep:helia-daemon"]
+
+[dependencies]
+helia-core.workspace = true
+helia-build.workspace = true
+helia-fmt.workspace = true
+helia-daemon = { workspace = true, optional = true }
+camino.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+typst-syntax.workspace = true
+lsp-server = "0.7"
+lsp-types = "0.95"
+crossbeam-channel = "0.5"
+
+[dev-dependencies]
+helia-testing.workspace = true
+tempfile.workspace = true
+
+# All integration tests build into one binary (tests/it.rs) to keep the
+# build cache small; each former tests/<name>.rs is the module `<name>`.
+[[test]]
+name = "it"
+path = "tests/it.rs"

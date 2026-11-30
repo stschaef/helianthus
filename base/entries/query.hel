@@ -1,0 +1,74 @@
+// @base/query: query results as one collapsible block.
+//
+//   #import "@base/query": query-list
+//   #query-list(```
+//   ?X -: tag ?X "deplambek", sort-date ?X ?D
+//   order by ?D desc
+//   ```)
+//
+// runs the Datalog program and shows its rows under a summary line that
+// folds and unfolds them all ("12 entries", or `title:`). By default each
+// row's `X` is transcluded, expanded (`expanded: false` collapses them, as
+// Forester's `\query` did); `each:` renders a row some other way, e.g.
+// `each: r => [- #helia.link(r.X)]`. `open: false` starts the block folded.
+// On the web, a block of several rows can be re-sorted in place (the query's
+// order, newest, oldest, title): each row carries its entry's date. Unlisted entries (base/rules.dl,
+// `[project] unlisted-tags`) are dropped from the rows unless
+// `include-unlisted: true`.
+// `numbered: false` drops the rows' numbers, and `fold: false` shows the rows
+// as a plain list, without the summary line. A row's title carries its
+// kind's byline (venue, year, ...).
+#helia.meta(title: [Collapsible query results], tags: ("base",))
+
+/// IDs of the unlisted entries, as a dictionary for membership tests.
+#let unlisted-ids() = {
+  let d = (:)
+  for r in helia.query("?X -: unlisted ?X") { d.insert(r.X, true) }
+  d
+}
+
+/// Each entry's date as text (sort-date: "0" when it has none).
+#let sort-dates() = {
+  let d = (:)
+  for r in helia.query("?X, ?D -: sort-date ?X ?D") { d.insert(r.X, str(r.D)) }
+  d
+}
+
+#let query-list(
+  program,
+  title: none,
+  open: true,
+  fold: true,
+  expanded: true,
+  numbered: true,
+  each: none,
+  include-unlisted: false,
+) = {
+  let rows = helia.query(program)
+  if not include-unlisted {
+    let hidden = unlisted-ids()
+    rows = rows.filter(r => type(r) != dictionary or r.at("X", default: none) not in hidden)
+  }
+  let each = if each == none {
+    r => helia.transclude(r.X, expanded: expanded, numbered: numbered)
+  } else { each }
+  let dates = sort-dates()
+  let item(r) = {
+    let x = if type(r) == dictionary { r.at("X", default: none) } else { none }
+    if type(x) == str {
+      helia.group("query-item", each(r), entry: x, date: dates.at(x, default: "0"))
+    } else {
+      helia.group("query-item", each(r))
+    }
+  }
+  if not fold { return helia.group("query-rows", { for r in rows { item(r) } }) }
+  let n = rows.len()
+  let summary = if title != none { title } else if n == 1 { "1 entry" } else { str(n) + " entries" }
+  helia.group(
+    "query",
+    { for r in rows { item(r) } },
+    collapsible: "true",
+    open: if open { "true" } else { "false" },
+    summary: summary,
+  )
+}

@@ -1,0 +1,24 @@
+// @base/graphviz: Graphviz to SVG (`dot -Tsvg`).
+//
+//   #import "@base/graphviz": graphviz, dot
+//   #dot(```dot digraph { a -> b }```)   // `dot` is the language tag
+//   #graphviz(src: "graph { a -- b }", engine: "neato")
+#helia.meta(title: [The Graphviz extern], tags: ("base", "extern"))
+
+#let graphviz = helia.extern(
+  name: "graphviz",
+  args: (src: "string", engine: "string"),
+  returns: "svg",
+  run: (
+    command: ("graphviz-to-svg",),
+    // First line names the layout engine (dot, neato, fdp, circo, twopi).
+    stdin: (src, engine) => engine + "\n" + src,
+    stdout: "svg",
+    timeout: 30,
+    network: false,
+  ),
+  version: "graphviz-1",
+)
+
+/// A raw block or string of DOT, laid out with `dot`.
+#let dot(body) = graphviz(src: if type(body) == str { body } else { body.text }, engine: "dot")

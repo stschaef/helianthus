@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clock.status",
+  "description": "The running clock from <root>/.helia/clock.json (shared with the CLI). stale: left running longer than [time] clock-stale-hours (default 12), started in the future, on an entry that no longer exists, or an unreadable state file; resolve with clock.out (at) or clock.cancel.",
+  "mutating": false,
+  "params": { "type": ["object", "array", "null"], "properties": {} },
+  "result": { "$ref": "#/$defs/Status" },
+  "$defs": {
+    "Status": {
+      "type": "object",
+      "required": ["running", "stale"],
+      "additionalProperties": false,
+      "properties": {
+        "running": { "type": "boolean" },
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "start": { "type": "string", "description": "Local time with UTC offset, YYYY-MM-DDTHH:MM±HH:MM." },
+        "minutes": { "type": "integer", "minimum": 0 },
+        "stale": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "today_minutes": { "type": "integer", "minimum": 0, "description": "Closed intervals of the entry today." }
+      }
+    }
+  }
+}

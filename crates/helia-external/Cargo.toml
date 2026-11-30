@@ -1,0 +1,41 @@
+[package]
+name = "helia-external"
+description = "External sources (nLab, Wikipedia, remote projects) and reference import for helia"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+autotests = false
+
+[dependencies]
+helia-core.workspace = true
+helia-store.workspace = true
+helia-texmath.workspace = true
+helia-render.workspace = true
+camino.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex-lite.workspace = true
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] }
+html5ever = "0.39"
+markup5ever_rcdom = "0.39"
+roxmltree = "0.21"
+hayagriva = "0.10.1"
+biblatex = "0.12"
+url = "2"
+percent-encoding = "2"
+unicode-normalization = "0.1"
+flate2 = "1"
+
+[dev-dependencies]
+tempfile.workspace = true
+helia-testing.workspace = true
+helia-pdf.workspace = true
+insta.workspace = true
+typst-syntax.workspace = true
+
+# All integration tests build into one binary (tests/it.rs) to keep the
+# build cache small; each former tests/<name>.rs is the module `<name>`.
+[[test]]
+name = "it"
+path = "tests/it.rs"

@@ -1,0 +1,70 @@
+#import "@base/playground": playground
+#helia.meta(
+  title: [How to write a tree: the helia playground],
+  author: "helia demos",
+  tags: ("demo", "helia", "tutorial"),
+)
+
+A project is a collection of small, densely linked notes, called *entries* (or
+trees, in Forester's terms). In helia each entry is one file written in typst's
+syntax, and its ID is its file name. This page teaches how to write one, with
+the real compiler running in your browser: every keystroke is elaborated,
+queried and rendered by the same code as `helia build`, compiled to
+WebAssembly.
+
+= The anatomy of an entry <anatomy>
+
+```typ
+#import "@base/theorem": theorem      // 1. imports: kinds and macros
+#show: theorem                        // 2. the kind applied to the entry
+#helia.meta(                         // 3. metadata, checked against the kind
+  title: [Kleene's theorem],
+  tags: ("automata",),
+)
+
+A language is regular iff ...          // 4. the body: typst markup
+See @myhill-nerode, and:               //    links by entry ID
+#helia.transclude("kleene-proof")     //    and transclusions
+```
+
+Everything after `#` is code: `#let` defines values and functions, which other
+entries import, and `helia.query` asks questions about the whole project.
+Markup is typst's. Math is typst math.
+
+= Facts <facts>
+
+What makes a project more than a folder of files is that the compiler *knows*
+things about each entry. Its metadata, links, transclusions, headings and
+imports become *facts* such as `link "hello" "pythagoras"`, and queries and
+backlinks are computed from them. The playground's _Facts_ view shows them as
+you type; watching them appear is the quickest way to understand what each
+construct means to the compiler.
+
+= Lessons <lessons>
+
+The playground below has seven short lessons. Each starts from working code,
+explains one idea, and sets a few goals that turn green when the compiler's
+output shows you have met them:
+
++ title and metadata;
++ headings, lists and labels;
++ math;
++ links and transclusion;
++ macros with `#let`, and imports;
++ kinds and `#show`, including a kind of your own;
++ queries.
+
+Each lesson is a small project: the tabs are entries, and the `+` button adds
+one. Your code is kept in this browser. Errors are underlined in the editor;
+hover them, or open _Problems_.
+
+#playground()
+
+= What the playground does not do <limits>
+
+The playground compiles the tabs together with the base library, so imports,
+kinds, links, transclusions, backlinks and queries behave exactly as in a
+built project. Three things need the real build: *math* is shown with a small
+approximate renderer here, while `helia build` typesets it with typst; *externs*
+(LaTeX, Graphviz, code runners) and *captures* do not run in the browser;
+and raw HTML is disabled.

@@ -1,0 +1,12 @@
+#show heading: it => [#emph(it.body)]
+#show raw: it => strong(it.text)
+#show link: it => [#it]
+#show emph: it => strong(it.body)
+#show strong: it => it
+#show <special>: it => [replaced]
+#show heading.where(level: 2): it => [level two: #it.body]
+= Title
+== Sub
+`code` and _emph_ and *strong*.
+
+Special paragraph. <special>

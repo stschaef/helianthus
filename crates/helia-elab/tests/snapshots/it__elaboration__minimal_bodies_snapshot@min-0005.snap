@@ -1,0 +1,41 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "As shown by ",
+                ),
+                Cite {
+                    key: EntryId("knuth84"),
+                    supplement: Some(
+                        [
+                            Text(
+                                "p. 3",
+                            ),
+                        ],
+                    ),
+                    rendered: None,
+                },
+                Text(
+                    ", literate programming works.",
+                ),
+            ],
+        ),
+        Pdf {
+            asset: AssetRecord {
+                name: "tiny.pdf",
+                hash: #5eea966c209e,
+                mime: "application/pdf",
+                size: 5848,
+                url: "/assets/5eea966c209ea259b4118b81408f676e704202175789a67620a8aa773d749265.pdf",
+            },
+            page: Some(
+                1,
+            ),
+        },
+    ],
+)

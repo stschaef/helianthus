@@ -1,0 +1,29 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="index">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0018" data-kind="index">
+<h2 class="helia-heading"><span class="helia-taxon">Index.</span> Mathematics</h2>
+</header>
+<div class="helia-body">
+<p>Everything tagged <code class="helia-raw-inline">math</code>, newest first.</p>
+</div>
+<div class="helia-index" data-mode="list">
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0003" href="/bas-0003.html">Kleene</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0001" href="/bas-0001.html">Regular languages as types</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0002" href="/bas-0002.html">Regular expression</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0004" href="/bas-0004.html">Thompson’s construction</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0005" href="/bas-0005.html">Closure under complement</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0006" href="/bas-0006.html">Closure under intersection</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0008" href="/bas-0008.html">Even number of a’s</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0014" href="/bas-0014.html">Write the minimality proof</a></li>
+</ul>
+</div>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0018</span> <span class="helia-kind">index</span></div>
+</div>
+</div>

@@ -1,0 +1,32 @@
+[package]
+name = "helia-daemon"
+description = "The helia daemon: JSON-RPC 2.0 over a Unix socket and HTTP, watch events, and a Rust client."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+autotests = false
+
+[dependencies]
+helia-core.workspace = true
+helia-build.workspace = true
+helia-datalog.workspace = true
+helia-extern.workspace = true
+helia-external.workspace = true
+helia-export.workspace = true
+typst-syntax.workspace = true
+rayon = "1"
+camino.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc = "0.2"
+helia-crypt.workspace = true
+
+[dev-dependencies]
+helia-testing.workspace = true
+tempfile.workspace = true
+
+# All integration tests build into one binary (tests/it.rs) to keep the
+# build cache small; each former tests/<name>.rs is the module `<name>`.
+[[test]]
+name = "it"
+path = "tests/it.rs"

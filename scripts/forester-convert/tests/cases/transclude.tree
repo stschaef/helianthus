@@ -1,0 +1,11 @@
+\title{Transclusions}
+
+\transclude{markup}
+
+\put\transclude/expanded{false}
+\transclude{links}
+
+\scope{
+  \put\transclude/numbered{false}
+  \transclude{math}
+}

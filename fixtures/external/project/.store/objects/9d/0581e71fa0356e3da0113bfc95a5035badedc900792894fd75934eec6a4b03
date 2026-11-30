@@ -1,0 +1,9 @@
+{
+  "source": "wikipedia",
+  "page": "Monad (category theory)",
+  "url": "https://en.wikipedia.org/api/rest_v1/page/html/Monad_(category_theory)",
+  "page_url": "https://en.wikipedia.org/wiki/Monad_(category_theory)",
+  "format": "html",
+  "refresh_days": 30,
+  "robots": false
+}

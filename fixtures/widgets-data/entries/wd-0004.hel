@@ -1,0 +1,6 @@
+#import "@base/counter": counter
+#helia.meta(title: [Counter demo], count: 5)
+
+Counted per device; "Commit" proposes `count` for this entry.
+
+#counter()

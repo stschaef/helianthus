@@ -1,0 +1,15 @@
+// A kind with a templated skeleton ($TOPIC is filled from `vars`).
+#let meeting = helia.kind(
+  name: "meeting",
+  fields: (topic: (type: "string", optional: true)),
+  skeletons: (
+    default: ```
+      #import "ac-0003": meeting
+      #show: meeting
+      #helia.meta(title: [$TITLE], topic: "$TOPIC")
+
+      Agenda for $TOPIC on $DATE.
+      ```,
+  ),
+)
+#helia.meta(title: [Meeting kind])

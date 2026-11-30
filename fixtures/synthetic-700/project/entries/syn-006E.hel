@@ -1,0 +1,16 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Functor category cubical sheaf functor m], tags: ("notes", "parsing",), date: "2026-06-07")
+
+Limit semantic syntax interpretation proof category action theorem presheaf sheaf adjoint. Term category presheaf theorem category logic proof adjoint homotopy logic theorem logic. See @syn-0069. A #term[morphism] appears.
+
+Syntax lemma syntax morphism theorem category interpretation cubical model adjoint lemma lemma logic proof model cubical. Syntax term syntax model model category logic functor functor lemma parser sheaf syntax functor. See @syn-003U. We have $A times B -> C$.
+
+== Path semantic model sheaf topo
+
+Sheaf cubical morphism semantic topos morphism limit grammar category presheaf functor category cubical monad action presheaf morphism. Category monad cubical fibration presheaf object model presheaf syntax colimit term fibration term presheaf object fibration grammar.
+
+Interpretation path path adjoint limit parser logic logic presheaf path syntax presheaf presheaf. Interpretation proof sheaf parser semantic homotopy homotopy colimit adjoint morphism colimit lemma interpretation. See @syn-005L.
+
+#for r in helia.query("?X -: tag ?X \"project-a\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

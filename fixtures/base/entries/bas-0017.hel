@@ -1,0 +1,10 @@
+#import "@base/extern-preamble": extern-preamble
+#show: extern-preamble
+#helia.meta(title: [LaTeX preamble], language: "latex")
+
+#let preamble = ```latex
+\documentclass[preview]{standalone}
+\usepackage{tikz-cd}
+```
+
+#preamble

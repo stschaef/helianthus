@@ -1,0 +1,32 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="daily">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0011" data-kind="daily">
+<h2 class="helia-heading"><span class="helia-taxon">Daily.</span> 2026-09-24</h2>
+<div class="helia-meta"><span class="helia-date">2026-09-24</span> · <span class="helia-author">helia</span></div>
+</header>
+<div class="helia-body">
+<p>Worked on <a class="helia-entry-link" data-entry="bas-0014" href="/bas-0014.html">Write the minimality proof</a>. The due-today list below comes from the <code class="helia-raw-inline">todo</code> relation.</p>
+</div>
+<div class="helia-due-today">
+<h3 class="helia-heading">Due today</h3>
+<ul>
+<li><span class="helia-status" data-status="pending">pending</span> <a class="helia-entry-link" data-entry="bas-0014" href="/bas-0014.html">Write the minimality proof</a></li>
+</ul>
+</div>
+<footer class="helia-footer">
+<div class="helia-related">
+<h3 class="helia-heading">Related</h3>
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0014" href="/bas-0014.html">Write the minimality proof</a></li>
+</ul>
+</div>
+</footer>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0011</span> <span class="helia-kind">daily</span></div>
+</div>
+</div>

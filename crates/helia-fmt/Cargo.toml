@@ -1,0 +1,9 @@
+[package]
+name = "helia-fmt"
+description = "The source formatter of helia: `#helia.meta` normalized, long calls split, overlong prose paragraphs filled with math kept whole."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+typst-syntax.workspace = true

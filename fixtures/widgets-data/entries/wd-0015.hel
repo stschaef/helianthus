@@ -1,0 +1,12 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Regular-expression derivatives re-examined],
+  entry-type: "article",
+  author: ("Scott Owens", "John Reppy", "Aaron Turon"),
+  year: 2009,
+  container: "Journal of Functional Programming",
+  reading: "to-read",
+  tags: ("regex", "functional programming"),
+  eprint: "0000.00000",
+)

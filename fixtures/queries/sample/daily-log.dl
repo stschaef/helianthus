@@ -1,0 +1,2 @@
+% A kind filter; `daily` extends `journal`.
+?X -: is-kind ?X "daily"

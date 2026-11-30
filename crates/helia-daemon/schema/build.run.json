@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "build.run",
+  "description": "Extension (what helia build sends): build a profile now (default: the daemon's) and return the report; publishes rebuilt.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array", "null"],
+    "properties": { "profile": { "$ref": "defs.json#/$defs/Profile" }, "pdf": { "type": ["boolean", "null"] } }
+  },
+  "result": {
+    "type": "object",
+    "required": ["profile", "output", "entries", "pages", "written", "unchanged", "removed", "externs_run", "rebuilt", "errors", "warnings", "diagnostics", "timings"],
+    "additionalProperties": false,
+    "properties": {
+      "profile": { "type": "string" },
+      "output": { "type": "string" },
+      "entries": { "type": "integer", "minimum": 0 },
+      "pages": { "type": "integer", "minimum": 0 },
+      "written": { "type": "integer", "minimum": 0 },
+      "unchanged": { "type": "integer", "minimum": 0 },
+      "removed": { "type": "integer", "minimum": 0 },
+      "externs_run": { "type": "integer", "minimum": 0 },
+      "rebuilt": { "type": "array", "items": { "type": "string" } },
+      "errors": { "type": "integer", "minimum": 0 },
+      "warnings": { "type": "integer", "minimum": 0 },
+      "diagnostics": { "$ref": "defs.json#/$defs/Diagnostics" },
+      "timings": { "type": "object", "additionalProperties": { "type": "number" }, "required": ["total_ms"] }
+    }
+  }
+}

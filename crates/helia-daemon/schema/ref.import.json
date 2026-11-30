@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ref.import",
+  "description": "Turn every item of a BibTeX/BibLaTeX file (absolute path) into a reference entry.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array"],
+    "properties": {
+      "file": { "type": "string" },
+      "rename": { "type": ["boolean", "null"] },
+      "force": { "type": ["boolean", "null"] }
+    }
+  },
+  "result": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["input", "status", "id", "path", "source", "pdf", "pdf_note", "message", "code"],
+      "additionalProperties": false,
+      "properties": {
+        "input": { "type": "string" },
+        "status": { "enum": ["created", "exists", "failed"] },
+        "id": { "type": ["string", "null"] },
+        "path": { "type": ["string", "null"] },
+        "source": { "type": ["string", "null"] },
+        "pdf": { "type": ["string", "null"] },
+        "pdf_note": { "type": ["string", "null"] },
+        "message": { "type": ["string", "null"] },
+        "code": { "type": ["string", "null"] },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "id", "created"],
+            "additionalProperties": false,
+            "properties": { "name": { "type": "string" }, "id": { "type": "string" }, "created": { "type": "boolean" } }
+          }
+        },
+        "venue": { "type": "string" },
+        "venue_created": { "type": "boolean" },
+        "abstract_source": { "type": "string" },
+        "pldb": { "type": "string" },
+        "mismatches": { "type": "array", "items": { "type": "string" } },
+        "bibliography": { "type": "string" },
+        "todo": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

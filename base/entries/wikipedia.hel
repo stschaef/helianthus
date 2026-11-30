@@ -1,0 +1,49 @@
+// @base/wikipedia: English Wikipedia through its REST API
+// (`/api/rest_v1/page/html/<title>`, Parsoid HTML) as an external source.
+//
+//   #import "@base/wikipedia": wikipedia
+//   #wikipedia.link("Adjoint functors")
+//   #wikipedia.wrap("Monad (category theory)")[The categorical notion.]
+//   #wikipedia.transclude("Adjoint functors", section: "History")
+//
+// Another language: `wikipedia-in("de")`. Math is Wikipedia's MathML; math
+// fallback images, citation markers, navigation boxes and edit links are
+// dropped. Images become links unless `[external] allow-hotlink-images`.
+#import "@base/external": external-source
+#helia.meta(title: [The Wikipedia source], tags: ("base", "external"))
+
+#let _enc(page) = page.replace(" ", "_").replace("?", "%3F")
+
+/// Wikipedia in language `lang` (e.g. `"de"`), as a source named
+/// `wikipedia-<lang>` (`wikipedia` for English).
+#let wikipedia-in(lang) = external-source(
+  name: if lang == "en" { "wikipedia" } else { "wikipedia-" + lang },
+  url: page => "https://" + lang + ".wikipedia.org/api/rest_v1/page/html/" + _enc(page),
+  page-url: page => "https://" + lang + ".wikipedia.org/wiki/" + _enc(page),
+  drop: (
+    ".mwe-math-fallback-image-inline",
+    ".mwe-math-fallback-image-display",
+    "sup.mw-ref",
+    ".mw-references-wrap",
+    ".reflist",
+    ".navbox",
+    ".hatnote",
+    ".metadata",
+    ".noprint",
+    ".mw-editsection",
+    ".mw-empty-elt",
+    ".shortdescription",
+    ".sistersitebox",
+    "[role=navigation]",
+    "table.ambox",
+  ),
+  math: "mathml",
+  theme: (badge: "Wikipedia", accent: "#3366cc"),
+  license: "CC BY-SA 4.0",
+  refresh: (days: 30),
+  // The REST API is for programs (robots.txt turns crawlers away from
+  // /api/); Wikimedia asks API clients for a descriptive User-Agent.
+  robots: false,
+)
+
+#let wikipedia = wikipedia-in("en")

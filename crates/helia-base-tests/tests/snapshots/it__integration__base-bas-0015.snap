@@ -1,0 +1,18 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="todo">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0015" data-kind="todo">
+<h2 class="helia-heading"><span class="helia-taxon">Todo.</span> Set up the fixture</h2>
+</header>
+<div class="helia-todo-status" data-status="done"><span class="helia-status" data-status="done">☑ done</span> · <span class="helia-due" data-overdue="false">due 2026-09-20</span></div>
+<div class="helia-body">
+<p>Done.</p>
+</div>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0015</span> <span class="helia-kind">todo</span></div>
+</div>
+</div>

@@ -1,0 +1,8 @@
+#import "inc-macros": greet
+#import "inc-kind": memo
+#show: memo
+#helia.meta(title: [Note 9])
+
+#greet("reader 9")
+
+Some prose for note 9.

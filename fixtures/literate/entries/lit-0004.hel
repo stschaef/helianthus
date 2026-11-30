@@ -1,0 +1,24 @@
+#import "@base/literate": chunk
+#helia.meta(title: [C, compiled to WebAssembly], tags: ("literate",))
+
+C has a WebAssembly target: the `c-wasm` runner compiles the tangled file
+with `zig cc -target wasm32-wasi` at build time (cached by content hash) and
+the page runs the module with a small WASI shim.
+
+#chunk(file: "shout.c", run: true, stdin: "hello\nwasm\n")[```c
+#include <stdio.h>
+#include <ctype.h>
+
+int main(void) {
+  <<loop>>
+  return 0;
+}
+```]
+
+#chunk(name: "loop")[```c
+char buf[256];
+while (fgets(buf, sizeof buf, stdin)) {
+  for (char *p = buf; *p; p++) *p = (char)toupper((unsigned char)*p);
+  fputs(buf, stdout);
+}
+```]

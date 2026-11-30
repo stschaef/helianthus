@@ -1,0 +1,30 @@
+// base/rules.dl: derived relations available to every query.
+//
+// Loaded by helia-build as a prelude rule set (Engine::define_rules). Entries
+// may export rule sets that add rules to these relations.
+
+// backlink(to, from): `from` links to `to`.
+backlink ?To ?From <- link ?From ?To
+
+// ancestor(a, b): `a` transitively transcludes `b`.
+ancestor ?A ?B <- transclude ?A ?B
+ancestor ?A ?C <- transclude ?A ?B, ancestor ?B ?C
+
+// related(a, b): distinct entries that share a tag or are linked (either
+// direction).
+related ?A ?B <- tag ?A ?T, tag ?B ?T, ?A != ?B
+related ?A ?B <- link ?A ?B, ?A != ?B
+related ?A ?B <- link ?B ?A, ?A != ?B
+
+// orphan(id): an entry nothing links to and nothing transcludes.
+has-backlink ?X <- link _ ?X
+has-parent ?X <- transclude _ ?X
+orphan ?X <- entry ?X, not has-backlink ?X, not has-parent ?X
+
+// kind-ancestor(k, a): kind `k` extends `a`, transitively (via kind-of).
+kind-ancestor ?K ?P <- kind-of ?K ?P
+kind-ancestor ?K ?A <- kind-of ?K ?P, kind-ancestor ?P ?A
+
+// is-kind(id, k): the entry's kind is `k` or extends `k`.
+is-kind ?X ?K <- kind ?X ?K
+is-kind ?X ?A <- kind ?X ?K, kind-ancestor ?K ?A

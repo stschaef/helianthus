@@ -1,0 +1,20 @@
+\title{Math with #{\mathcal{C}}}
+\import{fixture-macros}
+
+\p{Inline #{f : A \to B}, a macro #{\prn{x, y}}, a hom-set #{\Hom{C}{a}{b}}, and #{\N\inv}.}
+
+\p{Display math:
+##{
+  \sum_{i=0}^{n} x_i^2 = \frac{a}{b}
+}
+and an aligned block:
+##{
+  \begin{aligned}
+    a &= b \\
+    c &= d
+  \end{aligned}
+}}
+
+\p{Untranslatable: #{\begin{tikzcd} A \arrow[r] & B \end{tikzcd}} and #{\color{red} x}.}
+
+\p{Macros in text: \lto{A}{B} and \cat{Set}.}

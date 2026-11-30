@@ -1,0 +1,10 @@
+#let add(x, y: 1) = x + y
+#let inc = add.with(y: 10)
+#let twice = f => x => f(f(x))
+#assert.eq(add(1), 2)
+#assert.eq(add(1, y: 5), 6)
+#assert.eq(inc(1), 11)
+#assert.eq(twice(x => x * 3)(2), 18)
+#let base = 100
+#let capture() = base + 1
+#assert.eq(capture(), 101)

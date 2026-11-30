@@ -1,0 +1,24 @@
+# Demo project for external sources and reference import
+# (docs/manual/external-sources.md). Snapshots live in .store; refresh them
+# with `helia external refresh` (the tests serve fixtures/external/http from a
+# local mock server through HELIA_HTTP_REWRITE).
+[project]
+entries = ["entries"]
+assets = ["assets"]
+store = ".store"
+id-prefix = "ext"
+default-visibility = "public"
+base-url = "https://demo.example"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+allow-html = false
+
+[external]
+user-agent = "helia demo (mailto:demo@example.org)"
+rate-limit-ms = 0
+allow-hotlink-images = false
+
+[references]
+key-scheme = "{author}{year}{firstword}"

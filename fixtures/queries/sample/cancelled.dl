@@ -1,0 +1,2 @@
+% Todos with one status, any due date.
+?X -: todo ?X "cancelled" _

@@ -1,0 +1,3 @@
+#helia.meta(title: [Fixture preamble])
+
+#let fixture-preamble-diagrams = raw("\\usepackage{tikz-cd}")

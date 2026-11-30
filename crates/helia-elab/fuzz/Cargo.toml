@@ -1,0 +1,26 @@
+# cargo-fuzz target for helia-elab (T1): `cargo +nightly fuzz run elaborate`
+# from crates/helia-elab. Its own workspace so the main workspace ignores it.
+[package]
+name = "helia-elab-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+helia-core = { path = "../../helia-core" }
+helia-elab = { path = ".." }
+helia-testing = { path = "../../helia-testing" }
+
+[[bin]]
+name = "elaborate"
+path = "fuzz_targets/elaborate.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = ["."]

@@ -1,0 +1,16 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Term object fibration semantic cubical g], tags: ("reading", "logic",), date: "2026-09-02")
+
+Path syntax sheaf cubical parser semantic term action theorem. Monad proof model interpretation morphism semantic adjoint theorem category logic adjoint term.
+
+Model proof colimit limit type monad model fibration object lemma theorem adjoint fibration category functor. Morphism fibration path monad topos path proof object model topos category model colimit topos parser monad. See @syn-007G. We have $f compose g$. A #term[action] appears.
+
+== Interpretation term logic func
+
+Fibration category path functor path functor adjoint proof. Object fibration colimit path morphism action category semantic theorem limit sheaf. See @syn-0001. A #term[cubical] appears.
+
+Parser lemma interpretation presheaf colimit functor lemma syntax path. Adjoint adjoint sheaf morphism category monad limit type topos object grammar type fibration sheaf action theorem. See @syn-00EP.
+
+#for r in helia.query("?X -: tag ?X \"cubical\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

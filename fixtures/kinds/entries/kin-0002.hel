@@ -1,0 +1,31 @@
+// Declares `conference-paper`: extends `paper` (a user kind), overrides the
+// default of an inherited field (`stage`), adds a field and a relation,
+// inherits the layout and the `submitted` skeleton, overrides `default`,
+// and adds a transcluded layout.
+//
+// Resolved schema (in order): title, author, date, tags, visibility, taxon,
+// venue, coauthors, stage (default "drafting"), deadline.
+// Relations: paper(entry, venue, stage), deadline(entry, deadline).
+// Expected facts from this entry: kind-of("conference-paper", "paper").
+#import "kin-0001": paper
+#helia.meta(title: [The conference-paper kind], tags: ("kinds",))
+
+#let conference-paper = helia.kind(
+  name: "conference-paper",
+  extends: paper,
+  fields: (
+    stage: (enum: ("idea", "drafting", "submitted", "accepted"), default: "drafting"),
+    deadline: (type: "date"),
+  ),
+  relations: (
+    deadline: ("deadline",),
+  ),
+  transcluded: (entry, body) => helia.group("conference-paper", body, deadline: entry.meta.deadline.display()),
+  skeletons: (
+    default: ```
+      #import "kin-0002": conference-paper
+      #show: conference-paper
+      #helia.meta(title: [$TITLE], deadline: "$DATE", venue: "$CURSOR")
+      ```,
+  ),
+)

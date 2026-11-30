@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# c-to-wasm: compile a C program to a WebAssembly module targeting WASI
+# preview 1, for the `c-wasm` runner of @base/runner.
+#
+# Input (stdin): the first line holds compiler flags (e.g. -Os); the rest is
+# the C source. Output: the .wasm module (stripped). Uses `zig cc -target
+# wasm32-wasi` (zig ships wasi-libc; `nix develop` provides zig).
+#
+# Environment:
+#   FX_FAKE_TOOLS=1   do not compile; print an empty wasm module, or fail
+#                     when the source contains FAKE-COMPILE-ERROR.
+#   FX_ZIG            zig command (default: zig)
+set -euo pipefail
+
+IFS= read -r flags || true
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cat > "$work/main.c"
+
+if [[ "${FX_FAKE_TOOLS:-}" == 1 ]]; then
+  if grep -q FAKE-COMPILE-ERROR "$work/main.c"; then
+    echo "c-to-wasm (fake): main.c: error" >&2
+    exit 1
+  fi
+  printf '\x00asm\x01\x00\x00\x00'
+  exit 0
+fi
+
+zig=${FX_ZIG:-zig}
+if ! command -v "$zig" >/dev/null 2>&1; then
+  echo "c-to-wasm: '$zig' not found on PATH (the flake's dev shell provides zig)" >&2
+  exit 127
+fi
+if [[ -z "${ZIG_GLOBAL_CACHE_DIR:-}" ]]; then
+  cache="${XDG_CACHE_HOME:-${HOME:-$work}/.cache}/zig"
+  if mkdir -p "$cache" 2>/dev/null && [[ -w "$cache" ]]; then
+    export ZIG_GLOBAL_CACHE_DIR="$cache"
+  else
+    export ZIG_GLOBAL_CACHE_DIR="$work/zig-cache"
+  fi
+fi
+export ZIG_LOCAL_CACHE_DIR="$work/zig-local"
+# shellcheck disable=SC2086
+if ! msg=$(cd "$work" && "$zig" cc -target wasm32-wasi $flags -s -o out.wasm main.c 2>&1); then
+  printf '%s\n' "${msg//"$work/"/}" >&2
+  exit 1
+fi
+cat "$work/out.wasm"

@@ -1,0 +1,53 @@
+// @base/paper-search: find papers on arXiv, Crossref, OpenAlex, Semantic
+// Scholar and DBLP and add them to the project.
+//
+//   #import "@base/paper-search": paper-search
+//   #paper-search()
+//   #paper-search(sources: ("crossref", "openalex"), limit: 5)
+//
+// The widget (source `base/assets/paper-search.js`) is a debounced search
+// box. Under `helia serve` it asks the daemon (`ref.search`, all five
+// sources); on a static site it queries the APIs that allow browser
+// requests (Crossref, OpenAlex, Semantic Scholar) directly. Results are
+// merged and ranked; papers whose DOI or arXiv ID is already in the project
+// are marked "In your notes", the others have an "Add" button running the
+// `action` (default `add-paper`) with `id: "doi:.." | "arXiv:.." | url`:
+// applied at once under `helia serve --allow-edit`, otherwise queued in the
+// edit outbox for `helia apply helia-edits.json`. The `contact-email` setting of
+// helia.toml, when present, is sent to Crossref and OpenAlex (their
+// "polite pool"); nothing is sent otherwise.
+// `widget` + `source` emit widget-source(NAME, hash) whatever the kind; the
+// widget kind is not applied, so the base-library typst test can evaluate
+// this entry (its stub kinds are dictionaries).
+#helia.meta(
+  title: [Paper search],
+  tags: ("base",),
+  widget: "base-paper-search",
+  source: helia.asset("@base/paper-search.js"),
+)
+
+/// DOIs and arXiv IDs (`eprint`) already in the project.
+#let _existing() = (
+  dois: helia.query("?X, ?V -: meta ?X \"doi\" ?V").map(r => str(r.V)),
+  arxiv: helia.query("?X, ?V -: meta ?X \"eprint\" ?V").map(r => str(r.V)),
+)
+
+/// Mount the search box. `sources`: `auto` (all five) or an array of
+/// "arxiv", "crossref", "openalex", "semanticscholar", "dblp".
+#let paper-search(
+  sources: auto,
+  limit: 10,
+  action: "add-paper",
+  placeholder: "Search arXiv, Crossref, OpenAlex, Semantic Scholar, DBLP",
+) = helia.widget(
+  "base-paper-search",
+  (
+    sources: if sources == auto { none } else { sources },
+    limit: limit,
+    action: action,
+    placeholder: placeholder,
+    existing: _existing(),
+    contact: helia.setting("contact-email"),
+  ),
+  [The paper search needs JavaScript.],
+)

@@ -1,0 +1,2 @@
+// span: grid
+#grid(columns: 2, [a], [b])

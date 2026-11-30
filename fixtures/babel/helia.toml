@@ -1,0 +1,10 @@
+# Build-time chunk evaluation (docs/manual/literate.md, "Evaluating chunks").
+# sh chunks need only bash; python and js chunks need python3 / node on PATH.
+[project]
+entries = ["entries"]
+id-prefix = "bb"
+default-visibility = "public"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"

@@ -1,0 +1,15 @@
+// A plain note (no `show:`): its kind is `note`.
+//
+// Expected facts: kind("kin-0009", "note"), tag("kin-0009", "kinds"),
+// link("kin-0009", "kin-0004"), link("kin-0009", "kin-0008").
+#helia.meta(title: [Index of kind fixtures], tags: ("kinds",), visibility: "public")
+
+See @kin-0004 and #helia.link("kin-0008")[the bug].
+
+#let _rows = helia.query(```
+?X, ?Stage -: paper ?X ?Venue ?Stage
+order by ?X
+```)
+#for r in _rows [
+  - #helia.link(r.X): #r.Stage
+]

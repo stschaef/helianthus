@@ -1,0 +1,6 @@
+#import "@base/definition": definition
+#show: definition
+#helia.meta(title: [Regular expression], date: "2026-09-20", tags: ("math",))
+
+A *regular expression* over an alphabet $Sigma$ is built from $0$, $1$, the
+characters $c in Sigma$, $+$, $dot$ and $star$.

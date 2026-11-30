@@ -1,0 +1,111 @@
+---
+source: crates/helia-export/tests/markdown.rs
+expression: e.text
+---
+---
+title: "Every element"
+id: "min-0001"
+---
+
+# <a id="min-0001-intro"></a>Headings and paragraphs
+
+A paragraph with *emphasis*, **strong**, `raw span`, a [link](https://typst.app), an entry link [Pancakes](https://example.net/min-0002.html), a labelled reference [Headings and paragraphs](#min-0001-intro), a line break\
+and inline math $a^2 + b^2 = c^2$ and a footnote.[^1]
+
+$$
+sum_(i=1)^n i = (n(n+1))/2
+$$
+
+## Lists
+
+- first bullet
+- second bullet
+  - nested bullet
+
+1. first enumerated
+2. second enumerated
+
+<!-- -->
+
+3. starts at three
+
+- **Term**: its description.
+- **Other**: another description.
+
+## Code and quotes
+
+```python
+def hello():
+    return "world"
+```
+
+````
+    indented ```fences``` inside
+````
+
+> A block quotation.
+>
+> — Someone
+
+| **A** | **B** |
+| --- | --- |
+| 1 | 2 |
+
+*A small table.*
+
+![A diagram](assets/diagram.svg)
+
+Raw HTML aside.
+
+Escapes: \#, \$, \*, \_, @, \<, \>, \[, \], \~, //, /\* and -- and 1. at the start.
+
+\- not a list item
+
+## Islands and widgets
+
+An island: ![fakesvg](assets/fakesvg-9656bd8962e2.svg)
+
+```
+1
+```
+
+<div>Generated <b>HTML</b> &amp; more</div>
+
+**[E-EXTERN: broken: exited with 3]**
+
+*[slow pending]*
+
+```typst
+#rect(width: 1cm, height: 0.5cm)
+```
+
+$$
+x^2
+$$
+
+*hello.py @ kqxmtrly, lines 1-2*
+
+```python
+def hello():
+    return "hello"
+```
+
+Counter fallback text.
+
+*Interactive widget “tetris”: see [the online version](https://example.net/min-0001.html)*
+
+## Citations and embeds
+
+As shown by \[1, p. 3\], literate programming works.
+
+[PDF: tiny.pdf, page 1](assets/tiny.pdf)
+
+* * *
+
+> **Error E-RUNTIME:** something failed
+
+## References
+
+\[1\] D. E. Knuth, “Literate Programming,” The Computer Journal, 1984.
+
+[^1]: The footnote body.

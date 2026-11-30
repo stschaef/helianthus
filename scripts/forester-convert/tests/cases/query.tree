@@ -1,0 +1,21 @@
+\title{Queries}
+\author{stevenschaefer}
+
+\let\rel/active{example.query.active}
+\execute\datalog{
+  \rel/active ?X -: {\rel/has-tag ?X '{urgent}}
+}
+
+\query\datalog{
+ ?X -:
+   {\rel/has-tag ?X '{todo}}
+   {\rel/has-taxon ?X '{Definition}}
+   # {\rel/has-tag ?X '{icebox}}
+}
+
+\scope{
+  \put\query/limit{5}
+  \query\datalog{?X -: {\rel/active ?X} {\rel/links-to ?X @{markup}}}
+}
+
+\query\datalog{?X -: {\rel/has-taxon ?X '{person}}}

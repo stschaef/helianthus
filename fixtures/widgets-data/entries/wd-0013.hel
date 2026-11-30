@@ -1,0 +1,11 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Derivatives of regular expressions],
+  entry-type: "article",
+  author: ("Janusz A. Brzozowski",),
+  year: 1964,
+  container: "Journal of the ACM",
+  tags: ("regex",),
+  abstract: [Derivatives give a direct construction of automata from expressions.],
+)

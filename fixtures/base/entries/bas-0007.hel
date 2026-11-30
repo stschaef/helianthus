@@ -1,0 +1,6 @@
+#import "@base/proof": proof
+#show: proof
+#helia.meta(title: [Proof of Kleene's theorem], of: "bas-0003")
+
+Thompson's construction (@bas-0004) gives one direction; state elimination
+gives the other.

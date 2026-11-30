@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# agda-literate: type-check tangled Agda modules and produce Agda's semantic
+# highlighting, for the @base/literate chunks (fx-literate parses the output).
+#
+# Input (stdin): the first line holds extra agda flags (may be empty); the
+# rest is a bundle made by `helia.tangle(file:).bundle`:
+#
+#   @@fx-main Main
+#   @@fx-file Lib
+#   module Lib where ...
+#   @@fx-file Main
+#   module Main where ...
+#
+# Every module is written to <Module path>.agda and agda runs
+# `--html --html-highlight=code` on the main module. Output (always exit 0,
+# so a type error is data, not an extern failure):
+#
+#   @@fx-status ok|error|missing|fake
+#   @@fx-html <Module>          (one section per bundled module, on success)
+#   <agda's highlighted code>
+#   @@fx-output
+#   <agda's messages, with the scratch directory stripped>
+#
+# Environment:
+#   FX_FAKE_TOOLS=1   do not run Agda: status `fake`, or `error` with a message
+#                     at the first line containing FAKE-TYPE-ERROR.
+#   FX_AGDA           agda command (default: agda)
+set -uo pipefail
+
+IFS= read -r flags || true
+# Resolved (macOS /tmp -> /private/tmp): Agda reports real paths, and the
+# scratch prefix is stripped from its messages textually.
+work=$(cd "$(mktemp -d)" && pwd -P)
+trap 'rm -rf "$work"' EXIT
+src="$work/src"
+mkdir -p "$src"
+
+main=""
+cur=""
+modules=()
+while IFS= read -r line || [[ -n "$line" ]]; do
+  case "$line" in
+    "@@fx-main "*) main=${line#@@fx-main } ;;
+    "@@fx-file "*)
+      m=${line#@@fx-file }
+      modules+=("$m")
+      cur="$src/${m//.//}.agda"
+      mkdir -p "$(dirname "$cur")"
+      : > "$cur"
+      ;;
+    *) if [[ -n "$cur" ]]; then printf '%s\n' "$line" >> "$cur"; fi ;;
+  esac
+done
+if [[ -z "$main" && ${#modules[@]} -gt 0 ]]; then main=${modules[-1]}; fi
+if [[ -z "$main" ]]; then
+  printf '@@fx-status error\n@@fx-output\nagda-literate: empty bundle\n'
+  exit 0
+fi
+main_path="${main//.//}.agda"
+
+if [[ "${FX_FAKE_TOOLS:-}" == 1 ]]; then
+  for m in "${modules[@]}"; do
+    f="$src/${m//.//}.agda"
+    n=$(grep -n 'FAKE-TYPE-ERROR' "$f" | head -n1 | cut -d: -f1 || true)
+    if [[ -n "$n" ]]; then
+      printf '@@fx-status error\n@@fx-output\n%s:%s.1-5: error: [FakeError]\nfake type error\n' "${m//.//}.agda" "$n"
+      exit 0
+    fi
+  done
+  printf '@@fx-status fake\n@@fx-output\nfake-agda: %s OK\n' "$main"
+  exit 0
+fi
+
+agda_cmd=${FX_AGDA:-agda}
+if ! command -v "$agda_cmd" >/dev/null 2>&1; then
+  printf "@@fx-status missing\n@@fx-output\nagda-literate: '%s' not found on PATH\n" "$agda_cmd"
+  exit 0
+fi
+
+# shellcheck disable=SC2086
+if out=$(cd "$src" && "$agda_cmd" $flags --html --html-highlight=code --html-dir="$work/html" "$main_path" 2>&1); then
+  status=ok
+else
+  status=error
+fi
+out=${out//"$src/"/}
+out=${out//"$work/"/}
+printf '@@fx-status %s\n' "$status"
+if [[ $status == ok ]]; then
+  for m in "${modules[@]}"; do
+    if [[ -f "$work/html/$m.html" ]]; then
+      printf '@@fx-html %s\n' "$m"
+      cat "$work/html/$m.html"
+      printf '\n'
+    fi
+  done
+fi
+printf '@@fx-output\n%s\n' "$out"

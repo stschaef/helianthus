@@ -1,0 +1,16 @@
+# One entry applying each base kind, plus one calling each base extern.
+# Every entry must elaborate without diagnostics and render to a snapshot
+# Pin HELIA_TODAY=2026-09-24.
+[project]
+entries = ["entries"]
+assets = ["assets"]
+store = ".store"
+base-url = "https://example.net"
+id-prefix = "bas"
+default-visibility = "public"
+author = "helia"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+allow-html = false

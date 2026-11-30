@@ -1,0 +1,48 @@
+// ==== entry subtree.hel ====
+#import "fixture-macros": *
+#helia.meta(title: [Subtrees], author: "stevenschaefer", date: "2024-01-01")
+
+#helia.transclude("subtree-named")
+
+#helia.transclude("subtree-1")
+
+#helia.transclude("subtree-3")
+// ==== entry subtree-named.hel ====
+// Split from a \subtree of subtree.
+#helia.meta(
+  title: [A named subtree],
+  author: "stevenschaefer",
+  date: "2024-01-01",
+  tags: ("inner",),
+)
+
+Inside with a #helia.link("markup")[link]\.
+// ==== entry subtree-1.hel ====
+// Split from an anonymous \subtree of subtree.
+#helia.meta(
+  title: [An anonymous subtree],
+  author: "stevenschaefer",
+  date: "2024-01-01",
+  subtree-of: "subtree",
+)
+
+Anonymous body.
+
+#helia.transclude("subtree-2")
+// ==== entry subtree-2.hel ====
+// Split from an anonymous \subtree of subtree-1.
+#helia.meta(
+  title: [Nested anonymous],
+  author: "stevenschaefer",
+  date: "2024-01-01",
+  subtree-of: "subtree-1",
+)
+
+Deep.
+// ==== entry subtree-3.hel ====
+// Split from an anonymous \subtree of subtree.
+#import "@base/proof": proof
+#show: proof
+#helia.meta(author: "stevenschaefer", date: "2024-01-01", subtree-of: "subtree")
+
+By a macro that creates a subtree.

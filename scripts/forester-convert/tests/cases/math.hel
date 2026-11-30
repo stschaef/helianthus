@@ -1,0 +1,15 @@
+#import "@base/katex": katex
+#import "@base/latex": tex
+#import "fixture-macros": *
+#helia.meta(title: [Math with $cal(C)$], tags: ("migrate-math",))
+
+Inline $f : A -> B$, a macro $lr(( x \, y ))$, a hom-set $bold("hom")_C lr(( a \, b ))$, and $bb(N)^(- 1)$.
+
+Display math:
+$ ∑_(i = 0)^n x_i^2 = frac(a, b) $
+and an aligned block:
+$ a & = b \ c & = d $
+
+Untranslatable: #tex("\\begin {tikzcd} A \\arrow [r] & B \\end {tikzcd}") and #katex("\\color {red} x")\.
+
+Macros in text: $A scripts(⊸)_L B$ and $bold("Set")$.

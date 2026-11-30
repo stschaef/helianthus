@@ -1,0 +1,33 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "A bare ",
+                ),
+                Link {
+                    url: "https://typst.app",
+                    body: [],
+                },
+                Text(
+                    " link and ",
+                ),
+                Link {
+                    url: "https://example.com",
+                    body: [
+                        Text(
+                            "a titled one",
+                        ),
+                    ],
+                },
+                Text(
+                    ".",
+                ),
+            ],
+        ),
+    ],
+)

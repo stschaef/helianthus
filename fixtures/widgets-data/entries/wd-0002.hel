@@ -1,0 +1,6 @@
+#import "@base/library": library
+#helia.meta(title: [Library], tags: ("fixture",))
+
+Every reference in the project:
+
+#library(title: "All references")

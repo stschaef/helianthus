@@ -1,0 +1,62 @@
+// @base/weekly: a weekly reflection.
+//
+// A reflection covers the entries dated after the previous reflection, up to
+// and including its own `date` (the first one covers the seven days ending on
+// its date). Its page lists them after the body, with links to the previous
+// and next reflections. With `[build] feed-digest = true` the site feed has one
+// item per reflection: its body, then the notes it covers; notes after the
+// newest reflection wait for the next one.
+// Relation: `weekly(entry, date)`.
+#import "@base/note": page-layout, q
+#import "@base/daily": date-nav
+#helia.meta(title: [The weekly kind], tags: ("base",))
+
+/// The entries this reflection covers, oldest first (unlisted ones and
+/// other reflections left out).
+#let covered(entry) = {
+  let me = q(entry.id)
+  let prev = helia.query(
+    "?P -: date " + me + " ?D, kind ?X \"weekly\", date ?X ?P, days-between ?P ?D > 0\norder by ?P desc\nlimit 1",
+  )
+  let after = if prev.len() > 0 {
+    "days-between " + q(str(prev.first().P)) + " ?E > 0"
+  } else {
+    "days-between ?E ?D < 7"
+  }
+  helia.query(
+    "?X, ?E -: date " + me + " ?D, date ?X ?E, days-between ?E ?D >= 0, " + after
+      + ", not kind ?X \"weekly\", not unlisted ?X\norder by ?E, ?X",
+  )
+}
+
+#let weekly-layout(entry, body) = page-layout(entry, body, after: {
+  let rows = covered(entry)
+  if rows.len() > 0 {
+    helia.group("covered", {
+      [== Notes this week]
+      list(..rows.map(r => helia.link(r.X)))
+    })
+  }
+  date-nav(entry, "weekly")
+})
+
+#let weekly = helia.kind(
+  name: "weekly",
+  extends: "note",
+  fields: (
+    date: (type: "date"),
+  ),
+  relations: (
+    weekly: ("date",),
+  ),
+  layout: weekly-layout,
+  skeletons: (
+    default: ```
+      #import "@base/weekly": weekly
+      #show: weekly
+      #helia.meta(title: [Week of $DATE], date: "$DATE", author: "$AUTHOR")
+
+      $CURSOR
+      ```,
+  ),
+)

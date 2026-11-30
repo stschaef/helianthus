@@ -1,0 +1,5 @@
+= Section <sec>
+
+See @sec, @elab-other, @elab-other:target and @knuth84[p. 7].
+
+A paragraph with a label. <para>

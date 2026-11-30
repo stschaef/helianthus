@@ -1,0 +1,14 @@
+#let inline = [some *text*]
+#let block = [= A heading]
+#let para = [first
+
+second]
+#let em = emph[x]
+#let h = heading[Title]
+#let joined = inline + block
+#let greet(name) = [Hello, #name!]
+#let wrap(body) = strong(body)
+#let raw-block = ```
+code
+```
+#let math = $x^2$

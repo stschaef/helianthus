@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "render.close",
+  "description": "Extension: forget a render.fragments buffer session (the editor closed the buffer).",
+  "mutating": false,
+  "params": { "type": ["object", "array"], "required": ["buffer"], "properties": { "buffer": { "type": "string" } } },
+  "result": {
+    "type": "object",
+    "required": ["closed"],
+    "additionalProperties": false,
+    "properties": { "closed": { "type": "boolean" } }
+  }
+}

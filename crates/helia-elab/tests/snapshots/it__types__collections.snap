@@ -1,0 +1,15 @@
+---
+source: crates/helia-elab/tests/types.rs
+expression: types_of(& src)
+---
+empty: array<dynamic>
+first: int
+found: str | none
+hetero: array<dynamic>
+joined: dynamic
+n: int
+nested: array<array<int>>
+words: array<str>
+xs: array<int>
+ys: array<int>
+zs: array<int>

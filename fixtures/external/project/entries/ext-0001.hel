@@ -1,0 +1,36 @@
+#import "@base/nlab": nlab
+#import "@base/wikipedia": wikipedia
+#import "jms": jms
+#helia.meta(title: [Adjunctions, from elsewhere], tags: ("demo", "external"))
+
+An #nlab.link("adjoint functor") is the special case in $bold("Cat")$ of an
+adjunction; #nlab.link("adjoint functor")[the nLab page] says more, and so does
+#wikipedia.link("Adjoint functors").
+
+= The nLab's idea
+
+#nlab.transclude("adjoint functor", section: "Idea")
+
+= The definition, collapsed
+
+#nlab.transclude("adjoint functor", section: "Definition", expanded: false)
+
+= Wikipedia's framing
+
+#wikipedia.wrap("Adjoint functors")[
+  Wikipedia's lead stresses the "weak form of equivalence" reading, which is
+  the one Moggi's monads @moggi1991notions make computational.
+]
+
+= A neighbouring project
+
+Kleisli categories are defined in #jms.link("jms-0001") (by #jms.title("jms-0001")):
+
+#jms.transclude("jms-0001", expanded: false)
+
+= References
+
+See also @lovelace2023graded.
+
+#let c = nlab.cite("adjoint functor")
+#c.display

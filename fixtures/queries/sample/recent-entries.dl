@@ -1,0 +1,4 @@
+% Newest entries first, limited.
+?X -: entry ?X, date ?X ?D
+order by ?D desc
+limit 10

@@ -1,0 +1,161 @@
+% base/rules.dl: derived relations of the base library.
+%
+% helia-build loads this file as a prelude for every query (layouts,
+% `helia query`, `query.run`). A project may override it with its own
+% `base/rules.dl`; entries may export further rule sets.
+%
+% Dialect: see docs/manual/facts-and-queries.md.
+% Core relations used here, as emitted for every entry:
+%   entry(id)  kind(id, kind)  kind-of(kind, parent)  tag(id, tag)
+%   link(from, to)  transclude(parent, child)  cites(from, key)
+
+% ---------------------------------------------------------------- backlink
+% backlink(to, from): `from` links to `to`, or cites it. Citations count so
+% that "what cites this paper" is the backlink list of the reference entry
+% (see docs/manual/language.md, "Bibliography and citations"). `helia.backlinks(id)` reads this relation.
+
+backlink ?To ?From <- link ?From ?To
+backlink ?To ?From <- cites ?From ?To
+
+% ---------------------------------------------------------------- bibliography
+% A work is known by identity keys (helia_core::works): `work-key(ref, key)`
+% for each of a reference's DOI, arXiv ID and title (with and without its
+% year), normalised however they were written. `cites-key(paper, n, key)` is
+% item n of the paper's bibliography file (`<id>.bib` beside it: everything it
+% cites, whether or not it is in the project; `bibliography-item(paper, n,
+% doi, arxiv, title, year)` describes the item). An item naming a key of a
+% reference here cites it; so adding a reference links it to every paper
+% already listing it.
+
+cites ?A ?B <- cites-key ?A ?N ?K, work-key ?B ?K, ?A != ?B
+% and a reference's `cites` field, for works its bibliography cannot name
+cites ?A ?B <- cites-listed ?A ?B, ?B != ""
+
+% bibliography-match(paper, n, ref): item n of the paper's bibliography is ref.
+% bibliography-unmatched(paper, n): item n is no reference here (yet).
+bibliography-match ?A ?N ?B <- cites-key ?A ?N ?K, work-key ?B ?K, ?A != ?B
+bibliography-matched ?A ?N <- bibliography-match ?A ?N _
+bibliography-unmatched ?A ?N <- cites-key ?A ?N _, not bibliography-matched ?A ?N
+
+% ---------------------------------------------------------------- ancestor
+% ancestor(a, b): `a` transcludes `b`, directly or through intermediate
+% transclusions. Transclusion cycles are build errors, so this relation is
+% acyclic in a project that builds.
+
+ancestor ?A ?B <- transclude ?A ?B
+ancestor ?A ?C <- transclude ?A ?B, ancestor ?B ?C
+
+% ---------------------------------------------------------------- unlisted
+% unlisted(id): an entry left out of listings (query-list, related,
+% backlinks, index and daily pages) unless the listing asks for it. Tagged
+% "unlisted", or with a tag listed in `[project] unlisted-tags` (helia-build
+% appends one `unlisted ?X <- tag ?X "T"` rule per tag). Its page is still
+% built and reachable by links.
+
+unlisted ?X <- tag ?X "unlisted"
+
+% ---------------------------------------------------------------- related
+% related(a, b): `a` and `b` share a tag, or one links to the other.
+% Never relates an entry to itself. Symmetric before the unlisted filter:
+% an unlisted `b` is related only to unlisted entries.
+
+related-any ?A ?B <- tag ?A ?T, tag ?B ?T, ?A != ?B
+related-any ?A ?B <- link ?A ?B, ?A != ?B
+related-any ?A ?B <- link ?B ?A, ?A != ?B
+
+related ?A ?B <- related-any ?A ?B, not unlisted ?B
+related ?A ?B <- related-any ?A ?B, unlisted ?A
+
+% ---------------------------------------------------------------- orphan
+% orphan(id): an entry nothing links to, cites, or transcludes. Base
+% library entries (IDs under `@base/`) and references (entries whose kind is
+% or extends `reference`) are never orphans.
+
+has-backlink ?X <- backlink ?X ?Y
+has-parent ?X <- transclude ?P ?X
+
+orphan ?X <- entry ?X, not has-backlink ?X, not has-parent ?X, not prefix ?X "@base/", not is-kind ?X "reference"
+
+% ---------------------------------------------------------------- kinds
+% kind-ancestor(k, a): kind `k` extends `a`, directly or transitively
+% (from the `kind-of` facts emitted by the entries that declare kinds).
+% is-kind(id, k): the entry's kind is `k` or extends `k`, so
+% `is-kind ?X "note"` holds for every entry and `is-kind ?X "todo"` includes
+% user kinds that extend `todo`.
+
+kind-ancestor ?K ?P <- kind-of ?K ?P
+kind-ancestor ?K ?A <- kind-of ?K ?P, kind-ancestor ?P ?A
+
+is-kind ?X ?K <- kind ?X ?K
+is-kind ?X ?A <- kind ?X ?K, kind-ancestor ?K ?A
+
+% ---------------------------------------------------------------- sort-date
+% sort-date(id, key): one number for every entry, YYYYMMDD: its date; else
+% its partial date (a reference's `year` and maybe `month`) with the missing
+% parts 00; else 0. So `order by ?D desc` on `sort-date ?X ?D` lists entries
+% newest first across kinds (a dated talk and a year-only paper interleave by
+% time), a year-only work after the dated ones of its year, and undated ones
+% last (the order Forester gives query results).
+
+has-date ?X <- date ?X ?D
+has-year ?X <- meta ?X "year" ?Y
+has-month ?X <- meta ?X "month" ?M
+sort-date ?X ?K <- date ?X ?D, ?K = date-key ?D
+sort-date ?X ?K <- meta ?X "year" ?Y, meta ?X "month" ?M, not has-date ?X, ?K = ?Y * 10000 + ?M * 100
+sort-date ?X ?K <- meta ?X "year" ?Y, not has-month ?X, not has-date ?X, ?K = ?Y * 10000
+sort-date ?X 0 <- entry ?X, not has-date ?X, not has-year ?X
+
+% ---------------------------------------------------------------- tasks
+% Task relations derived by helia-build from todo metadata (docs/manual/
+% tasks.md): scheduled(id, date), deadline(id, date) (`deadline:` or its
+% alias `due:`), repeat(id, spec), habit(id), effort(id, minutes),
+% blocks(blocker, id) (from `blocked-by:`), done-on(id, date) (from `log:`).
+% Dates may carry a time; `today` is the build date (HELIA_TODAY in tests).
+%
+% open-todo(id): not done and not cancelled. resolved(id): done or
+% cancelled, so a cancelled blocker no longer blocks.
+
+open-todo ?X <- todo ?X ?S _, ?S != "done", ?S != "cancelled"
+resolved ?X <- todo ?X "done" _
+resolved ?X <- todo ?X "cancelled" _
+
+% blocked(id): an open todo with a blocker that is not resolved (a blocker
+% that is not a todo entry at all blocks too, so typos show up).
+blocked ?X <- open-todo ?X, blocks ?B ?X, not resolved ?B
+
+% scheduled-later(id): scheduled after today.
+scheduled-later ?X <- scheduled ?X ?D, ?D >= date-add today 1
+
+% actionable(id): open, not blocked, and not scheduled for later.
+actionable ?X <- open-todo ?X, not blocked ?X, not scheduled-later ?X
+
+% overdue(id, deadline): open with a deadline before today.
+overdue ?X ?D <- open-todo ?X, deadline ?X ?D, ?D < today
+
+% due-today(id): open, with a deadline today, or scheduled today or earlier
+% (a past scheduled date carries over, as in org agendas).
+due-today ?X <- open-todo ?X, deadline ?X ?D, ?D >= today, ?D < date-add today 1
+due-today ?X <- open-todo ?X, scheduled ?X ?D, ?D < date-add today 1
+
+% due-this-week(id): open, with a deadline or a scheduled date in the next
+% seven days (today included).
+due-this-week ?X <- open-todo ?X, deadline ?X ?D, ?D >= today, ?D < date-add today 7
+due-this-week ?X <- open-todo ?X, scheduled ?X ?D, ?D >= today, ?D < date-add today 7
+
+% ---------------------------------------------------------------- clock
+% clock(id, start, end, minutes) and clock-day(id, day, minutes) come from
+% `clock:` lists (helia clock in/out). Time per tag in a range, for example:
+%   ?T, ?M -: clock-day ?X ?D ?M, tag ?X ?T, ?D >= date-add today -6
+% (sum the rows per group yourself: Datalog `sum` adds distinct values).
+
+% ---------------------------------------------------------------- graph
+% graph-edge(from, to, type): the edges of the graph view (@base/graph):
+% links, transclusions and citations, typed "link", "transclude",
+% "cites".
+% graph-adj(a, b): a and b are joined by an edge in either direction (the
+% neighbourhood panel of @base/note).
+graph-edge ?A ?B "link" <- link ?A ?B
+graph-edge ?A ?B "transclude" <- transclude ?A ?B
+graph-edge ?A ?B "cites" <- cites ?A ?B
+graph-adj ?A ?B <- graph-edge ?A ?B _
+graph-adj ?A ?B <- graph-edge ?B ?A _

@@ -1,0 +1,4 @@
+#import "@base/agenda": agenda
+#helia.meta(title: [Agenda], tags: ("fixture",))
+
+#agenda(calendar: "calendar.ics", title: "Todos")

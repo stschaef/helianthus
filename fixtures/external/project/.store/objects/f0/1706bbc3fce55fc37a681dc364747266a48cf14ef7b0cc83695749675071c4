@@ -1,0 +1,13 @@
+{
+  "source": "jms",
+  "page": "jms-0001",
+  "url": "https://project.example/jms-0001/index.xml",
+  "final_url": "https://ncatlab.org/jms-0001/index.xml",
+  "fetched": "2026-09-25",
+  "status": 200,
+  "content_type": "application/xml",
+  "etag": null,
+  "last_modified": null,
+  "raw": "4e1c072fddb17b8069a46fce4d40d4c726370dc1fa1f01f9fe8a51c386b3555c",
+  "bytes": 2419
+}

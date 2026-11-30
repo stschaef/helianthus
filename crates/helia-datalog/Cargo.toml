@@ -1,0 +1,33 @@
+[package]
+name = "helia-datalog"
+description = "Fact store and stratified, semi-naive Datalog evaluator for the Helianthus compiler."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+autotests = false
+
+[dependencies]
+helia-core.workspace = true
+indexmap.workspace = true
+smallvec.workspace = true
+ordered-float.workspace = true
+regex-lite.workspace = true
+serde_json.workspace = true
+rustc-hash = "2"
+blake3.workspace = true
+
+[dev-dependencies]
+helia-testing.workspace = true
+insta.workspace = true
+proptest.workspace = true
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+
+[[bench]]
+name = "queries"
+harness = false
+
+# All integration tests build into one binary (tests/it.rs) to keep the
+# build cache small; each former tests/<name>.rs is the module `<name>`.
+[[test]]
+name = "it"
+path = "tests/it.rs"

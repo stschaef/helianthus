@@ -1,0 +1,7 @@
+#import "inc-rules": hot
+#helia.meta(title: [Hot entries])
+
+#let rows = helia.query(hot.text + "\n?X -: hot ?X order by ?X")
+#for r in rows [
+  - #helia.link(r.X)
+]

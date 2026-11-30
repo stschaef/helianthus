@@ -1,0 +1,40 @@
+# Intentional differences between our pipeline (helia-elab + helia-render) and
+# typst's HTML export on tests/markup_parity/corpus.txt.
+#
+# `case` is `group/name`. The test fails if a listed case stops differing.
+
+[[diff]]
+case = "shorthand/soft-hyphen"
+reason = "the `sym` module is rejected in code (E-UNSUPPORTED); use the `-?` shorthand or `\\u{ad}` for a soft hyphen"
+
+[[diff]]
+case = "shorthand/smartquote-fn"
+reason = "`smartquote()` is not in the subset (E-UNSUPPORTED); write `\"` in markup"
+
+[[diff]]
+case = "label/ref-heading-unnumbered"
+reason = "typst rejects a reference to an unnumbered heading; we link it and print the label (project labels are link targets whether or not numbered)"
+
+[[diff]]
+case = "footnote/footnote-ref"
+reason = "labels attach to the preceding block (the paragraph), not to inline elements such as a footnote, so `@fn` links to the paragraph instead of repeating the footnote marker"
+
+[[diff]]
+case = "quote/attribution"
+reason = "a block quote with attribution prints as figure > blockquote + figcaption (semantic HTML); typst prints the attribution as a following paragraph"
+
+[[diff]]
+case = "table/columns-array"
+reason = "lengths and fractions (`1fr`, `2cm`) are rejected: content has no dimensions; use `columns: 2` or `columns: (auto, auto)`"
+
+[[diff]]
+case = "edge/enum-reversed"
+reason = "`enum(reversed: true)` is accepted but not represented in the content tree (no `reversed` field); items print in ascending order"
+
+[[diff]]
+case = "edge/repr-heading"
+reason = "the content repr is `[plain text]` (README: deliberate differences), not typst's element repr"
+
+[[diff]]
+case = "edge/heading-field-level"
+reason = "a show rule's inline output replaces each heading in place and keeps block boundaries; typst merges adjacent inline replacements into one paragraph"

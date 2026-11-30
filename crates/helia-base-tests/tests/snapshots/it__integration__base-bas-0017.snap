@@ -1,0 +1,24 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="extern-preamble">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0017" data-kind="extern-preamble">
+<h2 class="helia-heading"><span class="helia-taxon">Extern preamble.</span> LaTeX preamble</h2>
+</header>
+<div class="helia-body">
+<pre class="helia-raw"><code class="language-latex"><span class="hl hl-latex">\documentclass[preview]{standalone}
+\usepackage{tikz-cd}</span></code></pre>
+</div>
+<div class="helia-importers">
+<h3 class="helia-heading">Used by</h3>
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0019" href="/bas-0019.html">Base externs</a></li>
+</ul>
+</div>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0017</span> <span class="helia-kind">extern-preamble</span></div>
+</div>
+</div>

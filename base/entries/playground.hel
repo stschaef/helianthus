@@ -1,0 +1,40 @@
+// @base/playground: write helia entries in the browser, compiled live by the
+// real front end (helia-elab, helia-datalog and helia-render built to WebAssembly).
+//
+//   #import "@base/playground": playground
+//   #playground()                          // the guided lessons
+//   #playground(lesson: "queries")         // open one lesson
+//   #playground(entries: (hello: "#helia.meta(title: [Hi])\n\nHello!"))
+//
+// The widget (source `base/assets/playground.js`, built from `demos/src/playground`)
+// loads `base/assets/helia.wasm` (built from `crates/helia-wasm`; see its README).
+// The mini project holds the tabs' entries plus the base library. Queries,
+// imports, links, transclusions and kinds work as in `helia build`; externs,
+// captures and assets do not run in the browser, and math is shown with a
+// small approximate renderer instead of typst.
+#import "@base/widget": widget
+#show: widget
+#helia.meta(
+  title: [Playground],
+  tags: ("base",),
+  widget: "base-playground",
+  source: helia.asset("@base/playground.js"),
+)
+
+/// Mount the playground. `lessons: auto` shows the lessons unless `entries`
+/// is given. `lesson` is a lesson ID (`metadata`, `structure`, `math`,
+/// `links`, `macros`, `kinds`, `queries`) or a 1-based number. `load` says when
+/// the browser downloads helia.wasm (several MB): `"visible"` (when scrolled
+/// into view), `"click"` (a button) or `"auto"` (at once); by default `"click"`
+/// on phones and data-saver connections, else `"visible"`.
+#let playground(lessons: auto, lesson: none, entries: none, focus: none, height: "30em", load: auto) = {
+  let props = (wasm: helia.asset("@base/helia.wasm").url, height: height)
+  if lessons != auto { props.insert("lessons", lessons) }
+  if lesson != none { props.insert("lesson", lesson) }
+  if entries != none { props.insert("entries", entries) }
+  if focus != none { props.insert("focus", focus) }
+  if load != auto { props.insert("load", load) }
+  helia.widget("base-playground", props, [
+    The helia playground needs JavaScript and WebAssembly.
+  ])
+}

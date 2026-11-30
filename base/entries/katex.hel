@@ -1,0 +1,32 @@
+// @base/katex: LaTeX math to HTML through the `katex` CLI.
+//
+// For math kept as LaTeX (formulas without a typst math equivalent):
+//
+//   #import "@base/katex": katex
+//   #katex("\\mathcal{C}(A, B)")                 // inline
+//   #katex("\\int_0^1 f", display: true)         // display
+//
+// The output is HTML with KaTeX's classes; pages that use it need KaTeX's
+// stylesheet, listed under `[theme] css` in helia.toml. The result is
+// sanitized (`trusted: false`). Macros can be passed as a preamble of
+// `\newcommand` lines, which the helper script prepends to the source.
+#helia.meta(title: [The KaTeX extern], tags: ("base", "extern"))
+
+#let katex-extern = helia.extern(
+  name: "katex",
+  args: (src: "string", display: "bool", macros: "string"),
+  returns: "html",
+  trusted: false,
+  run: (
+    command: ("katex-to-html",),
+    // First line selects the mode; the rest is macros then the formula.
+    stdin: (src, display, macros) => (if display { "%display\n" } else { "%inline\n" }) + macros + "\n" + src,
+    stdout: "html",
+    timeout: 20,
+    network: false,
+  ),
+  version: "katex-0.16",
+)
+
+/// `katex(src, display: false, macros: "")`.
+#let katex(src, display: false, macros: "") = katex-extern(src: src, display: display, macros: macros)

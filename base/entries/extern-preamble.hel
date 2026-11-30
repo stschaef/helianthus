@@ -1,0 +1,50 @@
+// @base/extern-preamble: entries that hold a preamble for an extern.
+//
+// A preamble entry exports `preamble` (a raw block) for entries that call an
+// extern such as `@base/latex`:
+//
+//   #import "@base/latex": latex
+//   #import "latex-preamble": preamble
+//   #let tikz(body) = latex(src: body.text, preamble: preamble.text)
+//
+// Field `language` names the preamble's language ("latex", "typst", ...).
+// The page shows the body, which by the skeleton's convention displays the
+// preamble itself, and lists the entries that import it.
+#import "@base/note": page-layout, q
+#helia.meta(title: [The extern-preamble kind], tags: ("base",))
+
+#let importers(entry) = {
+  let rows = helia.query("?X -: import ?X " + q(entry.id) + " \"preamble\"\norder by ?X")
+  if rows.len() > 0 {
+    helia.group("importers", {
+      [== Used by]
+      list(..rows.map(r => helia.link(r.X)))
+    })
+  }
+}
+
+#let extern-preamble-layout(entry, body) = page-layout(entry, body, after: importers(entry))
+
+#let extern-preamble = helia.kind(
+  name: "extern-preamble",
+  extends: "note",
+  fields: (
+    language: (type: "string", default: "latex"),
+  ),
+  layout: extern-preamble-layout,
+  skeletons: (
+    default: ````
+      #import "@base/extern-preamble": extern-preamble
+      #show: extern-preamble
+      #helia.meta(title: [$TITLE], language: "latex")
+
+      #let preamble = ```latex
+      \documentclass{standalone}
+      \usepackage{tikz}
+      $CURSOR
+      ```
+
+      #preamble
+      ````,
+  ),
+)

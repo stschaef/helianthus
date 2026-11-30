@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "edits.apply",
+  "description": "Apply widget edits (what `helia apply FILE.json` sends; what the widget runtime's api.propose POSTs under `helia serve --allow-edit`). edits is an array of edits, a helia-edits.json document ({\"edits\": [...]}) or one edit. An edit is {op: \"set\", id, field, value, expected?} or {op: \"create\", kind, title?, fields?, skeleton?}; other keys are ignored. The batch is all-or-nothing: any invalid edit, or any conflict (a set whose expected value differs from the project's current value; a create whose kind already has an entry with that title) without force, and nothing is written (ok: false). Conflicts and invalid edits are results, not JSON-RPC errors; a malformed edits parameter is -32602. Followed by a rebuild when files changed.",
+  "mutating": true,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["edits"],
+    "properties": {
+      "edits": { "type": ["array", "object"] },
+      "force": { "type": ["boolean", "null"] },
+      "dry_run": { "type": ["boolean", "null"] }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": ["ok", "dry_run", "force", "applied", "unchanged", "conflicts", "errors", "results", "paths"],
+    "additionalProperties": false,
+    "properties": {
+      "ok": { "type": "boolean" },
+      "dry_run": { "type": "boolean" },
+      "force": { "type": "boolean" },
+      "applied": { "type": "integer", "minimum": 0 },
+      "unchanged": { "type": "integer", "minimum": 0 },
+      "conflicts": { "type": "integer", "minimum": 0 },
+      "errors": { "type": "integer", "minimum": 0 },
+      "paths": { "type": "array", "items": { "type": "string" } },
+      "results": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["index", "op", "status"],
+          "additionalProperties": false,
+          "properties": {
+            "index": { "type": "integer", "minimum": 0 },
+            "op": { "type": "string" },
+            "status": { "enum": ["applied", "unchanged", "ok", "conflict", "error"] },
+            "id": { "type": "string", "description": "The edited entry, or the created one's new ID." },
+            "field": { "type": "string" },
+            "path": { "type": "string", "description": "Absolute path of the file written." },
+            "message": { "type": "string" },
+            "expected": { "description": "Conflicts: the value the page was built with." },
+            "actual": { "description": "Conflicts: the value in the project now." }
+          }
+        }
+      }
+    }
+  }
+}

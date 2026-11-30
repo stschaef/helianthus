@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "build.status",
+  "description": "Graph statistics, the timing of the last build, and daemon counters.",
+  "mutating": false,
+  "params": { "$ref": "defs.json#/$defs/Empty" },
+  "result": {
+    "type": "object",
+    "required": ["root", "revision", "entries", "base_entries", "bibliography_entries", "facts", "relations", "cached_queries", "events_total", "last_build", "last_profile", "daemon"],
+    "additionalProperties": false,
+    "properties": {
+      "root": { "type": "string" },
+      "revision": { "type": "integer", "minimum": 0 },
+      "entries": { "type": "integer", "minimum": 0 },
+      "base_entries": { "type": "integer", "minimum": 0 },
+      "bibliography_entries": { "type": "integer", "minimum": 0 },
+      "facts": { "type": "integer", "minimum": 0 },
+      "relations": { "type": "integer", "minimum": 0 },
+      "cached_queries": { "type": "integer", "minimum": 0 },
+      "events_total": { "type": "integer", "minimum": 0 },
+      "last_build": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/Timings" }] },
+      "last_profile": { "type": ["string", "null"] },
+      "daemon": {
+        "type": "object",
+        "required": ["version", "pid", "socket", "profile", "watching", "ready", "uptime_ms", "requests", "builds_watch", "builds_rpc", "subscribers", "overlays"],
+        "additionalProperties": false,
+        "properties": {
+          "version": { "type": "string" },
+          "pid": { "type": "integer" },
+          "socket": { "type": ["string", "null"] },
+          "profile": { "type": ["string", "null"] },
+          "watching": { "type": "boolean" },
+          "ready": { "type": "boolean" },
+          "uptime_ms": { "type": "integer", "minimum": 0 },
+          "requests": { "type": "integer", "minimum": 0 },
+          "builds_watch": { "type": "integer", "minimum": 0, "description": "Builds run by the watcher (initial build included)." },
+          "builds_rpc": { "type": "integer", "minimum": 0, "description": "Builds run for requests (build.run, rebuilds after mutations)." },
+          "subscribers": { "type": "integer", "minimum": 0 },
+          "overlays": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Timings": {
+      "type": "object",
+      "additionalProperties": { "type": "number" },
+      "required": ["total_ms"]
+    }
+  }
+}

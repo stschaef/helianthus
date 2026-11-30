@@ -1,0 +1,11 @@
+#import "@base/nlab": nlab
+#helia.meta(title: [Where adjunctions come from], tags: ("demo",))
+
+Every #nlab.link("adjoint functor") induces a #nlab.link("monad") on the
+domain of its right adjoint, and a #nlab.page("category")[category] of algebras. Both links point at this project's wrapped
+copies, so the wrapped pages list this note under *Backlinks*.
+
+The wrapped page is an entry like any other: #helia.link("nlab--adjoint-functor")
+links to it by ID, and it can be transcluded by ID too:
+
+#helia.transclude("nlab--kleisli-category", expanded: false)

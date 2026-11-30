@@ -1,0 +1,2 @@
+// span: read
+#read("data.txt")

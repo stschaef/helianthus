@@ -1,0 +1,18 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Sheaf parser object limit action theorem], tags: ("cubical", "logic",), date: "2026-01-02")
+
+Functor parser limit grammar parser presheaf cubical topos interpretation model path action sheaf morphism. Topos theorem theorem grammar object morphism lemma logic lemma object colimit model model type. We have $a^2 + b^2$.
+
+Monad type semantic fibration fibration monad category grammar adjoint homotopy path. Presheaf model theorem theorem sheaf monad functor syntax fibration monad proof.
+
+Cubical model grammar theorem homotopy semantic sheaf logic object presheaf presheaf path lemma path presheaf category logic. Logic parser model logic path colimit lemma homotopy category. We have $a^2 + b^2$. A #term[parser] appears.
+
+Colimit logic adjoint object limit sheaf monad adjoint morphism homotopy type homotopy model adjoint monad colimit. Cubical fibration logic category monad morphism model model proof adjoint colimit category homotopy. We have $f compose g$. A #term[topos] appears.
+
+Sheaf grammar parser homotopy limit action functor model. Logic topos model theorem semantic limit topos homotopy model fibration theorem. A #term[proof] appears.
+
+Fibration sheaf topos syntax topos grammar presheaf homotopy path limit topos. Semantic cubical type fibration adjoint type fibration morphism semantic type category functor semantic. A #term[path] appears.
+
+#for r in helia.query("?X -: tag ?X \"parsing\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.diagnostics",
+  "description": "Current diagnostics of one entry, or of the whole project (global ones first).",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array", "null"],
+    "properties": { "id": { "type": ["string", "null"] } }
+  },
+  "result": { "$ref": "defs.json#/$defs/Diagnostics" }
+}

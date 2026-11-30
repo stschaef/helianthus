@@ -1,0 +1,23 @@
+---
+source: crates/helia-highlight/tests/highlight.rs
+expression: html.as_ref()
+---
+<span class="hl-source hl-haskell"><span class="hl-meta hl-preprocessor hl-haskell">{-# <span class="hl-keyword hl-other hl-preprocessor hl-haskell">LANGUAGE</span> LambdaCase #-}</span>
+<span class="hl-meta hl-declaration hl-module hl-haskell"><span class="hl-keyword hl-other hl-haskell">module</span> <span class="hl-support hl-other hl-module hl-haskell">Main</span> <span class="hl-keyword hl-other hl-haskell">where</span></span>
+
+<span class="hl-meta hl-import hl-haskell"><span class="hl-keyword hl-other hl-haskell">import</span> <span class="hl-keyword hl-other hl-haskell">qualified</span> <span class="hl-support hl-other hl-module hl-haskell">Data.Map</span> <span class="hl-keyword hl-other hl-haskell">as</span> <span class="hl-support hl-other hl-module hl-haskell">M</span></span>
+
+<span class="hl-comment hl-line hl-double-dash hl-haskell"><span class="hl-punctuation hl-definition hl-comment hl-haskell">--</span> | A binary tree.
+</span><span class="hl-keyword hl-other hl-haskell">data</span> <span class="hl-constant hl-other hl-haskell">Tree</span> a <span class="hl-keyword hl-operator hl-haskell">=</span> <span class="hl-constant hl-other hl-haskell">Leaf</span> <span class="hl-keyword hl-operator hl-haskell">|</span> <span class="hl-constant hl-other hl-haskell">Node</span> (<span class="hl-constant hl-other hl-haskell">Tree</span> a) a (<span class="hl-constant hl-other hl-haskell">Tree</span> a)
+  <span class="hl-meta hl-deriving hl-haskell"><span class="hl-keyword hl-other hl-haskell">deriving</span> (<span class="hl-entity hl-other hl-inherited-class hl-haskell">Show</span>, <span class="hl-entity hl-other hl-inherited-class hl-haskell">Eq</span>)</span>
+
+<span class="hl-meta hl-function hl-type-declaration hl-haskell"><span class="hl-entity hl-name hl-function hl-haskell">insert</span> <span class="hl-keyword hl-other hl-double-colon hl-haskell">::</span> <span class="hl-storage hl-type hl-haskell">Ord</span> <span class="hl-variable hl-other hl-generic-type hl-haskell">a</span> <span class="hl-keyword hl-other hl-big-arrow hl-haskell">=&gt;</span> <span class="hl-variable hl-other hl-generic-type hl-haskell">a</span> <span class="hl-keyword hl-other hl-arrow hl-haskell">-&gt;</span> <span class="hl-storage hl-type hl-haskell">Tree</span> <span class="hl-variable hl-other hl-generic-type hl-haskell">a</span> <span class="hl-keyword hl-other hl-arrow hl-haskell">-&gt;</span> <span class="hl-storage hl-type hl-haskell">Tree</span> <span class="hl-variable hl-other hl-generic-type hl-haskell">a</span>
+</span>insert x <span class="hl-keyword hl-operator hl-haskell">=</span> <span class="hl-keyword hl-operator hl-haskell">\</span><span class="hl-keyword hl-other hl-haskell">case</span>
+  <span class="hl-constant hl-other hl-haskell">Leaf</span> <span class="hl-keyword hl-operator hl-haskell">-&gt;</span> <span class="hl-constant hl-other hl-haskell">Node</span> <span class="hl-constant hl-other hl-haskell">Leaf</span> x <span class="hl-constant hl-other hl-haskell">Leaf</span>
+  t@(<span class="hl-constant hl-other hl-haskell">Node</span> l y r)
+    <span class="hl-keyword hl-operator hl-haskell">|</span> x <span class="hl-keyword hl-operator hl-haskell">&lt;</span> y     <span class="hl-keyword hl-operator hl-haskell">-&gt;</span> <span class="hl-constant hl-other hl-haskell">Node</span> (insert x l) y r
+    <span class="hl-keyword hl-operator hl-haskell">|</span> otherwise <span class="hl-keyword hl-operator hl-haskell">-&gt;</span> t
+
+<span class="hl-meta hl-function hl-type-declaration hl-haskell"><span class="hl-entity hl-name hl-function hl-haskell">main</span> <span class="hl-keyword hl-other hl-double-colon hl-haskell">::</span> <span class="hl-storage hl-type hl-haskell">IO</span> <span class="hl-support hl-constant hl-unit hl-haskell">()</span>
+</span>main <span class="hl-keyword hl-operator hl-haskell">=</span> print (insert (<span class="hl-constant hl-numeric hl-integer hl-decimal hl-haskell">3</span> <span class="hl-keyword hl-operator hl-haskell">::</span> <span class="hl-constant hl-other hl-haskell">Int</span>) <span class="hl-constant hl-other hl-haskell">Leaf</span>) <span class="hl-keyword hl-operator hl-haskell">&gt;&gt;</span> putStrLn <span class="hl-string hl-quoted hl-double hl-haskell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-haskell">&quot;</span>done<span class="hl-punctuation hl-definition hl-string hl-end hl-haskell">&quot;</span></span>
+</span>

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "meta.edit",
+  "description": "Edit (or read) one field of the helia.meta call of a text, by syntax tree, without writing anything: the answer is the byte-range edits that make the change, for an editor to apply to its unsaved buffer as one step. value sets field (printed by the field's type in entry id's kind, unless expr; a typst expression verbatim with expr); add_tag and remove_tag change tags (adding a tag present or removing one absent changes nothing). Without value, add_tag or remove_tag it only reads.",
+  "mutating": false,
+  "params": {
+    "type": [
+      "object",
+      "array"
+    ],
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string"
+      },
+      "field": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Default tags."
+      },
+      "value": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      },
+      "expr": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "add_tag": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "remove_tag": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The entry whose kind types value."
+      }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": [
+      "edits",
+      "meta",
+      "value",
+      "tags"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "edits": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "start",
+            "end",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "description": "Replace bytes start..end of text with text; in order, not overlapping."
+        }
+      },
+      "meta": {
+        "type": "boolean",
+        "description": "The text has a helia.meta call (without one, a set or add_tag inserts one)."
+      },
+      "value": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The field's expression as written, before the change."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The tags before the change."
+      }
+    }
+  }
+}

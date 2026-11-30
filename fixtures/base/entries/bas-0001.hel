@@ -1,0 +1,27 @@
+// note: every piece of page furniture — headings (TOC), tags, a citation
+// (reference list), links (backlinks/related on the targets), and numbered
+// transclusions of environments.
+#helia.meta(
+  title: [Regular languages as types],
+  author: "helia",
+  date: "2026-09-20",
+  tags: ("math", "fixture"),
+)
+
+= Setting <setting>
+
+We work with the definition in @bas-0002, following @bas-0010.
+
+#helia.transclude("bas-0002")
+
+= Results <results>
+
+== The main theorem <main>
+
+#helia.transclude("bas-0003")
+
+#helia.transclude("bas-0005", expanded: false)
+
+== Consequences
+
+#include "bas-0006"

@@ -1,0 +1,8 @@
+#import "@base/literate": chunk, chunk-result
+#helia.meta(title: [Cross-entry results])
+
+Upper from bb-0001: #chunk-result("upper").
+
+#chunk(name: "reuse", eval: true, vars: (u: <upper>))[```sh
+echo "got: $u"
+```]

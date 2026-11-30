@@ -1,0 +1,42 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Enum {
+            numbering: None,
+            start: 1,
+            tight: true,
+            items: [
+                EnumItem {
+                    number: None,
+                    body: Inline(
+                        [
+                            Text(
+                                "Simmer the blueberries, sugar and lemon juice in a small pan, stirring now and then, until about half the berries have burst.",
+                            ),
+                        ],
+                    ),
+                },
+                EnumItem {
+                    number: None,
+                    body: Inline(
+                        [
+                            Text(
+                                "Take off the heat; the compote thickens as it cools.",
+                            ),
+                        ],
+                    ),
+                },
+            ],
+        },
+        Paragraph(
+            [
+                Text(
+                    "Keeps a week in the fridge.",
+                ),
+            ],
+        ),
+    ],
+)

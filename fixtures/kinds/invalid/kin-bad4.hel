@@ -1,0 +1,3 @@
+// Expected: E-STRATIFY (a metadata field depends on a query result).
+#let n = helia.query("?X -: entry ?X").len()
+#helia.meta(title: [Stratification violation], tags: (str(n),))

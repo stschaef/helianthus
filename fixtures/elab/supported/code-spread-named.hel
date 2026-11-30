@@ -1,0 +1,8 @@
+#let sum(..nums) = nums.pos().fold(0, (a, b) => a + b)
+#let args = (1, 2, 3)
+#assert.eq(sum(..args), 6)
+#let opts = (y: 5)
+#let f(x, y: 0) = x + y
+#assert.eq(f(1, ..opts), 6)
+#let g(..a) = a.named().len()
+#assert.eq(g(p: 1, q: 2), 2)

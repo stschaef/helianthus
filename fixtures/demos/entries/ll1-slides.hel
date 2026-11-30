@@ -1,0 +1,205 @@
+#import "@base/slides": *
+#import "@base/scene": scene, tree, node, text, create, fade-in, transform, highlight, indicate, color, par, node-of, edge-of
+#import "ll1-widget": ll1
+#show: slides.with(transition: "slide")
+#helia.meta(
+  title: [Predictive parsing, step by step],
+  subtitle: [LL(1): FIRST, FOLLOW, the table and the parse, animated],
+  author: "helia demos",
+  tags: ("demo", "slides", "parsing"),
+)
+
+// ------------------------------------------------------------ fixpoints
+//
+// A table of sets, one row per nonterminal, filled round by round. Each
+// round uses the previous round's sets (Jacobi iteration), so the rounds
+// match a pen-and-paper computation.
+
+#let nts = ("E", "E′", "T", "T′", "F")
+
+/// `rounds`: an array of rounds, each an array of one string per
+/// nonterminal. Round 0 is the initial state.
+#let fixpoint(name, title, rounds, why) = scene(width: 12, height: 5.2, title: title, _ => {
+  let y(i) = 1.5 - i * 0.7
+  let cell(r, i) = text(rounds.at(r).at(i), id: name + "-" + str(r) + "-" + str(i), at: (0.8, y(i)), size: 0.36)
+  let heads = nts.enumerate().map(((i, n)) => text(n, id: name + "-nt-" + str(i), at: (-3.2, y(i)), size: 0.38, fill: "accent"))
+  let label(r) = text(
+    if r == 0 { "round 0: the initial sets" } else { "round " + str(r) + ": " + why.at(r - 1) },
+    id: name + "-round-" + str(r), at: (0, -2.1), size: 0.3, fill: "muted",
+  )
+  let steps = ()
+  for r in range(1, rounds.len()) {
+    let changed = range(nts.len()).filter(i => rounds.at(r).at(i) != rounds.at(r - 1).at(i))
+    // Every cell morphs into its next-round value (unchanged ones in place).
+    steps.push(par(
+      transform(label(r - 1), label(r)),
+      ..range(nts.len()).map(i => transform(cell(r - 1, i), cell(r, i))),
+      ..changed.map(i => highlight(cell(r, i), color: "yellow")),
+    ))
+    steps.push(par(..changed.map(i => highlight(cell(r, i), on: false, duration: 0.3))))
+  }
+  (..heads, ..range(nts.len()).map(i => cell(0, i)), label(0), ..steps)
+})
+
+#let first = fixpoint(
+  "first", "FIRST, round by round",
+  (
+    ("∅", "∅", "∅", "∅", "∅"),
+    ("∅", "{ + }", "∅", "{ * }", "{ (, id }"),
+    ("∅", "{ + }", "{ (, id }", "{ * }", "{ (, id }"),
+    ("{ (, id }", "{ + }", "{ (, id }", "{ * }", "{ (, id }"),
+  ),
+  (
+    "terminals that start a body",
+    "T → F T′ copies FIRST(F)",
+    "E → T E′ copies FIRST(T); nothing changes after this",
+  ),
+)
+
+#let follow = fixpoint(
+  "follow", "FOLLOW, round by round",
+  (
+    ("{ $ }", "∅", "∅", "∅", "∅"),
+    ("{ ), $ }", "{ $ }", "{ +, $ }", "∅", "{ * }"),
+    ("{ ), $ }", "{ ), $ }", "{ +, ), $ }", "{ +, $ }", "{ +, *, $ }"),
+    ("{ ), $ }", "{ ), $ }", "{ +, ), $ }", "{ +, ), $ }", "{ +, *, ), $ }"),
+  ),
+  (
+    "F → ( E ) and FIRST of what follows",
+    "E′ and T′ end their parents: FOLLOW flows down",
+    "the last additions; the next round changes nothing",
+  ),
+)
+
+// ------------------------------------------------------------ the parse
+//
+// id + id: the stack and the input morph step by step while the tree grows
+// top-down, one expansion at a time.
+
+#let ptree = tree(
+  node("E",
+    node("T", node("F", node("id")), node("T′", node("ε"))),
+    node("E′", node("+"), node("T", node("F", node("id")), node("T′", node("ε"))), node("E′", node("ε"))),
+  ),
+  at: (2.6, 0.35),
+  level-gap: 0.95,
+  sibling-gap: 0.75,
+)
+
+// (stack, input, what happened, tree nodes added)
+#let trace = (
+  ("E $", "id + id $", "start: the start symbol above the end marker", ()),
+  ("T E′ $", "id + id $", "M[E, id] = E → T E′", ("0", "1")),
+  ("F T′ E′ $", "id + id $", "M[T, id] = T → F T′", ("0.0", "0.1")),
+  ("id T′ E′ $", "id + id $", "M[F, id] = F → id", ("0.0.0",)),
+  ("T′ E′ $", "+ id $", "match id", ()),
+  ("E′ $", "+ id $", "M[T′, +] = T′ → ε: + is in FOLLOW(T′)", ("0.1.0",)),
+  ("+ T E′ $", "+ id $", "M[E′, +] = E′ → + T E′", ("1.0", "1.1", "1.2")),
+  ("T E′ $", "id $", "match +", ()),
+  ("F T′ E′ $", "id $", "M[T, id] = T → F T′", ("1.1.0", "1.1.1")),
+  ("id T′ E′ $", "id $", "M[F, id] = F → id", ("1.1.0.0",)),
+  ("T′ E′ $", "$", "match id", ()),
+  ("E′ $", "$", "M[T′, $] = T′ → ε", ("1.1.1.0",)),
+  ("$", "$", "M[E′, $] = E′ → ε", ("1.2.0",)),
+  ("$", "$", "both at $: accept", ()),
+)
+
+#let parse = scene(width: 14, height: 6.5, title: "Parsing id + id", _ => {
+  let obj(k, s, i, x, y, size, fill) = text(s, id: k + "-" + str(i), at: (x, y), size: size, fill: fill)
+  let stack(i) = obj("stack", trace.at(i).at(0), i, -4.2, 1.2, 0.42, "fg")
+  let input(i) = obj("input", trace.at(i).at(1), i, -4.2, -0.4, 0.42, "fg")
+  let say(i) = obj("say", trace.at(i).at(2), i, 0, -2.8, 0.3, "muted")
+  let heads = (
+    text("stack (top on the left)", id: "h-stack", at: (-4.2, 2.0), size: 0.28, fill: "accent"),
+    text("input", id: "h-input", at: (-4.2, 0.4), size: 0.28, fill: "accent"),
+  )
+  let steps = ()
+  for i in range(1, trace.len()) {
+    let added = trace.at(i).at(3)
+    steps.push(par(
+      transform(stack(i - 1), stack(i)),
+      transform(input(i - 1), input(i)),
+      transform(say(i - 1), say(i)),
+      ..added.map(p => par(create(edge-of(ptree, p)), fade-in(node-of(ptree, p), shift: (0, 0.2)))),
+    ))
+  }
+  steps.push(par(indicate(node-of(ptree, "r"), color: "green"), color(stack(trace.len() - 1), fill: "green")))
+  (ptree, ..heads, stack(0), input(0), say(0), fade-in(node-of(ptree, "r")), ..steps)
+})
+
+= The question
+
+A predictive parser looks at the top of its stack and one token of input,
+and must know which production to use.
+
+#pause
+
+```
+E  -> T E'
+E' -> + T E' | ε
+T  -> F T'
+T' -> * F T' | ε
+F  -> ( E ) | id
+```
+
+#notes[The standard expression grammar, already without left recursion.]
+
+= Three sets
+
+/ Nullable: $A$ derives $epsilon$ (here $E'$ and $T'$).
+/ FIRST($alpha$): terminals that can begin a string derived from $alpha$.
+/ FOLLOW($A$): terminals that can come right after $A$.
+
+#pause
+
+All three are least fixpoints: start empty, apply the inclusions until
+nothing changes.
+
+= FIRST
+
+#first(fragments: true)
+
+#notes[Information flows right to left through the productions: F to T to E.]
+
+= FOLLOW
+
+#follow(fragments: true)
+
+#notes[FOLLOW flows from a parent to its last child, and to any child followed only by nullable symbols.]
+
+= The table
+
+Put $A -> alpha$ in $M[A, a]$ for $a in "FIRST"(alpha)$, and for $a in "FOLLOW"(A)$ if $alpha$ is nullable.
+
+#table(
+  columns: 7,
+  [], [*id*], [*+*], [*\**], [*(*], [*)*], [*\$*],
+  [*E*], [$T E'$], [], [], [$T E'$], [], [],
+  [*E′*], [], [$+ T E'$], [], [], [$epsilon$], [$epsilon$],
+  [*T*], [$F T'$], [], [], [$F T'$], [], [],
+  [*T′*], [], [$epsilon$], [$* F T'$], [], [$epsilon$], [$epsilon$],
+  [*F*], [id], [], [], [$( E )$], [], [],
+)
+
+#notes[No cell holds two productions: the grammar is LL(1). Empty cells are syntax errors.]
+
+= The parse
+
+#parse(fragments: true)
+
+#notes[Every expansion adds the children of one node: the tree grows top-down, left to right.]
+
+= Conflicts
+
+- *Left recursion* $E -> E + T | T$: FIRST/FIRST conflict in every cell of FIRST($T$).
+- *Dangling else* $S' -> "else" S | epsilon$: "else" is in FIRST and in FOLLOW of $S'$.
+
+#pause
+
+Load the left-recursive grammar below and look at the table tab.
+
+= Your turn
+
+#ll1(preset: 2, tab: "table")
+
+#notes[The full explanation is on the page @ll1.]

@@ -1,0 +1,13 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Finite automata and their decision problems],
+  entry-type: "article",
+  author: ("Michael O. Rabin", "Dana Scott"),
+  year: 1959,
+  container: "IBM Journal of Research and Development",
+  reading: "reading",
+  rating: 4,
+  tags: ("automata",),
+  doi: "10.1147/rd.32.0114",
+)

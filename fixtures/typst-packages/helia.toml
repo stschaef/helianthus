@@ -1,0 +1,18 @@
+# A demo project for typst packages in typst islands (@base/typst).
+#
+#   helia typst fetch --root fixtures/typst-packages   # downloads fletcher, cetz, physica (+ deps)
+#   helia build --root fixtures/typst-packages
+#
+# Packages land in <store>/typst-packages. With the network off and a package
+# missing, the island renders as an E-PACKAGE error naming the fetch command.
+[project]
+entries = ["entries"]
+store = ".store"
+base-url = "https://example.net"
+id-prefix = "pkg"
+default-visibility = "public"
+
+[profiles.public]
+visibilities = ["public"]
+output = "output/public"
+allow-html = false

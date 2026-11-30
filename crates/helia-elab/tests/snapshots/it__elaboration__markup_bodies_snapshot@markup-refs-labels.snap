@@ -1,0 +1,77 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Labelled {
+            label: Label("sec"),
+            body: Heading {
+                level: 1,
+                body: [
+                    Text(
+                        "Section",
+                    ),
+                ],
+                numbering: None,
+                outlined: true,
+            },
+        },
+        Paragraph(
+            [
+                Text(
+                    "See ",
+                ),
+                LabelRef {
+                    label: Label("sec"),
+                    supplement: None,
+                },
+                Text(
+                    ", ",
+                ),
+                EntryLink {
+                    id: EntryId("elab-other"),
+                    label: None,
+                    body: None,
+                },
+                Text(
+                    ", ",
+                ),
+                EntryLink {
+                    id: EntryId("elab-other"),
+                    label: Some(
+                        Label("target"),
+                    ),
+                    body: None,
+                },
+                Text(
+                    " and ",
+                ),
+                EntryLink {
+                    id: EntryId("knuth84"),
+                    label: None,
+                    body: Some(
+                        [
+                            Text(
+                                "p. 7",
+                            ),
+                        ],
+                    ),
+                },
+                Text(
+                    ".",
+                ),
+            ],
+        ),
+        Labelled {
+            label: Label("para"),
+            body: Paragraph(
+                [
+                    Text(
+                        "A paragraph with a label.",
+                    ),
+                ],
+            ),
+        },
+    ],
+)

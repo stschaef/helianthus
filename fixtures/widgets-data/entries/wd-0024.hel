@@ -1,0 +1,5 @@
+#import "@base/todo": todo
+#show: todo
+#helia.meta(title: [Someday: read TAPL again], status: "pending", priority: "low")
+
+Body of wd-0024.

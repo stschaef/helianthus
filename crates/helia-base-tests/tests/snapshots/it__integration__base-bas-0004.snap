@@ -1,0 +1,40 @@
+---
+source: tests/integration.rs
+expression: normalize_html(&out.body_html)
+---
+<div class="helia-page" data-kind="lemma">
+<article class="helia-article">
+<header class="helia-header" data-entry="bas-0004" data-kind="lemma">
+<h2 class="helia-heading"><span class="helia-taxon">Lemma.</span> Thompson’s construction</h2>
+<div class="helia-meta"><span class="helia-tags"><span class="helia-tag" data-tag="math">math</span></span></div>
+</header>
+<div class="helia-body">
+<p>Every regular expression has an equivalent NFA with <span class="helia-math helia-math-inline helia-pending"><code>epsilon</code></span>-transitions.</p>
+</div>
+<footer class="helia-footer">
+<div class="helia-backlinks">
+<h3 class="helia-heading">Backlinks</h3>
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0003" href="/bas-0003.html">Kleene</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0007" href="/bas-0007.html">Proof of Kleene’s theorem</a></li>
+</ul>
+</div>
+<div class="helia-related">
+<h3 class="helia-heading">Related</h3>
+<ul>
+<li><a class="helia-entry-link" data-entry="bas-0001" href="/bas-0001.html">Regular languages as types</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0002" href="/bas-0002.html">Regular expression</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0003" href="/bas-0003.html">Kleene</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0005" href="/bas-0005.html">Closure under complement</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0006" href="/bas-0006.html">Closure under intersection</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0007" href="/bas-0007.html">Proof of Kleene’s theorem</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0008" href="/bas-0008.html">Even number of a’s</a></li>
+<li><a class="helia-entry-link" data-entry="bas-0014" href="/bas-0014.html">Write the minimality proof</a></li>
+</ul>
+</div>
+</footer>
+</article>
+<div class="helia-rail">
+<div class="helia-identity"><span class="helia-id">bas-0004</span> <span class="helia-kind">lemma</span></div>
+</div>
+</div>

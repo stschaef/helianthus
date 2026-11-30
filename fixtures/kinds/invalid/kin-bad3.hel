@@ -1,0 +1,4 @@
+// Expected: E-SCHEMA (`found` is a date; "yesterday" is not).
+#import "kin-0005": specimen
+#show: specimen
+#helia.meta(title: [Bad date], label: "S-2", summary: [x], found: "yesterday", grade: "a")

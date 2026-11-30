@@ -1,0 +1,10 @@
+#import "@base/theorem": theorem
+#show: theorem
+#helia.meta(title: [Kleene], date: "2026-09-21", tags: ("math",))
+
+A language is regular iff some finite automaton accepts it. The proof uses
+@bas-0004.
+
+#helia.transclude("bas-0004")
+
+#helia.transclude("bas-0007")

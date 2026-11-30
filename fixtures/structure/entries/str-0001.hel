@@ -1,0 +1,27 @@
+// A note with sections to extract and refile.
+#import "str-0003": thm,  pf, unused
+#helia.meta(
+  title: [Sections],    // odd spacing kept
+  tags: ("demo", "structure"),
+)
+
+Intro: see @proof and @setup.
+
+= Setup <setup>
+
+Plain   text   with  odd spacing.
+
+== Main result <main>
+#thm[Every project has a root.]   // a comment
+Proof sketch in @proof; back to @setup.
+
+/* a block
+   comment */
+=== Proof <proof>
+  #pf[By induction.]
+
+== Aside
+Nothing to see.
+
+= Later
+The end, see @main.

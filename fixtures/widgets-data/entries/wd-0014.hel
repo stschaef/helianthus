@@ -1,0 +1,13 @@
+#import "@base/reference": reference
+#show: reference
+#helia.meta(
+  title: [Types and programming languages],
+  entry-type: "book",
+  author: ("Benjamin C. Pierce",),
+  year: 2002,
+  container: "MIT Press",
+  reading: "read",
+  rating: 3,
+  tags: ("types",),
+  notes: "Chapters 1-11; exercises, not the proofs.",
+)

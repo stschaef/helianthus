@@ -1,0 +1,4 @@
+# T14: `helia set` preserves formatting (crates/helia-cli/tests/e2e/edit.rs).
+[project]
+id-prefix = "set"
+default-visibility = "public"

@@ -1,0 +1,10 @@
+#import "@base/todo": todo
+#show: todo
+#helia.meta(
+  title: [A task with a status field],
+  tags: ("private",),
+  visibility: "private",
+  status: "done",
+)
+
+No taxon, but a status makes it a todo.

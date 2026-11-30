@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "search.run",
+  "description": "Full-text search over the entries a profile publishes, with the index and ranking of the site's search palette (crates/helia-search/README.md): words (the last also as a prefix unless the query ends in a space) and filters tag:V, kind:V, author:V. Best first. Over HTTP the served profile is the default.",
+  "mutating": false,
+  "params": {
+    "type": ["object", "array"],
+    "required": ["query"],
+    "properties": {
+      "query": { "type": "string" },
+      "limit": { "type": ["integer", "null"], "minimum": 0, "description": "Maximum number of hits (default 20)." },
+      "profile": { "$ref": "defs.json#/$defs/Profile" }
+    }
+  },
+  "result": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["id", "title", "kind", "tags", "date", "url", "href", "score", "heading", "snippet", "highlights"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "kind": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "date": { "type": ["string", "null"] },
+        "url": { "type": "string", "description": "Page URL as the site links it." },
+        "href": { "type": "string", "description": "url plus the fragment of the matching heading (#anchor, or #:~:text=)." },
+        "score": { "type": "integer", "minimum": 0 },
+        "heading": {
+          "type": ["object", "null"],
+          "required": ["text", "anchor"],
+          "additionalProperties": false,
+          "properties": { "text": { "type": "string" }, "anchor": { "type": ["string", "null"] } }
+        },
+        "snippet": { "type": "string" },
+        "highlights": {
+          "type": "array",
+          "description": "Highlighted [start, end) character ranges of snippet.",
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 }
+        }
+      }
+    }
+  }
+}

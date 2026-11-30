@@ -1,0 +1,9 @@
+# Interactive educational demos: the helia playground, a simply typed lambda
+# calculus visualizer and an LL(1) parsing visualizer. The widget bundles
+# under assets/ (and base/assets/playground.js, base/assets/helia.wasm) are
+# build artifacts of `demos/build.sh`.
+[project]
+entries = ["entries"]
+assets = ["assets"]
+id-prefix = "demo"
+default-visibility = "public"

@@ -1,0 +1,7 @@
+\title{Each}
+
+\def\tagged[t]{\subtree{\title{\t}\query\datalog{?X -: {\rel/has-tag ?X '{\t}}}}}
+
+\each[tag]{{alpha}{beta}}{
+  \tagged{\tag}
+}

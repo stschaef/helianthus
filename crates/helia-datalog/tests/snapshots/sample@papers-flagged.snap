@@ -1,0 +1,10 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% Two tag filters.\n?X -:\n  tag ?X \"paper\",\n  tag ?X \"flagged\"\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+--------
+@ex-0013
+@ex-0021
+(2 rows)

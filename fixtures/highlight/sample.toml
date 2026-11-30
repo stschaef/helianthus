@@ -1,0 +1,12 @@
+# helia.toml
+[project]
+entries = ["entries"]
+base-url = "https://example.net"
+default-visibility = "private"
+
+[profiles.public]
+allow-html = false
+concurrency = 4
+
+[highlight]
+tree-sitter = ["agda"]

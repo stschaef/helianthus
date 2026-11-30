@@ -1,0 +1,16 @@
+#import "syn-macros": term, defn
+#helia.meta(title: [Type lemma path presheaf morphism action], tags: ("parsing", "project-b",), date: "2026-01-08")
+
+Term term functor morphism morphism model semantic lemma interpretation parser. Cubical model model adjoint logic sheaf category limit sheaf interpretation presheaf cubical proof limit object grammar. See @syn-00A8.
+
+Grammar parser grammar homotopy morphism category syntax type presheaf sheaf. Logic category homotopy sheaf proof action sheaf type functor. See @syn-008H.
+
+Cubical type action homotopy type parser lemma term semantic sheaf. Topos semantic morphism monad lemma action homotopy proof logic object grammar object type lemma. See @syn-00DW.
+
+Syntax interpretation theorem parser model proof morphism type lemma colimit parser. Lemma lemma monad path lemma parser limit theorem type monad type sheaf. See @syn-002Z. We have $f compose g$. A #term[parser] appears.
+
+Lemma model functor path category monad logic logic term monad logic semantic theorem functor monad monad parser. Category topos semantic action path action colimit category model homotopy colimit grammar grammar.
+
+#for r in helia.query("?X -: tag ?X \"logic\" order by ?X limit 20") [
+  - #helia.link(r.X)
+]

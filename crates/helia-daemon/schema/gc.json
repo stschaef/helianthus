@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gc",
+  "description": "Extension (what helia gc sends): remove store objects nothing references.",
+  "mutating": true,
+  "params": { "$ref": "defs.json#/$defs/Empty" },
+  "result": {
+    "type": "object",
+    "required": ["kept", "removed", "removed_keys", "freed_bytes"],
+    "additionalProperties": false,
+    "properties": {
+      "kept": { "type": "integer", "minimum": 0 },
+      "removed": { "type": "integer", "minimum": 0 },
+      "removed_keys": { "type": "integer", "minimum": 0 },
+      "freed_bytes": { "type": "integer", "minimum": 0 }
+    }
+  }
+}

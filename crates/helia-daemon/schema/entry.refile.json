@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entry.refile",
+  "description": "Extension: move a section into another entry: at its end (as a level-1 section) or, with `after`, as the last subsection of that heading. Label references are rewritten as for entry.extract (@lbl in the source becomes @<to>:lbl, @<src>:lbl in the destination becomes @lbl); imports the section uses are merged into the destination. dry_run previews; otherwise applied atomically.",
+  "mutating": true,
+  "params": {
+    "type": [
+      "object",
+      "array"
+    ],
+    "required": [
+      "id",
+      "heading",
+      "to"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "defs.json#/$defs/EntryId"
+      },
+      "heading": {
+        "type": [
+          "string",
+          "integer",
+          "object"
+        ],
+        "description": "Heading: a label (`intro` or `<intro>`), a 1-based line (any line of the section selects the innermost section), `byte:N`, `title:Text`, or {label|line|offset|title: ..}."
+      },
+      "to": {
+        "$ref": "defs.json#/$defs/EntryId"
+      },
+      "after": {
+        "type": [
+          "string",
+          "integer",
+          "object",
+          "null"
+        ]
+      },
+      "rewrite_external": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "dry_run": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    }
+  },
+  "result": {
+    "type": "object",
+    "required": [
+      "op",
+      "dry_run",
+      "applied",
+      "new_id",
+      "deleted",
+      "files",
+      "diff",
+      "rewritten",
+      "broken",
+      "warnings",
+      "todos",
+      "paths"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "op": {
+        "enum": [
+          "extract",
+          "inline",
+          "refile",
+          "archive"
+        ]
+      },
+      "dry_run": {
+        "type": "boolean"
+      },
+      "applied": {
+        "type": "boolean"
+      },
+      "new_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "deleted": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "path",
+            "id",
+            "action",
+            "to",
+            "before",
+            "after",
+            "diff"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "action": {
+              "enum": [
+                "create",
+                "modify",
+                "delete",
+                "move"
+              ]
+            },
+            "to": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "before": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "after": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "diff": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "diff": {
+        "type": "string"
+      },
+      "rewritten": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "entry",
+            "path",
+            "line",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "entry": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "broken": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "entry",
+            "path",
+            "line",
+            "target",
+            "suggested"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "entry": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "target": {
+              "type": "string"
+            },
+            "suggested": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "todos": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "status",
+            "date",
+            "from",
+            "to",
+            "tagged"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tagged": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

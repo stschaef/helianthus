@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clock.cancel",
+  "description": "Discard the running clock without recording it (clears <root>/.helia/clock.json). cancelled is the discarded clock, or null when none ran (or the state file was unreadable).",
+  "mutating": true,
+  "params": { "type": ["object", "array", "null"], "properties": {} },
+  "result": {
+    "type": "object",
+    "required": ["cancelled"],
+    "additionalProperties": false,
+    "properties": {
+      "cancelled": {
+        "type": ["object", "null"],
+        "required": ["id", "start"],
+        "additionalProperties": false,
+        "properties": { "id": { "type": "string" }, "start": { "type": "string" } }
+      }
+    }
+  }
+}

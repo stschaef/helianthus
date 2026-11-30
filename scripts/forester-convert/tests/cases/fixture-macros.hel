@@ -1,0 +1,16 @@
+#import "fixture-preamble": *
+#helia.meta(title: [Fixture macros])
+
+#let prn(x) = [$lr(( #x ))$]
+#let cat(a) = [$bold(#a)$]
+#let lto(a, b) = [$#a scripts(⊸)_L #b$]
+#let Hom(c, x, y) = [$bold("hom")_(#c) lr(( #x \, #y ))$]
+#let N = [$bb(N)$]
+#let inv = [$""^(- 1)$]
+#let citek(uid) = [#helia.link(uid)[\[#uid\]]]
+#let mark(body) = [#helia.html("mark", (:), [#body])]
+// \proof (not converted: its body uses LaTeX outside the typst subset or creates subtrees)
+// \tikzfig (not converted: its body uses LaTeX outside the typst subset or creates subtrees)
+#let deplambek = [Dependent Lambek Calculus]
+
+Macros shared by the fixtures.

@@ -1,0 +1,5 @@
+#import "@base/corollary": corollary
+#show: corollary
+#helia.meta(title: [Closure under intersection], tags: ("math",))
+
+By @bas-0005 and De Morgan, regular languages are closed under intersection.

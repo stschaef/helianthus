@@ -1,0 +1,2 @@
+// span: set text(lang: "de")
+#show heading: set text(lang: "de")

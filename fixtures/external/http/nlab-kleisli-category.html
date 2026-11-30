@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Trimmed snapshot of https://ncatlab.org/nlab/show/Kleisli+category
+     (fetched 2026-09-25; nLab, CC BY-SA 4.0): the title, the table of
+     contents, "Idea" and "Definition / In terms of free algebras", verbatim;
+     the context sidebar reduced to one heading. For helia-external tests. -->
+<html><head><title>Kleisli category in nLab</title></head>
+<body>
+<div id="Container">
+<div id="Content">
+  <h1 id="pageName"><span class="webName">nLab</span>
+Kleisli category
+  </h1>
+<div id="revision">
+<div class="rightHandSide"><h3 id="context">Context</h3><p>Monads</p></div>
+<h1 id="kleisli_category">Kleisli category</h1>
+<div class='maruku_toc'>
+<ul>
+<li><a href='#idea'>Idea</a></li>
+<li><a href='#definition'>Definition</a></li>
+<ul>
+<li><a href='#in_terms_of_free_algebras'>In terms of free algebras</a></li>
+<li><a href='#InTermsOfKleisliMorphisms'>In terms of Kleisli morphisms</a></li>
+<li><a href='#TwoSidedKleisliCategory'>Two-sided Kleisli category</a></li>
+</ul>
+<li><a href='#properties'>Properties</a></li>
+<ul>
+<li><a href='#adjunction'>Adjunction</a></li>
+<li><a href='#UniversalProperties'>Universal properties</a></li>
+<li><a href='#limits_and_colimits'>Limits and colimits</a></li>
+</ul>
+<li><a href='#examples'>Examples</a></li>
+<ul>
+<li><a href='#general'>General</a></li>
+<li><a href='#specific'>Specific</a></li>
+</ul>
+<li><a href='#related_concepts'>Related concepts</a></li>
+<li><a href='#references'>References</a></li>
+</ul>
+</div>
+
+<h2 id="idea">Idea</h2>
+
+<p>Given a <a class="existingWikiWord" href="/nlab/show/monad">monad</a> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math> on some <a class="existingWikiWord" href="/nlab/show/category">category</a> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>𝒞</mi></mrow><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math>, then its <em>Kleisli category</em> is the <a class="existingWikiWord" href="/nlab/show/full+subcategory">full subcategory</a> of the <a class="existingWikiWord" href="/nlab/show/Eilenberg-Moore+category">Eilenberg-Moore category</a> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math>, hence the category of <a class="existingWikiWord" href="/nlab/show/algebras+over+a+monad">T-algebras</a>, on those that are <em><a href="algebra+over+a+monad#FreeAlgebras">free</a></em> <a class="existingWikiWord" href="/nlab/show/algebra+for+a+monad">T-algebras</a> (free <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math>-<a class="existingWikiWord" href="/nlab/show/modules">modules</a>).</p>
+
+<p>Explicitly one may describe (Prop. <a class="maruku-ref" href="#KleisliEquivalence"></a> below) the <em>Kleisli category</em> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math> (Def. <a class="maruku-ref" href="#KleisliCategory"></a>) to have as <a class="existingWikiWord" href="/nlab/show/objects">objects</a> the objects of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>𝒞</mi></mrow><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math>, and a morphism <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math> in the Kleisli category is a morphism in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>𝒞</mi></mrow><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> of the form <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>X</mi><mo>→</mo><mi>T</mi><mo stretchy="false">(</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X \to T(Y)</annotation></semantics></math> in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>𝒞</mi></mrow><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math>. The monad structure induces a natural <a class="existingWikiWord" href="/nlab/show/composition">composition</a> of such “<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math>-shifted” morphisms.</p>
+
+<p>The Kleisli category is also characterized by the following <a class="existingWikiWord" href="/nlab/show/universal+property">universal property</a>:</p>
+
+<p>Since every <a class="existingWikiWord" href="/nlab/show/adjunction">adjunction</a> gives rise to a <a class="existingWikiWord" href="/nlab/show/monad">monad</a> on the <a class="existingWikiWord" href="/nlab/show/domain">domain</a> of its <a class="existingWikiWord" href="/nlab/show/left+adjoint">left adjoint</a>, we might ask if every monad may be construed as arising from an adjunction. This is in fact true, and the <a class="existingWikiWord" href="/nlab/show/initial+object">initial</a> such adjunction in the <a class="existingWikiWord" href="/nlab/show/adjoint+functor#RelationToMonads">category of adjunctions</a> for the given monad has the Kleisli category as the codomain of its left adjoint.</p>
+
+<h2 id="definition">Definition</h2>
+
+<p>Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mstyle mathvariant="bold"><mi>T</mi></mstyle><mo>=</mo><mo stretchy="false">(</mo><mi>T</mi><mo>,</mo><mi>μ</mi><mo>,</mo><mi>η</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{T} = (T,\mu,\eta)</annotation></semantics></math> be a <a class="existingWikiWord" href="/nlab/show/monad">monad</a> in <a class="existingWikiWord" href="/nlab/show/Cat">Cat</a>, where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>T</mi><mo lspace="verythinmathspace">:</mo><mi>𝒞</mi><mo>⟶</mo><mi>𝒞</mi></mrow><annotation encoding="application/x-tex">T \colon \mathcal{C} \longrightarrow \mathcal{C}</annotation></semantics></math> is an <a class="existingWikiWord" href="/nlab/show/endofunctor">endofunctor</a> with</p>
+
+<ul>
+<li>
+<p>multiplication <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>μ</mi><mo lspace="verythinmathspace">:</mo><mi>T</mi><mi>T</mi><mo>→</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\mu \colon T T \to T</annotation></semantics></math>,</p>
+</li>
+
+<li>
+<p><a class="existingWikiWord" href="/nlab/show/unit+of+a+monad">unit</a><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>η</mi><mo lspace="verythinmathspace">:</mo><msub><mi>Id</mi> <mi>C</mi></msub><mo>→</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\eta \colon Id_C \to T</annotation></semantics></math>.</p>
+</li>
+</ul>
+
+<h3 id="in_terms_of_free_algebras">In terms of free algebras</h3>
+
+<p>
+<div class='num_defn' id='FreeTAlgebras'>
+<h6>Definition</h6>
+<p></p>
+
+<p>A <strong>free <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mstyle mathvariant="bold"><mi>T</mi></mstyle></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math>-<a class="existingWikiWord" href="/nlab/show/algebra">algebra over a monad</a></strong> (or free <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mstyle mathvariant="bold"><mi>T</mi></mstyle></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math>-module) is a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mstyle mathvariant="bold"><mi>T</mi></mstyle></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math>-algebra (module) of the form <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo><mo>,</mo><msub><mi>μ</mi> <mi>M</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(T(M),\mu_M)</annotation></semantics></math>, where the <a class="existingWikiWord" href="/nlab/show/action">action</a> is the component of multiplication transformation <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><msub><mi>μ</mi> <mi>M</mi></msub><mo>:</mo><mi>T</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>→</mo><mi>T</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mu_M : T(T(M))\to T(M)</annotation></semantics></math>.</p>
+
+<p></p>
+</div>
+</p>
+
+<p>
+<div class='num_defn' id='KleisliCategory'>
+<h6>Definition</h6>
+<p></p>
+
+<p>The <strong>Kleisli category</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><msub><mi>C</mi> <mstyle mathvariant="bold"><mi>T</mi></mstyle></msub></mrow><annotation encoding="application/x-tex">C_{\mathbf{T}}</annotation></semantics></math> of the monad <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mstyle mathvariant="bold"><mi>T</mi></mstyle></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math> is the <a class="existingWikiWord" href="/nlab/show/full+subcategory">full subcategory</a> of the <a class="existingWikiWord" href="/nlab/show/Eilenberg-Moore+category">Eilenberg-Moore category</a> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><msup><mi>C</mi> <mstyle mathvariant="bold"><mi>T</mi></mstyle></msup></mrow><annotation encoding="application/x-tex">C^{\mathbf{T}}</annotation></semantics></math> on the free <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mstyle mathvariant="bold"><mi>T</mi></mstyle></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math>-algebras (Def. <a class="maruku-ref" href="#FreeTAlgebras"></a>).</p>
+
+<p></p>
+</div>
+</p>
+
+<div class="num_remark">
+<h6 id="remark">Remark</h6>
+
+<p>If <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>U</mi><mo>:</mo><msup><mi>C</mi> <mstyle mathvariant="bold"><mi>T</mi></mstyle></msup><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">U:C^{\mathbf{T}}\to C</annotation></semantics></math> is the <a class="existingWikiWord" href="/nlab/show/forgetful+functor">forgetful functor</a> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>F</mi><mo>:</mo><mi>C</mi><mo>→</mo><msup><mi>C</mi> <mstyle mathvariant="bold"><mi>T</mi></mstyle></msup></mrow><annotation encoding="application/x-tex">F: C\to C^{\mathbf{T}}</annotation></semantics></math> is the <a class="existingWikiWord" href="/nlab/show/free+functor">free algebra functor</a> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>F</mi><mo>:</mo><mi>M</mi><mo>↦</mo><mo stretchy="false">(</mo><mi>T</mi><mi>M</mi><mo>,</mo><msub><mi>μ</mi> <mi>M</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F: M\mapsto (T M,\mu_M)</annotation></semantics></math>, then the Kleisli category is simply the <a class="existingWikiWord" href="/nlab/show/full+subcategory">full subcategory</a> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><msup><mi>C</mi> <mstyle mathvariant="bold"><mi>T</mi></mstyle></msup></mrow><annotation encoding="application/x-tex">C^{\mathbf{T}}</annotation></semantics></math> containing those objects in the image of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math>.</p>
+</div>
+
+</div>
+</div>
+</div>
+</body></html>

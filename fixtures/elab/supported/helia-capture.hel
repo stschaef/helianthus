@@ -1,0 +1,3 @@
+#let c = helia.capture("src", "a.py")
+File #c.path at #c.hash:
+#c.code(lines: (1, 2))

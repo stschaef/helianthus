@@ -1,0 +1,46 @@
+// @base/python: run Python at build time, as text or as JSON data.
+//
+//   #import "@base/python": python, python-json
+//   #python(```py print(sum(range(10)))```)         // "45\n"
+//   #let data = python-json(```
+//   import json; print(json.dumps({"primes": [2, 3, 5, 7]}))
+//   ```)
+//   #data.primes.len() primes.
+//
+// Code may be a string, a raw block, or a capture record
+// (`helia.capture(..)`), so captured code can be run. Results are language
+// data, available in the first pass; a JSON result can feed `helia.meta`.
+#helia.meta(title: [The Python extern], tags: ("base", "extern"))
+
+#let _code(c) = if type(c) == str { c } else { c.text }
+
+#let python-text = helia.extern(
+  name: "python",
+  args: (code: "string"),
+  returns: "text",
+  run: (
+    command: ("helia-python",),
+    stdin: (code) => code,
+    stdout: "text",
+    timeout: 60,
+    network: false,
+  ),
+  version: "python-1",
+)
+
+#let python-json-extern = helia.extern(
+  name: "python-json",
+  args: (code: "string"),
+  returns: "json",
+  run: (
+    command: ("helia-python",),
+    stdin: (code) => code,
+    stdout: "json",
+    timeout: 60,
+    network: false,
+  ),
+  version: "python-1",
+)
+
+#let python(code) = python-text(code: _code(code))
+#let python-json(code) = python-json-extern(code: _code(code))

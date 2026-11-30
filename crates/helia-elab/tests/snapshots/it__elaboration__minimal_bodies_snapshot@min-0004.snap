@@ -1,0 +1,106 @@
+---
+source: crates/helia-elab/tests/elaboration.rs
+expression: m.body
+---
+Block(
+    [
+        Paragraph(
+            [
+                Text(
+                    "An island: ",
+                ),
+                Island(
+                    ExternRequest {
+                        spec: ExternSpec {
+                            name: Symbol("fakesvg"),
+                            args: [
+                                (
+                                    Symbol("src"),
+                                    String,
+                                ),
+                            ],
+                            returns: Svg,
+                            run: Command {
+                                command: [
+                                    "fake-extern",
+                                    "svg",
+                                ],
+                                stdout: "svg",
+                                timeout_secs: 10,
+                                network: false,
+                                read_paths: [],
+                                files: {},
+                            },
+                            version: "fake-1",
+                            trusted: false,
+                            concurrency: None,
+                        },
+                        args: [
+                            (
+                                Symbol("src"),
+                                "hello",
+                            ),
+                        ],
+                        stdin: Some(
+                            "hello",
+                        ),
+                        key: #9656bd8962e2,
+                    },
+                ),
+            ],
+        ),
+        Paragraph(
+            [
+                Text(
+                    "The captured file is hello.py:",
+                ),
+            ],
+        ),
+        Group {
+            role: Symbol("capture"),
+            attrs: [
+                (
+                    Symbol("path"),
+                    "hello.py",
+                ),
+                (
+                    Symbol("rev"),
+                    "",
+                ),
+                (
+                    Symbol("commit"),
+                    "",
+                ),
+                (
+                    Symbol("lines"),
+                    "1-2",
+                ),
+            ],
+            body: Block(
+                [
+                    Raw {
+                        lang: Some(
+                            "python",
+                        ),
+                        text: "def hello():\n    return \"hello\"",
+                    },
+                ],
+            ),
+        },
+        Widget {
+            name: Symbol("counter"),
+            props: {
+                "start": 3,
+            },
+            slot: Some(
+                Inline(
+                    [
+                        Text(
+                            "Counter fallback text.",
+                        ),
+                    ],
+                ),
+            ),
+        },
+    ],
+)

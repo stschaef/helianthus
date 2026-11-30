@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <title>adjoint functor in nLab</title>
+  <link rel="stylesheet" href="/stylesheets/instiki.css" />
+  <script src="/javascripts/page_helper.js"></script>
+</head>
+<body>
+<div id="Container">
+<div id="Content">
+  <h1 id="pageName">
+    <span style="float: left"><svg xmlns="http://www.w3.org/2000/svg" width="2em" viewBox="0 0 10 10"><path d="M0 0h10v10z"/></svg></span>
+    <span class="webName">nLab</span>
+    adjoint functor
+  </h1>
+<div class="navigation">
+  <a href="/nlab/show/HomePage" accesskey="H">Home Page</a> |
+  <a href="/nlab/all_pages">All Pages</a>
+  <form action="/nlab/search" method="get"><input type="text" name="query" value="Search" onfocus="x()" /></form>
+</div>
+<div id="revision">
+<div class="rightHandSide">
+<div class="toc clickDown"><h2 id="sidebar_concepts">Concepts</h2><p><a class="existingWikiWord" href="/nlab/show/category">category</a></p></div>
+</div>
+<blockquote>
+<p>(The special case in <a class="existingWikiWord" href="/nlab/show/Cat">Cat</a> of the general notion of <em><a class="existingWikiWord" href="/nlab/show/adjunction">adjunction</a></em>.)</p>
+</blockquote>
+<h1 id="contents">Contents</h1>
+<div class="maruku_toc"><ul><li><a href="#Idea">Idea</a></li><li><a href="#Definition">Definition</a></li></ul></div>
+<h2 id="Idea">Idea</h2>
+<p>A pair of <a class="existingWikiWord" href="/nlab/show/functor">functors</a> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>L</mi><mo>⊣</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L \dashv R</annotation></semantics></math> is <strong>adjoint</strong> if morphisms <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>L</mi><mi>d</mi><mo>→</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">L d \to c</annotation></semantics></math> correspond naturally to morphisms <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>d</mi><mo>→</mo><mi>R</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">d \to R c</annotation></semantics></math>. See also <a href="https://en.wikipedia.org/wiki/Adjoint_functors">Wikipedia</a> and <a class="newWikiWord" href="/nlab/show/nonexistent+page">a missing page<a href="/nlab/new/nonexistent+page">?</a></a>.</p>
+<script>alert("inline script")</script>
+<p onclick="evil()">Adjunctions are ubiquitous: <a href="javascript:alert(1)">bad link</a>, free–forgetful pairs, and <a href="#Definition">the definition below</a>.</p>
+<h2 id="Definition">Definition</h2>
+<div class="num_defn" id="HomIsoDef">
+<h6 id="definition">Definition</h6>
+<p>An <strong>adjunction</strong> is a natural isomorphism</p>
+<div class="maruku-equation" id="eq:HomIso"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="maruku-mathml"><semantics><mrow><mi>𝒞</mi><mo stretchy="false">(</mo><mi>L</mi><mi>d</mi><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo><mo>≃</mo><mi>𝒟</mi><mo stretchy="false">(</mo><mi>d</mi><mo>,</mo><mi>R</mi><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{C}(L d, c) \simeq \mathcal{D}(d, R c)</annotation></semantics></math></div>
+</div>
+<h3 id="examples">Examples</h3>
+<ul>
+<li>free <a class="existingWikiWord" href="/nlab/show/monoid">monoid</a> ⊣ forgetful</li>
+<li>diagonal ⊣ <a class="existingWikiWord" href="/nlab/show/product">product</a></li>
+</ul>
+<table><tr><th>left</th><th>right</th></tr><tr><td>free</td><td>forgetful</td></tr></table>
+<p><img src="/nlab/files/adjunction.png" alt="unit and counit" /></p>
+<pre><code class="language-haskell">class Adjunction f u where
+  unit :: a -> u (f a)</code></pre>
+<h2 id="references">References</h2>
+<p><a class="existingWikiWord" href="/nlab/show/Saunders+Mac+Lane">Saunders Mac Lane</a>, <em>Categories for the Working Mathematician</em>.</p>
+</div>
+<div class="revisedby"><p>Last revised on August 23, 2026.</p></div>
+<div class="navigation navfoot"><a href="/nlab/edit/adjoint+functor" class="navlink">Edit</a></div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+#import "elab-lib": double, greet as hello
+#import "elab-lib": *
+#assert.eq(double(21), 42)
+#hello("world")
+#assert.eq(type(notes), function)

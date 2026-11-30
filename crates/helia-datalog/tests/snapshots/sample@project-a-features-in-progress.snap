@@ -1,0 +1,9 @@
+---
+source: crates/helia-datalog/tests/sample_queries.rs
+description: "% Two tags and a todo status.\n?X -:\n  tag ?X \"feature\",\n  tag ?X \"project-a\",\n  todo ?X \"in-progress\" _\n"
+expression: "textfmt::format_rows(&rows)"
+---
+?X
+--------
+@ex-0002
+(1 row)

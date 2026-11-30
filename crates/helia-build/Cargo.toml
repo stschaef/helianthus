@@ -1,0 +1,53 @@
+[package]
+name = "helia-build"
+description = "The incremental build graph of the Helianthus compiler: memoized passes, fact database, effects, output writer, watcher."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+autotests = false
+
+[dependencies]
+regex-lite.workspace = true
+helia-core.workspace = true
+helia-elab.workspace = true
+helia-datalog.workspace = true
+helia-render.workspace = true
+helia-highlight.workspace = true
+helia-widgets.workspace = true
+helia-literate.workspace = true
+helia-capture.workspace = true
+helia-store.workspace = true
+helia-extern.workspace = true
+helia-external.workspace = true
+helia-pdf.workspace = true
+helia-search.workspace = true
+helia-crypt.workspace = true
+camino.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+blake3.workspace = true
+toml.workspace = true
+typst-syntax.workspace = true
+thiserror.workspace = true
+rayon = "1"
+notify = "8"
+parking_lot = "0.12"
+similar = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+insta.workspace = true
+helia-testing.workspace = true
+tempfile.workspace = true
+proptest.workspace = true
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+
+[[bench]]
+name = "build"
+harness = false
+
+# All integration tests build into one binary (tests/it.rs) to keep the
+# build cache small; each former tests/<name>.rs is the module `<name>`.
+[[test]]
+name = "it"
+path = "tests/it.rs"

@@ -1,0 +1,139 @@
+// @base/reference: bibliographic references.
+//
+// Every item of a bibliography listed in helia.toml becomes a virtual entry
+// of this kind whose ID is the citation key and whose fields are filled from
+// the BibTeX / hayagriva item (see the field list below). A hand-written
+// reference entry uses the same fields. Citations (`@key`,
+// `helia.cite("key")`) emit `cites(from, key)`, which the base rules turn
+// into backlinks, so a reference's page lists what cites it.
+// Relations: `reference(entry, entry-type, year)`, `reference-pdf(entry, hash)`.
+#import "@base/template": template, by, get, abstract-of
+#helia.meta(title: [The reference kind], tags: ("base",))
+
+/// The "Cite" section (HTML): the built-in `helia-cite-formats` widget, one
+/// panel with tabs for BibTeX (the `bibtex` field re-keyed to the entry ID,
+/// else generated from the fields), hayagriva YAML (what typst's
+/// `#bibliography` reads) and the `@key` / `\cite{key}` forms, a copy
+/// button and a download link (`<id>.bib`, `<id>.yml`, written next to the
+/// page by `helia build`); the chosen format is remembered per device.
+/// Without JavaScript the slot shows the highlighted BibTeX, the YAML in a
+/// collapsed block and the links (`copy:` becomes `data-copy`, which the
+/// theme runtime turns into copy buttons if the widget does not load).
+#let cite-section(entry) = {
+  if helia.target != "html" { return none }
+  let c = helia.cite-data(entry)
+  if c == none { return none }
+  let has-yaml = c.hayagriva != ""
+  let fallback = {
+    helia.group("cite-key", {
+      [#helia.span("bib-key", [Cite as]) #raw("@" + c.key) (helia, typst) · #raw("\\cite{" + c.key + "}") (LaTeX)]
+    }, copy: "@" + c.key, copy-label: "citation key")
+    helia.group("cite-format", raw(c.bibtex, lang: "bibtex", block: true),
+      collapsible: "true", open: "true", summary: "BibTeX", format: "bibtex",
+      copy: "true", copy-label: "BibTeX")
+    if has-yaml {
+      helia.group("cite-format", raw(c.hayagriva, lang: "yaml", block: true),
+        collapsible: "true", open: "false", summary: "hayagriva YAML (typst)", format: "hayagriva",
+        copy: "true", copy-label: "hayagriva YAML")
+    }
+    helia.group("cite-files", {
+      [Download: #link(c.bib-file)[#c.bib-file]]
+      if has-yaml [ · #link(c.yml-file)[#c.yml-file]]
+    })
+  }
+  let props = (key: c.key, bibtex: c.bibtex, bib-file: c.bib-file)
+  if has-yaml { props.insert("hayagriva", c.hayagriva); props.insert("yml-file", c.yml-file) }
+  helia.group("cite", {
+    [== Cite]
+    helia.widget("helia-cite-formats", props, fallback)
+  }, collapsible: "true")
+}
+
+/// The fields of a reference: the bibliographic data, identifiers, the
+/// paper, and a reading log. A project's own `reference` kind (one declared
+/// under that name shadows this one) reuses them with its own presentation.
+#let reference-fields = (
+  entry-type: (
+    enum: ("article", "book", "chapter", "inproceedings", "thesis", "report", "misc", "web", "software"),
+    default: "misc",
+  ),
+  author: (type: "list", of: "string", optional: true),
+  editor: (type: "list", of: "string", optional: true),
+  // Partial publication dates: `year` (and `month`, 1-12) when there is no
+  // full `date`, for dates like "1984" or "2023-06".
+  year: (type: "number", optional: true),
+  month: (type: "number", optional: true),
+  container: (type: "string", optional: true),   // journal, proceedings, book of a chapter
+  venue: (type: "string", optional: true),       // its short name ("PLDI"), for the byline
+  publisher: (type: "string", optional: true),
+  volume: (type: "string", optional: true),
+  number: (type: "string", optional: true),      // issue ("PLDI" for PACMPL)
+  pages: (type: "string", optional: true),
+  doi: (type: "string", optional: true),
+  url: (type: "string", optional: true),
+  eprint: (type: "string", optional: true),      // arXiv identifier
+  code: (type: "string", optional: true),        // source code (a repository URL)
+  artifact: (type: "string", optional: true),    // an archived artifact (Zenodo, ...)
+  bibtex: (type: "string", optional: true),      // the source item, verbatim
+  abstract: (type: "content", optional: true),
+  awards: (type: "list", of: "string", optional: true),  // "Distinguished Paper"
+  pldb: (type: "string", optional: true),        // the work's pldb page (pldb.kirancodes.me)
+  pdf-url: (type: "string", optional: true),     // a legitimately open copy, linked (not hosted)
+  // Reading log, edited from the `@base/library` widget (through the edit
+  // outbox / `helia apply`) or by hand.
+  reading: (enum: ("to-read", "reading", "read"), optional: true),
+  rating: (type: "number", optional: true),      // 1-5
+  notes: (type: "string", optional: true),       // quick notes
+  pdf: (type: "asset-ref", optional: true),     // the paper (a PDF asset)
+  // What the paper cites is its bibliography file, `<id>.bib` beside the entry
+  // (`refs/<id>/<id>.hel`, `refs/<id>/<id>.bib`), written by `helia ref
+  // bibliography` from several sources; the build matches its items to the
+  // references here (base/rules.dl). This field adds references here the
+  // file cannot name, by entry ID.
+  cites: (type: "list", of: "entry", optional: true),
+)
+
+/// The Datalog relations of a reference.
+#let reference-relations = (
+  reference: ("entry-type", "year"),
+  reference-pdf: ("pdf",),         // asset hash ("" when none), for the library widget
+  cites-listed: ("cites",),        // the `cites` field; base/rules.dl makes each a citation
+)
+
+/// The default presentation: the byline "PLDI · 2025", links to the paper
+/// and its identifiers, the abstract, and the Cite section.
+#let reference-template = template(
+  // the short `venue` when there is one, else the `container`
+  byline: e => {
+    let venue = get(e, "venue")
+    by(if venue != none { venue } else { get(e, "container") }, get(e, "year"))
+  },
+  links: (
+    pdf: [PDF],
+    doi: (label: [DOI], prefix: "https://doi.org/"),
+    url: (label: [Web], unless: "doi"),
+    eprint: (label: [arXiv], prefix: "https://arxiv.org/abs/"),
+    code: [Code],
+    artifact: [Artifact],
+  ),
+  summary: abstract-of,
+  after: cite-section,
+  role: "reference",
+)
+
+#let reference = helia.kind(
+  name: "reference",
+  extends: "note",
+  fields: reference-fields,
+  relations: reference-relations,
+  ..reference-template,
+  skeletons: (
+    default: ```
+      #import "@base/reference": reference
+      #show: reference
+      #helia.meta(title: [$TITLE], entry-type: "article", author: ("$AUTHOR",), year: 2026)
+
+      $CURSOR
+      ```,
+  ),
+)

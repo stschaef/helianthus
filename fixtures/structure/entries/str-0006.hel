@@ -1,0 +1,7 @@
+#import "str-0003": thm
+#helia.meta(title: [Child *entry*])
+
+Child body #thm[x] <kid>
+
+= Child section
+more

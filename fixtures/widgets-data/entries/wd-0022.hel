@@ -1,0 +1,5 @@
+#import "@base/todo": todo
+#show: todo
+#helia.meta(title: [Set up the fixture], status: "done", due: "2026-09-10")
+
+Body of wd-0022.
